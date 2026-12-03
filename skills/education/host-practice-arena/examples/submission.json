@@ -1,0 +1,5 @@
+{
+  "mode": "team",
+  "choices": ["desk", "concierge", "matched-pilot"],
+  "claim": "Example submission. A person selected the target buyer and an agent checked the arithmetic."
+}

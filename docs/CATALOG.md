@@ -1,6 +1,6 @@
 # 🛰️ Starlight Agent Skills — Catalog
 
-The complete index of all **50 skills** in this library. Every skill ships as a self-contained, rich-portable package: a canonical `SKILL.md` (spec-compliant frontmatter), an optional `manifest.json`, and optional `examples/` + `tests/`. Skills run across Claude Code, Codex, Cursor, Gemini, OpenCode, and the Starlight Intelligence System — see [`adapters/`](../adapters/).
+The complete index of all **51 skills** in this library. Every skill ships as a self-contained, rich-portable package: a canonical `SKILL.md` (spec-compliant frontmatter), an optional `manifest.json`, and optional `examples/` + `tests/`. Skills run across Claude Code, Codex, Cursor, Gemini, OpenCode, and the Starlight Intelligence System — see [`adapters/`](../adapters/).
 
 > This file is generated. After adding or renaming a skill, run `python3 scripts/generate_catalog.py` to regenerate it, then `python3 scripts/validate_skills.py` to verify compliance.
 
@@ -71,13 +71,14 @@ _5 skills_
 
 ## 🎓 Education
 
-_5 skills_
+_6 skills_
 
 | Skill | Version | Description |
 |---|---|---|
 | [`coding-challenge-generator`](../skills/education/coding-challenge-generator) | 0.1.0 | Generate a graded set of coding challenges around a topic — progressive difficulty, each with statement, constraints, hidden tests, and solution. Use when bu... |
 | [`evaluate-practice-evidence`](../skills/education/evaluate-practice-evidence) | 0.1.0 | Compare baseline and coached attempts against a predeclared observable criterion. Use when a learner, guild, coach or agent builder wants to measure a practi... |
 | [`explain-like-cosmic-professor`](../skills/education/explain-like-cosmic-professor) | 0.1.0 | Explain any concept in the voice of a warm, rigorous cosmic professor — an analogy ladder from intuitive to precise, with a check-for-understanding. Use when... |
+| [`host-practice-arena`](../skills/education/host-practice-arena) | 0.1.0 | Run a community competition or coaching trial for humans, agents and mixed teams. Use when a host needs a replayable challenge, independent grading, a contro... |
 | [`simulation-lab-builder`](../skills/education/simulation-lab-builder) | 0.1.0 | Design an interactive simulation lab — a self-contained HTML/JS (or p5.js) sim with tunable parameters, a learning goal, and guided experiments. Use when bui... |
 | [`track-game-progression`](../skills/education/track-game-progression) | 0.1.0 | Use when a player, coach, streamer or game developer wants to turn a selected Skyrim PC save, opt-in Papyrus snapshot, Steam achievement response or replay s... |
 

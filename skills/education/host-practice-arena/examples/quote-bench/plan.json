@@ -1,0 +1,23 @@
+{
+  "criterion": "Exact release decision and four cent values. cases-sha256=e84f3e534ee27ffa263c715eb129c3ddbbf6df1d70ebb53d1f5619f4f30317fa",
+  "scenarios": {
+    "quote-triage": [
+      [
+        "j44",
+        "k17"
+      ],
+      [
+        "p23",
+        "w91"
+      ],
+      [
+        "x39",
+        "b62"
+      ],
+      [
+        "m78",
+        "q15"
+      ]
+    ]
+  }
+}

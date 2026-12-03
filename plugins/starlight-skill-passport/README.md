@@ -76,3 +76,24 @@ python3 -m http.server --directory /tmp/passport-site 8080
 The root skills index contains six packages. The index under `gaming/.well-known/skills` exposes the two education skills. `marketplace.json` carries the gaming entry point, edition, bundle URL and digest. The frozen four-skill downloads come from the release archive. The static host needs to serve nested `.well-known` paths and directory indexes.
 
 The owning surface is Starlight Gaming Passport, using the SIS brand. The primary task is to turn a selected game observation into a reviewed practice attempt and retain the evidence on the player's device. The [design contract](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/e25fab4c5a0dac2ea8c7b91e9397972f5af4b454/portfolio/frontier-experience-constitution.md) governs this edition. The [browser smoke test](../../skills/education/track-game-progression/tests/browser.py) exercises the journal on phone, tablet and desktop widths. The [quest smoke test](../../skills/education/track-game-progression/tests/signal_watch_browser.py) exercises the full scored run and import. Both use synthetic observations.
+
+## Practice Arena
+
+The [arena](https://starlight-skill-passport.vercel.app/arena/) runs the same challenge pack in a browser and a local agent. A human, an agent or a mixed team can submit decisions, see how the rubric scored them and replay a round. Hosts can publish a pack and reproduce its standings on their own infrastructure. Signed deals, deployment outcomes and investment decisions require separate evidence.
+
+[Download the host skill and runnable site](https://starlight-skill-passport.vercel.app/arena/downloads/starlight-practice-arena-0.1.0.zip) and [check the archive digest](https://starlight-skill-passport.vercel.app/arena/downloads/SHA256SUMS). Install the same package with the native skills client.
+
+```sh
+npx skills add https://starlight-skill-passport.vercel.app/arena --skill host-practice-arena -a codex --copy
+```
+
+The install target also accepts `hermes-agent` and `openclaw`. The skill includes source, scoring rules, the local judge and an MIT license in its distribution archive. [Hosting guide](../../skills/education/host-practice-arena/references/web/HOSTING.md).
+
+To reproduce the full public site, first build the Gaming Passport projection from commit `a570776b2bbf68b11a418f066a80c2ac6087e566` using the preceding instructions. Pass that complete site directory and a fresh output path to this edition’s exporter. It verifies all 126 base files together, preserves the three published archives and adds the arena to root navigation and discovery.
+
+```sh
+python3 plugins/starlight-skill-passport/export_arena.py /tmp/passport-site /tmp/arena-site
+python3 -m http.server --directory /tmp/arena-site 8080
+```
+
+The root marketplace lists seven skills. The arena’s own index exposes its one host skill under `/arena/.well-known/skills/index.json`. Each community can also serve the skill’s `references/web/` directory on its own static host. To enable its host-kit download link, copy the published ZIP to `downloads/starlight-practice-arena-0.1.0.zip` inside that directory. The product is Practice Arena under the SIS brand. Its primary task is to complete and replay a scored run. The same portfolio [experience constitution](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/e25fab4c5a0dac2ea8c7b91e9397972f5af4b454/portfolio/frontier-experience-constitution.md) governs the published interface.

@@ -1,0 +1,9 @@
+attempt,mode,status,active_person_seconds,elapsed_seconds,tool_eur_cents
+r11,team,completed,140,153,0
+r72,team,completed,75,108,15
+r18,team,completed,140,147,0
+r43,team,completed,72,102,20
+r24,team,completed,190,195,0
+r67,team,completed,75,104,21
+r92,team,completed,130,140,0
+r81,team,timeout,78,180,14

@@ -1,0 +1,8 @@
+{"attempt":"r11","fixture":"synthetic","observation":"quote omitted a required review cost"}
+{"attempt":"r72","fixture":"synthetic","observation":"quote matched required review cost and decision"}
+{"attempt":"r18","fixture":"synthetic","observation":"quote matched required review cost and decision"}
+{"attempt":"r43","fixture":"synthetic","observation":"quote matched required review cost and decision"}
+{"attempt":"r24","fixture":"synthetic","observation":"quote omitted a required review cost"}
+{"attempt":"r67","fixture":"synthetic","observation":"quote matched required review cost and decision"}
+{"attempt":"r92","fixture":"synthetic","observation":"quote omitted a required review cost"}
+{"attempt":"r81","fixture":"synthetic","observation":"no quote returned before deadline"}

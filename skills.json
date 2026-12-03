@@ -39,7 +39,8 @@
         "verify-capability-deployment",
         "qualify-marketplace-offer",
         "track-game-progression",
-        "evaluate-practice-evidence"
+        "evaluate-practice-evidence",
+        "host-practice-arena"
       ]
     }
   ]

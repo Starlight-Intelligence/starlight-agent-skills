@@ -1,0 +1,37 @@
+{
+  "plan_sha256": "0cdfa5cc960ad8383c00e23792ff943cbedeb842274de6785b04417f4107438c",
+  "grades": {
+    "j44": {
+      "pass": true,
+      "evidence_sha256": "04911f6aa80ad002bc381f99da322481a1a3b5fc300ebe81152309735ea65ab8"
+    },
+    "k17": {
+      "pass": true,
+      "evidence_sha256": "b8021a5c5acfe4bfa4f481a64a817dc6c04ac333d640a7433907fe8fa34b160c"
+    },
+    "p23": {
+      "pass": true,
+      "evidence_sha256": "eb4c84518a27691b60c22983e690ca8ba05743f62c61e62e6ceda43ff7ba725f"
+    },
+    "w91": {
+      "pass": true,
+      "evidence_sha256": "4ea33d05e55329cf8f016fb1d8bce9e88ea714429391f21a552b437487efa783"
+    },
+    "x39": {
+      "pass": true,
+      "evidence_sha256": "d943089de580954bbfea28cc44d68fe8592793cbd5a7b117b94ab9193d7a7e06"
+    },
+    "b62": {
+      "pass": true,
+      "evidence_sha256": "6a9102810504f05b16650b3f2db0122ab98c01bf2dff6173500f7c7b1a10e65f"
+    },
+    "m78": {
+      "pass": true,
+      "evidence_sha256": "0e42f4496d48e46c9d90c645e72692acbc232437129881ea27c76619dc6f4fde"
+    },
+    "q15": {
+      "pass": true,
+      "evidence_sha256": "7a9e87fd6323d0287d41118349a1ed0c95c4ae42f73313eaad69c2c6dae55bf2"
+    }
+  }
+}

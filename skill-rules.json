@@ -1,7 +1,7 @@
 {
   "_description": "Starlight Agent Skills auto-activation rules. Same schema as ACOS .claude/skill-rules.json and SIS skills/skill-rules.json. A consuming system fires a skill when context matches its triggers. Every 'skill' id resolves to skills/<domain>/<name>/SKILL.md (enforced by scripts/check-rules.mjs).",
   "_version": "0.1.0",
-  "_attestation": "Built on SIP \u2014 starlightintelligence.org/protocol v1.1.0",
+  "_attestation": "Built on SIP — starlightintelligence.org/protocol v1.1.0",
   "activation_rules": [
     {
       "skill": "apod-to-short",
@@ -1067,6 +1067,22 @@
         "file_patterns": [],
         "commands": [
           "/evaluate-practice-evidence"
+        ]
+      },
+      "priority": "high"
+    },
+    {
+      "skill": "host-practice-arena",
+      "triggers": {
+        "keywords": [
+          "host a community business competition",
+          "score a practice arena",
+          "run a human-agent dungeon",
+          "replay a community challenge"
+        ],
+        "file_patterns": [],
+        "commands": [
+          "/host-practice-arena"
         ]
       },
       "priority": "high"
