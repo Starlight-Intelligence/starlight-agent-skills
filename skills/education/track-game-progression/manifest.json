@@ -1,0 +1,55 @@
+{
+  "id": "education/track-game-progression",
+  "name": "track-game-progression",
+  "version": "0.1.0",
+  "domain": "education",
+  "summary": "Import player-selected game evidence into a private practice journal with a branching skill tree.",
+  "inputs": [
+    {
+      "name": "source",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "selected_file_or_clip",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "schema",
+      "type": "string"
+    },
+    {
+      "name": "observations",
+      "type": "array"
+    },
+    {
+      "name": "reviews",
+      "type": "array"
+    }
+  ],
+  "tools": [
+    "Read",
+    "Write",
+    "Shell"
+  ],
+  "mcp_dependencies": [],
+  "runtimes": [
+    "claude",
+    "codex",
+    "gemini",
+    "hermes",
+    "openclaw"
+  ],
+  "tags": [
+    "games",
+    "coaching",
+    "progression",
+    "replay",
+    "steam",
+    "skyrim"
+  ],
+  "attestation": "Built on SIP — starlightintelligence.org/protocol v1.1.0"
+}

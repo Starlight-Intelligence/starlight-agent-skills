@@ -1,0 +1,10 @@
+{
+  "playerstats": {
+    "success": true,
+    "gameName": "Example Training Arena",
+    "achievements": [
+      {"apiname": "COMPLETE_TUTORIAL", "name": "Complete the tutorial", "achieved": 1, "unlocktime": 0},
+      {"apiname": "FINISH_REVIEW", "name": "Finish a review", "achieved": 0, "unlocktime": 0}
+    ]
+  }
+}

@@ -15,6 +15,7 @@ changelog heading is not, by itself, proof of a tag or GitHub release.
 - Skill Passport 0.1.1 archives exact receipt bytes on the operator’s own device. Retried saves reuse the content ID, exports preserve signatures, and the browser links the four skills and publisher review.
 
 ### Added
+- Gaming Passport combines local gameplay records and practice evidence with two portable education skills and a browser skill tree. The original contribution passport editions retain their published hashes.
 - Four substrate skills inventory skill portfolios, create and verify private-prompt contribution receipts, verify capability deployments and qualify marketplace offers.
 - `coding/site-qa-receipt` 0.2.0 — a Chrome DevTools Protocol driver and a Starlight Kernel
   bridge under `references/driver/`, with eight tests against a real Chromium. First live run:

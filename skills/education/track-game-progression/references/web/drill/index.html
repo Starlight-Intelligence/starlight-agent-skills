@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Play a six-signal timing drill and export the result to your Starlight Gaming Passport.">
+  <title>Signal Watch · Starlight Gaming Passport</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header><div class="shell mast"><a href="../">← Gaming Passport</a><span>Local practice</span></div></header>
+<main class="shell">
+  <p class="eyebrow">Practice quest · Timing</p>
+  <h1>Signal Watch<span>.</span></h1>
+  <p class="intro">Respond once when you see the ring. Hold still when you see the diamond. Six signals, each open for 2.4 seconds.</p>
+  <section class="console" aria-label="Practice arena">
+    <div class="arena">
+      <div class="rail"><span>Signal field</span><span id="position">Ready</span></div>
+      <div class="field">
+        <div id="glyph" class="glyph" data-cue="ready" aria-hidden="true"></div>
+        <p id="cue" role="status" aria-live="polite" aria-atomic="true">Ready to start</p>
+      </div>
+      <div class="actions">
+        <button id="start" type="button" disabled>Start quest</button>
+        <button id="respond" type="button" hidden>Respond <kbd>Space</kbd></button>
+        <button id="restart" class="subtle" type="button" hidden>Restart</button>
+      </div>
+    </div>
+    <aside>
+      <h2>Read the signal</h2>
+      <dl class="key">
+        <div><dt><i class="key-ring" aria-hidden="true"></i>Go</dt><dd>Press Space or tap Respond once.</dd></div>
+        <div><dt><i class="key-diamond" aria-hidden="true"></i>Hold</dt><dd>Leave the response button untouched.</dd></div>
+      </dl>
+      <p class="note">Only inputs during a signal count. Switching tabs ends an unfinished run.</p>
+    </aside>
+  </section>
+  <section id="results" hidden aria-labelledby="results-title">
+    <h2 id="results-title" tabindex="-1">Your run</h2>
+    <dl class="scorecard">
+      <div><dt>Go hits</dt><dd id="hits"></dd></div>
+      <div><dt>Missed Go signals</dt><dd id="omissions"></dd></div>
+      <div><dt>False starts on Hold</dt><dd id="false-starts"></dd></div>
+      <div><dt>Correct holds</dt><dd id="holds"></dd></div>
+      <div><dt>Median Go response</dt><dd id="latency"></dd></div>
+    </dl>
+    <p id="next-action"></p>
+    <p class="note">These figures describe this run on this device. Export the result, then choose <strong>Import passport</strong> in your gaming journal.</p>
+    <button type="button" id="download">Export run JSON ↓</button>
+  </section>
+  <noscript>Enable JavaScript to play the quest locally.</noscript>
+</main>
+</body>
+</html>

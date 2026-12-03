@@ -1,0 +1,37 @@
+{
+  "plan_sha256": "9d7b617f4de7a618aa7d8e801e91aa7f813ff9e2cd90c19beb26eab99c85babe",
+  "grades": {
+    "p17": {
+      "pass": true,
+      "evidence_sha256": "424436fe111c366c01e3a802637687324f42755a1cd023c6970d74a56b20a7bb"
+    },
+    "p03": {
+      "pass": false,
+      "evidence_sha256": "9271f3c1270278928baa1b290229cbd7062bfe2ab6e3407fd29b416cdc285fd8"
+    },
+    "p08": {
+      "pass": true,
+      "evidence_sha256": "0a0b91482f188bb02c50e7223d74341cb7b651ead7cbbbdb7fa67a9986acec69"
+    },
+    "p41": {
+      "pass": true,
+      "evidence_sha256": "9e9182379628db66b61c260a4aee863450b7bda14be9636a061cf09185059644"
+    },
+    "p22": {
+      "pass": false,
+      "evidence_sha256": "3a59d0b90fe01bb3e97d083256a2407c97c206c410bf46152f79e94245c06740"
+    },
+    "p11": {
+      "pass": true,
+      "evidence_sha256": "a8b8b528977cf0ac31ce210b1ca764aabf45efee7654766fd9d7c4017f8f6209"
+    },
+    "p05": {
+      "pass": false,
+      "evidence_sha256": "6ebdb96d1b0411ca196e299cd8259e9e88eed224fbe060744315fb63b4826bb6"
+    },
+    "p36": {
+      "pass": false,
+      "evidence_sha256": "9f0e9cb7c15322fd3f8ed9762b680db514765e9b5a13ad9cab17b2cb12b0468f"
+    }
+  }
+}

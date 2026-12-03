@@ -1038,6 +1038,38 @@
         ]
       },
       "priority": "high"
+    },
+    {
+      "skill": "track-game-progression",
+      "triggers": {
+        "keywords": [
+          "gaming passport",
+          "import game achievements",
+          "track my game progression",
+          "build a player skill tree"
+        ],
+        "file_patterns": [],
+        "commands": [
+          "/track-game-progression"
+        ]
+      },
+      "priority": "high"
+    },
+    {
+      "skill": "evaluate-practice-evidence",
+      "triggers": {
+        "keywords": [
+          "review practice evidence",
+          "assess a transfer task",
+          "compare practice attempts",
+          "design a practice evaluation"
+        ],
+        "file_patterns": [],
+        "commands": [
+          "/evaluate-practice-evidence"
+        ]
+      },
+      "priority": "high"
     }
   ]
 }

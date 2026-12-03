@@ -43,6 +43,12 @@ jobs:
       - name: Check the published marketplace projection
         run: python3 -B -m unittest discover -s plugins/starlight-skill-passport -p test_export_marketplace.py
 
+      - name: Exercise game observations and practice evaluations
+        run: |
+          node --test skills/education/track-game-progression/tests/*.test.mjs
+          python3 -B -m unittest discover -s skills/education/evaluate-practice-evidence/tests
+          python3 -B -m unittest discover -s plugins/starlight-skill-passport -p test_export_gaming.py
+
       - name: Check catalog is up to date
         run: |
           python3 scripts/generate_catalog.py
