@@ -1086,6 +1086,40 @@
         ]
       },
       "priority": "high"
+    },
+    {
+      "skill": "review-mission-decision",
+      "triggers": {
+        "keywords": [
+          "mission decision",
+          "guardian review",
+          "sentinel check",
+          "decision board",
+          "agent factory"
+        ],
+        "commands": [
+          "/review-mission-decision"
+        ],
+        "file_patterns": []
+      },
+      "priority": "high"
+    },
+    {
+      "skill": "publish-web-story",
+      "triggers": {
+        "keywords": [
+          "website copy",
+          "cinematic web design",
+          "answer engine optimization",
+          "generic landing page",
+          "AEO"
+        ],
+        "commands": [
+          "/publish-web-story"
+        ],
+        "file_patterns": []
+      },
+      "priority": "high"
     }
   ]
 }

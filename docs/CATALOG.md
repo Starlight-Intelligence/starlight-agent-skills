@@ -1,6 +1,6 @@
 # 🛰️ Starlight Agent Skills — Catalog
 
-The complete index of all **51 skills** in this library. Every skill ships as a self-contained, rich-portable package: a canonical `SKILL.md` (spec-compliant frontmatter), an optional `manifest.json`, and optional `examples/` + `tests/`. Skills run across Claude Code, Codex, Cursor, Gemini, OpenCode, and the Starlight Intelligence System — see [`adapters/`](../adapters/).
+The complete index of all **53 skills** in this library. Every skill ships as a self-contained, rich-portable package: a canonical `SKILL.md` (spec-compliant frontmatter), an optional `manifest.json`, and optional `examples/` + `tests/`. Skills run across Claude Code, Codex, Cursor, Gemini, OpenCode, and the Starlight Intelligence System — see [`adapters/`](../adapters/).
 
 > This file is generated. After adding or renaming a skill, run `python3 scripts/generate_catalog.py` to regenerate it, then `python3 scripts/validate_skills.py` to verify compliance.
 
@@ -18,7 +18,7 @@ _5 skills_
 
 ## 🧩 Substrate (income · payments · swarm)
 
-_10 skills_
+_11 skills_
 
 | Skill | Version | Description |
 |---|---|---|
@@ -30,6 +30,7 @@ _10 skills_
 | [`payments-mandate`](../skills/substrate/payments-mandate) | 0.1.0 | How an agent safely handles a payment mandate — verify authorization before any settlement, hold the spend cap, fail closed on doubt, and keep a human on eve... |
 | [`qualify-marketplace-offer`](../skills/substrate/qualify-marketplace-offer) | 0.1.0 | Use when a publisher wants to sell a skill, plugin or agent pack, qualify Stripe checkout and fulfillment, assess the margin on an edition, or admit a third-... |
 | [`release-skill-passport`](../skills/substrate/release-skill-passport) | 0.1.1 | Record which parts of a released artifact a human and an agent made. Use when a creator wants a contribution passport, a private prompt commitment, or an ind... |
+| [`review-mission-decision`](../skills/substrate/review-mission-decision) | 0.1.0 | Use when a builder needs a defensible AI decision about mission-critical operations, an agent factory, a new partner, a production rollout or a change affect... |
 | [`swarm-queen-coordination`](../skills/substrate/swarm-queen-coordination) | 0.1.0 | How a stream queen coordinates a worker swarm and runs the escalation contract that keeps money safe — queens run streams, the founder owns capital, humans h... |
 | [`verify-capability-deployment`](../skills/substrate/verify-capability-deployment) | 0.1.0 | Trace a shipped capability from source to a customer-observable result. Use when checking production claims across GitHub, Vercel, Cloudflare, Supabase, Comp... |
 
@@ -103,10 +104,11 @@ _12 skills_
 
 ## ✨ Brand & Voice
 
-_3 skills_
+_4 skills_
 
 | Skill | Version | Description |
 |---|---|---|
 | [`arcanea-mythic-overlay`](../skills/brand/arcanea-mythic-overlay) | 0.1.0 | Add an Arcanea mythic overlay to factual content — a canon-attributed narrative framing (Guardian/Luminor names, mythic register) layered over the real facts... |
 | [`frankx-authority-post`](../skills/brand/frankx-authority-post) | 0.1.0 | Write a FrankX authority post — an AI-Architect-voiced LinkedIn/X post that leads with a result, teaches one concrete lesson, and stays humble. Use when draf... |
+| [`publish-web-story`](../skills/brand/publish-web-story) | 0.1.0 | Use for website copy, cinematic web design, thin or generic marketing prose, technical SEO, AEO, and publishing content that visitors and agents can verify. |
 | [`starlight-voice`](../skills/brand/starlight-voice) | 0.1.0 | Apply the Starlight voice to any text — cool, premium, high-intellect, direct, technical, warm, playful; pattern recognition as poetry. Use when writing or r... |
