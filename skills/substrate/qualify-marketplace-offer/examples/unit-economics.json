@@ -1,0 +1,10 @@
+{
+  "currency": "EUR",
+  "net_receipts_minor": 5000,
+  "payment_fees_minor": 120,
+  "seller_payout_minor": 3000,
+  "delivery_minor": 100,
+  "support_minor": 300,
+  "expected_refund_cost_minor": 230,
+  "period_fixed_cost_minor": 30000
+}

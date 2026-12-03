@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "starlight-skill-passport",
+  "version": "0.1.0",
+  "description": "Organize a skill portfolio, record human and agent contributions, verify deployment evidence and qualify a marketplace offer.",
+  "author": {"name": "Starlight Intelligence Systems", "url": "https://starlightintelligence.ai"},
+  "repository": "https://github.com/Starlight-Intelligence/starlight-agent-skills",
+  "license": "MIT",
+  "keywords": ["skills", "provenance", "marketplace", "agents", "deployment"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Starlight Skill Passport",
+        "shortDescription": "Track skills and contributions",
+        "longDescription": "Find the source of each skill and plugin. Record what a person and their agent contributed to a released file, check what is actually deployed, and review the evidence for selling an edition. Use the bundled local tools or inspect the records directly.",
+        "developerName": "Starlight Intelligence Systems",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://starlightintelligence.ai",
+        "logo": "./assets/mark.svg",
+        "composerIcon": "./assets/mark.svg",
+        "defaultPrompt": ["Organize this repository's skills and plugins into a portfolio.", "Record my contribution and my agent's contribution to this file.", "Review whether this edition is ready to sell."]
+      }
+    }
+  }
+}

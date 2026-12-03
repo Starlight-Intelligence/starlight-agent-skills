@@ -1,0 +1,13 @@
+{
+  "name": "Starlight contribution passport",
+  "receipt_version": "starlight.contribution.v1",
+  "schema": "./contribution-v1.schema.json",
+  "create_and_verify": "./",
+  "streaming_cli": "./passport.py",
+  "skill": "https://github.com/Starlight-Intelligence/starlight-agent-skills/tree/main/skills/substrate/release-skill-passport",
+  "foundry": "https://starlightintelligence.ai/platform/foundry",
+  "attribution": "self-declared",
+  "processing": "local",
+  "artifact_digest": "SHA-256 of exact file bytes",
+  "prompt_commitment": "Optional SHA-256 of 64 lowercase hexadecimal salt characters, one LF, then exact prompt bytes. Keep the salt private."
+}

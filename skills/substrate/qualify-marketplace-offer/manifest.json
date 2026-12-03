@@ -1,0 +1,29 @@
+{
+  "id": "substrate/qualify-marketplace-offer",
+  "name": "qualify-marketplace-offer",
+  "version": "0.1.0",
+  "domain": "substrate",
+  "summary": "Qualify one commercial edition from merchant evidence, buyer delivery and unit contribution.",
+  "inputs": [
+    {"name": "edition", "type": "object", "required": true},
+    {"name": "seller_model", "type": "string", "required": true},
+    {"name": "receipts", "type": "array", "required": true},
+    {"name": "unit_economics", "type": "object", "required": false}
+  ],
+  "outputs": [
+    {"name": "edition", "type": "string"},
+    {"name": "environment", "type": "string"},
+    {"name": "seller_model", "type": "string"},
+    {"name": "status", "type": "string"},
+    {"name": "receipts", "type": "array"},
+    {"name": "missing", "type": "array"},
+    {"name": "contribution", "type": "object", "nullable": true},
+    {"name": "assumptions", "type": "array"},
+    {"name": "handoff", "type": "object"}
+  ],
+  "tools": ["Read"],
+  "mcp_dependencies": [],
+  "runtimes": ["claude", "codex", "cursor", "gemini", "opencode", "sis"],
+  "tags": ["marketplace", "skills", "stripe", "entitlements", "unit-economics"],
+  "attestation": "Built on SIP — starlightintelligence.org/protocol v1.1.0"
+}

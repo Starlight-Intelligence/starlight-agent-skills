@@ -977,6 +977,67 @@
         ]
       },
       "priority": "high"
+    },
+    {
+      "skill": "organize-skill-portfolio",
+      "triggers": {
+        "keywords": [
+          "organize skill portfolio",
+          "reconcile skill catalogs",
+          "inventory plugin descriptors"
+        ],
+        "file_patterns": [],
+        "commands": [
+          "/organize-skill-portfolio"
+        ]
+      },
+      "priority": "high"
+    },
+    {
+      "skill": "release-skill-passport",
+      "triggers": {
+        "keywords": [
+          "contribution passport",
+          "record human and agent contributions",
+          "verify a prompt commitment"
+        ],
+        "file_patterns": [],
+        "commands": [
+          "/release-skill-passport"
+        ]
+      },
+      "priority": "high"
+    },
+    {
+      "skill": "verify-capability-deployment",
+      "triggers": {
+        "keywords": [
+          "verify capability deployment",
+          "check skill deployment evidence",
+          "reconcile production capability"
+        ],
+        "file_patterns": [],
+        "commands": [
+          "/verify-capability-deployment"
+        ]
+      },
+      "priority": "high"
+    },
+    {
+      "skill": "qualify-marketplace-offer",
+      "triggers": {
+        "keywords": [
+          "qualify marketplace offer",
+          "verify paid skill delivery",
+          "assess seller payout readiness",
+          "skill unit economics"
+        ],
+        "file_patterns": [],
+        "commands": [
+          "/qualify-marketplace-offer"
+        ]
+      },
+      "priority": "high"
     }
   ]
 }

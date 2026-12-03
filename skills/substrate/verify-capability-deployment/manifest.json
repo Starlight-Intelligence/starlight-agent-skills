@@ -1,0 +1,27 @@
+{
+  "id": "substrate/verify-capability-deployment",
+  "name": "verify-capability-deployment",
+  "version": "0.1.0",
+  "domain": "substrate",
+  "summary": "Verify the exact production behavior and record scope-limited provider evidence.",
+  "inputs": [
+    {"name": "capability", "type": "string", "required": true},
+    {"name": "environment", "type": "string", "required": true},
+    {"name": "target", "type": "string", "required": true},
+    {"name": "expected_behavior", "type": "string", "required": true},
+    {"name": "revision", "type": "string", "required": false}
+  ],
+  "outputs": [
+    {"name": "capability", "type": "string"},
+    {"name": "environment", "type": "string"},
+    {"name": "revision", "type": "string"},
+    {"name": "observed_at", "type": "string"},
+    {"name": "claims", "type": "array"},
+    {"name": "next_check", "type": "string"}
+  ],
+  "tools": ["Read", "WebFetch"],
+  "mcp_dependencies": [],
+  "runtimes": ["claude", "codex", "cursor", "gemini", "opencode", "sis"],
+  "tags": ["deployment", "verification", "providers"],
+  "attestation": "Built on SIP — starlightintelligence.org/protocol v1.1.0"
+}
