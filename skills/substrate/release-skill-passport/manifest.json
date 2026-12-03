@@ -1,9 +1,9 @@
 {
   "id": "substrate/release-skill-passport",
   "name": "release-skill-passport",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "domain": "substrate",
-  "summary": "Create and verify exact-byte contribution receipts with optional private prompt commitments.",
+  "summary": "Create, verify and privately archive exact-byte contribution receipts with optional prompt commitments.",
   "inputs": [
     {
       "name": "artifact",
@@ -93,5 +93,5 @@
     "prompt",
     "release"
   ],
-  "attestation": "Built on SIP — starlightintelligence.org/protocol v1.1.0"
+  "attestation": "Built on SIP \u2014 starlightintelligence.org/protocol v1.1.0"
 }

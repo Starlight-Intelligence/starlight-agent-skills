@@ -1,7 +1,7 @@
 ---
 name: release-skill-passport
 description: "Record which parts of a released artifact a human and an agent made. Use when a creator wants a contribution passport, a private prompt commitment, or an independent check against the original file."
-metadata: {"version":"0.1.0","domain":"substrate","tags":"passport,provenance,agents,sha256,prompt,release"}
+metadata: {"version":"0.1.1","domain":"substrate","tags":"passport,provenance,agents,sha256,prompt,release"}
 ---
 
 # Release a contribution passport
@@ -45,7 +45,17 @@ The [browser edition](https://starlight-skill-passport.vercel.app/) runs the sam
 
 ### Optional private archive
 
-The [archive client](scripts/archive.py) targets the Starlight Platform Supabase project. It requires an active `contribution_passports` migration there, a publishable project key in `STARLIGHT_SUPABASE_PUBLISHABLE_KEY` and an authenticated user session in `STARLIGHT_USER_ACCESS_TOKEN`. Keep tokens in the runtime secret store. The user chooses to archive explicitly. From the skill directory run `python3 scripts/archive.py save artwork.receipt.json`, `list`, or `export <id> --out restored.json`. `delete <id>` permanently removes that user’s saved row. On an uncertain save, use `list` and `export` before retrying. Only receipt fields are sent; the artifact, prompt and salt stay local.
+Use the [offline archive](scripts/archive.py) to keep a personal collection of receipts on Linux, macOS or WSL. It creates an owner-private SQLite database under `~/.starlight-passports`. To keep a project's receipts separate, pass `--archive-dir /path/to/private-directory` before the command. Choose a directory on local storage under your control. An existing directory must allow access only to its owner. No account or network connection is required.
+
+```sh
+python3 scripts/archive.py save artwork.receipt.json
+python3 scripts/archive.py list --limit 20
+python3 scripts/archive.py list --limit 20 --after LAST_RECEIPT_ID
+python3 scripts/archive.py export RECEIPT_ID --out restored.json
+python3 scripts/archive.py delete RECEIPT_ID
+```
+
+The ID is SHA-256 of the exact receipt bytes. Saving the same bytes again returns the same ID. Whitespace changes produce a distinct edition. Export preserves the original bytes for detached signatures and creates a new private file. Listing returns IDs and artifact digests in ascending order; use `next_after` when present to continue. Deletion removes the selected archive entry. Backups, original files and exported copies have independent lifetimes. The archive accepts only validated passport JSON. Keep prompts, salts and signatures in separate files.
 
 ## Quality bar
 

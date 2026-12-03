@@ -11,6 +11,9 @@ changelog heading is not, by itself, proof of a tag or GitHub release.
 
 ## [Unreleased]
 
+### Changed
+- Skill Passport 0.1.1 archives exact receipt bytes on the operator’s own device. Retried saves reuse the content ID, exports preserve signatures, and the browser links the four skills and publisher review.
+
 ### Added
 - Four substrate skills inventory skill portfolios, create and verify private-prompt contribution receipts, verify capability deployments and qualify marketplace offers.
 - `coding/site-qa-receipt` 0.2.0 — a Chrome DevTools Protocol driver and a Starlight Kernel
