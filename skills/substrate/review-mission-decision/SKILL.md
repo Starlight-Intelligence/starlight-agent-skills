@@ -30,6 +30,10 @@ A bounded action, its owner, affected people, the baseline, resource limits, and
 
 Produce a short decision record with the observable case for proceeding or holding, original evidence, strongest objection, action owner, benefit, harm, remedy and checkpoint. Use the example input and run `python3 scripts/check_decision.py examples/rehearsal.json` for the portable preflight. Money fields are integer minor units of the same currency including the proposed action. Use null for an unknown cost. Missing evidence or an untested rollback yields hold. A passing preflight sends a proposal to its owner for review. It cannot authorize operations or independently authenticate evidence.
 
+## Run the factory rehearsal
+
+Run `python3 scripts/rehearse_event.py examples/event.json --ledger /path/to/tenant-review.sqlite` twice. The first invocation evaluates the decision and atomically records its receipt. The second retrieves that receipt. Reusing the event source and ID with changed contents fails. A hold remains a hold on redelivery. Use fresh event IDs for a fresh assessment. Only the digest, event identity and decision summary are stored. Use opaque nonpersonal identifiers and a protected ledger dedicated to the tenant. An upstream runtime must authenticate the event source and enforce access and authorization. The runner performs no remote action.
+
 ## Tools & MCP
 
 Read the owner's system of record first. Look up operation-level access on the current host. Use Vercel for deployment evidence on a Vercel-owned project, Cloudflare for the declared Worker or workflow, and Composio when an active scoped provider connection exists. Inspect a receipt before retrying a write. Keep artifacts tenant-local; use synthetic records for shared evals.
@@ -47,6 +51,6 @@ A pilot promises faster support replies. The customer still needs a working appe
 - [NIST AI RMF Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/) informs the governance, context, measurement and response questions.
 - [W3C PROV-O](https://www.w3.org/TR/prov-o/) supplies a model for connecting an artifact, the activity that produced it and the responsible actor.
 - [OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/) can correlate worker operations when the existing runtime exposes trace IDs.
-- [CloudEvents](https://cloudevents.io/) supplies an event envelope for a future transport adapter. This skill runs offline and emits a local decision summary.
+- [CloudEvents](https://cloudevents.io/) defines the event envelope accepted by the offline rehearsal runner.
 
 Built on SIP — Starlight Intelligence Protocol

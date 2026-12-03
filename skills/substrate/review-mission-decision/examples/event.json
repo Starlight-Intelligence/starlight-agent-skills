@@ -1,0 +1,31 @@
+{
+  "specversion": "1.0",
+  "source": "urn:starlight:synthetic:support",
+  "type": "ai.starlight.mission.review.requested.v1",
+  "id": "demo-001",
+  "data": {
+    "owner": "Example support lead",
+    "revision": "pilot-7",
+    "review_revision": "pilot-7",
+    "action": "Rehearse support queue routing on synthetic cases",
+    "alternative": "Keep the existing queue",
+    "beneficiary": "Customers waiting for access help",
+    "benefit": "Reach the correct queue on the first attempt",
+    "harm": "Lost appeal after an incorrect routing decision",
+    "remedy": "Return the ticket to human intake",
+    "stop_condition": "Any missed escalation",
+    "rollback": "Restore the saved routing configuration",
+    "dissent": "Small sample leaves weekend handoffs untested",
+    "evidence": [
+      "fixture:synthetic-queue-rehearsal"
+    ],
+    "currency": "EUR",
+    "cost_minor": 0,
+    "cap_minor": 0,
+    "source_checked": true,
+    "authority_checked": true,
+    "rollback_tested": true,
+    "mode": "rehearsal",
+    "open_objections": []
+  }
+}
