@@ -29,7 +29,7 @@ _10 skills_
 | [`organize-skill-portfolio`](../skills/substrate/organize-skill-portfolio) | 0.1.0 | Inventory and reconcile existing skills, plugins, MCP configurations and marketplace catalogs. Use when a maintainer needs to find duplicate capabilities, id... |
 | [`payments-mandate`](../skills/substrate/payments-mandate) | 0.1.0 | How an agent safely handles a payment mandate — verify authorization before any settlement, hold the spend cap, fail closed on doubt, and keep a human on eve... |
 | [`qualify-marketplace-offer`](../skills/substrate/qualify-marketplace-offer) | 0.1.0 | Use when a publisher wants to sell a skill, plugin or agent pack, qualify Stripe checkout and fulfillment, assess the margin on an edition, or admit a third-... |
-| [`release-skill-passport`](../skills/substrate/release-skill-passport) | 0.1.0 | Record which parts of a released artifact a human and an agent made. Use when a creator wants a contribution passport, a private prompt commitment, or an ind... |
+| [`release-skill-passport`](../skills/substrate/release-skill-passport) | 0.1.1 | Record which parts of a released artifact a human and an agent made. Use when a creator wants a contribution passport, a private prompt commitment, or an ind... |
 | [`swarm-queen-coordination`](../skills/substrate/swarm-queen-coordination) | 0.1.0 | How a stream queen coordinates a worker swarm and runs the escalation contract that keeps money safe — queens run streams, the founder owns capital, humans h... |
 | [`verify-capability-deployment`](../skills/substrate/verify-capability-deployment) | 0.1.0 | Trace a shipped capability from source to a customer-observable result. Use when checking production claims across GitHub, Vercel, Cloudflare, Supabase, Comp... |
 

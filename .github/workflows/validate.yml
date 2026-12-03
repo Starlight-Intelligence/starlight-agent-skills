@@ -37,6 +37,9 @@ jobs:
       - name: Validate example outputs against manifests
         run: python3 scripts/validate_examples.py
 
+      - name: Exercise passport and private archive CLIs
+        run: python3 -B -m unittest discover -s skills/substrate/release-skill-passport/tests
+
       - name: Check catalog is up to date
         run: |
           python3 scripts/generate_catalog.py
