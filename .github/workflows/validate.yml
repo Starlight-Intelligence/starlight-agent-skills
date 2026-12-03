@@ -40,6 +40,9 @@ jobs:
       - name: Exercise passport and private archive CLIs
         run: python3 -B -m unittest discover -s skills/substrate/release-skill-passport/tests
 
+      - name: Check the published marketplace projection
+        run: python3 -B -m unittest discover -s plugins/starlight-skill-passport -p test_export_marketplace.py
+
       - name: Check catalog is up to date
         run: |
           python3 scripts/generate_catalog.py

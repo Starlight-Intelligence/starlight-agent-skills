@@ -37,4 +37,12 @@ Keep the detached signature with the original receipt bytes. The signature ident
 
 ## Connect a community marketplace
 
+Use the [skills index](https://starlight-skill-passport.vercel.app/.well-known/skills/index.json) for native skills CLI discovery and [marketplace.json](https://starlight-skill-passport.vercel.app/marketplace.json) for publisher, edition, archive mirrors and release MCP metadata. To inspect the domain before installing, run:
+
+```sh
+npx skills@1.10.0 add https://starlight-skill-passport.vercel.app --list
+```
+
+Operators can generate the same files for either host with `python3 plugins/starlight-skill-passport/export_marketplace.py /tmp/skill-store`. Choose a new output directory outside the checkout. The exporter rebuilds the pinned archive, checks its published digest, and projects each packaged skill file byte for byte. Serve the generated root and its `.well-known` directory alongside the browser assets.
+
 Start with [discovery.json](https://starlight-skill-passport.vercel.app/discovery.json). It provides the shared receipt schema, the streaming CLI and the browser entry point. Keep private receipts and user sessions in a workspace the user controls. A public catalog can link a creator-approved receipt to the exact listed artifact and license revision. The repository mark uses the Starlight Intelligence System [identity asset](https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/5e1dea369ef09b07bafb743f8001dabbd5c0bf97/brand-assets/02-logos/favicon.svg).
