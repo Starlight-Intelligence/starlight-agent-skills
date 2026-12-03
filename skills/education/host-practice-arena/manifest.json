@@ -1,0 +1,25 @@
+{
+  "id": "education/host-practice-arena",
+  "name": "host-practice-arena",
+  "version": "0.1.0",
+  "domain": "education",
+  "summary": "Host replayable practice competitions and test new behavior in human, agent and mixed teams.",
+  "inputs": [
+    {"name":"edition","type":"object","required":true},
+    {"name":"lane","type":"string","required":true},
+    {"name":"observable_target","type":"string","required":true}
+  ],
+  "outputs": [
+    {"name":"edition","type":"string"},
+    {"name":"lane","type":"string"},
+    {"name":"evidence","type":"array"},
+    {"name":"feedback","type":"string"},
+    {"name":"next_trial","type":"string"},
+    {"name":"commercial_status","type":"string"}
+  ],
+  "tools":["Read","Write","Shell"],
+  "mcp_dependencies":[],
+  "runtimes":["codex","claude","gemini","opencode","hermes","openclaw"],
+  "tags":["coaching","competition","community","agents","product-pilots"],
+  "attestation":"Built on SIP — starlightintelligence.org/protocol v1.1.0"
+}

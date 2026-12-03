@@ -1,0 +1,32 @@
+{
+  "study_sha256": "0cdfa5cc960ad8383c00e23792ff943cbedeb842274de6785b04417f4107438c",
+  "criterion": "Exact release decision and four cent values. cases-sha256=e84f3e534ee27ffa263c715eb129c3ddbbf6df1d70ebb53d1f5619f4f30317fa",
+  "status": "complete",
+  "coverage": {
+    "planned_attempts": 8,
+    "graded_attempts": 8,
+    "planned_pairs": 4,
+    "matched_pairs": 4,
+    "planned_scenarios": 1,
+    "complete_scenarios": 1,
+    "k": 4
+  },
+  "arms": {
+    "baseline": {
+      "passes": 4,
+      "any_of_k": 1,
+      "all_of_k": 1
+    },
+    "coached": {
+      "passes": 4,
+      "any_of_k": 1,
+      "all_of_k": 1
+    }
+  },
+  "paired_changes": {
+    "improved": 0,
+    "regressed": 0,
+    "tied": 4
+  },
+  "next_action": "Review the failed rubric items, revise one coaching cue and freeze a new comparison."
+}

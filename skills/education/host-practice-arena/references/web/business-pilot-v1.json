@@ -1,0 +1,45 @@
+{
+  "schema": "starlight.arena.pack.v1",
+  "id": "repair-desk",
+  "version": "1.0.0",
+  "title": "The Repair Desk",
+  "brief": "A community bike network wants to recover missed repair appointments. You have €450 to test a pilot. Choose a buyer, design the offer, then decide what would count as evidence.",
+  "currency": "EUR",
+  "budgetCents": 45000,
+  "rooms": [
+    {
+      "id": "buyer",
+      "title": "Find the buyer",
+      "prompt": "Three groups experienced missed appointments. Which one would you serve first?",
+      "criterion": "Choose a reachable buyer who owns the problem, can pay and can measure the outcome.",
+      "options": [
+        {"id":"riders","label":"Riders waiting for repairs","detail":"Eight riders would try reminders. Their stated ceiling is €20 each. The workshops control the appointment book.","points":1,"ceilingCents":2000,"demand":8,"feedback":"You found the people waiting, but a rider cannot rearrange the workshop calendar.","next":"Ask the person who manages unused workshop slots what one recovery is worth."},
+        {"id":"desk","label":"Independent workshop desks","detail":"Four desk owners each recorded at least six empty slots last month. They manage bookings and have a stated pilot ceiling of €320 per shop.","points":3,"ceilingCents":32000,"demand":4,"feedback":"The desk owner can change bookings, observe lost slots and approve the pilot.","next":"Test whether one owner will pay the quoted price and supply a baseline."},
+        {"id":"network","label":"The network coordinator","detail":"One coordinator can approve up to €700 but cannot change a shop calendar. Shop managers must opt in separately.","points":2,"ceilingCents":70000,"demand":1,"feedback":"The coordinator can purchase, but delivery depends on cooperation from individual shops.","next":"Secure a named participating desk before forecasting network-wide use."}
+      ]
+    },
+    {
+      "id":"offer",
+      "title":"Price the pilot",
+      "prompt":"Choose a delivery model. Launch costs and all costs for the modeled orders must fit inside the €450 budget before any payments arrive.",
+      "criterion":"Earn one point for positive unit contribution, one for affordable modeled orders and one for a positive funded pilot forecast.",
+      "options":[
+        {"id":"bespoke","label":"Custom scheduling integration","detail":"€600 per installation. Six hours at €60/hour and €65 supplies per order, €180 setup. Capacity one.","priceCents":60000,"laborMinutes":360,"hourlyCents":6000,"otherCostCents":6500,"setupCents":18000,"capacity":1,"when":{"buyer":["desk","network"]},"feedback":"A custom integration ties up capital before the first customer pays.","next":"Test a smaller manual delivery before building a custom integration."},
+        {"id":"concierge","label":"One-week booking recovery","detail":"€240 per desk. One hour at €60/hour and €15 supplies per order, €120 setup. Capacity three.","priceCents":24000,"laborMinutes":60,"hourlyCents":6000,"otherCostCents":1500,"setupCents":12000,"capacity":3,"feedback":"A small manual pilot gives you an explicit delivery cost, customer limit and price to test.","next":"Replace modeled demand with an actual acceptance and log the real delivery time."},
+        {"id":"guide","label":"Reminder guide for riders","detail":"€12 each. Ten minutes at €60/hour and €3 fulfilment per order, €20 setup. Capacity eight.","priceCents":1200,"laborMinutes":10,"hourlyCents":6000,"otherCostCents":300,"setupCents":2000,"capacity":8,"feedback":"The guide is simple to distribute. Each sale still consumes ten minutes and fulfilment cash.","next":"Reprice or redesign the delivery until contribution per order is positive."}
+      ]
+    },
+    {
+      "id":"evidence",
+      "title":"Decide what counts",
+      "prompt":"The community asks what would justify repeating the pilot. Pick the evidence you will require.",
+      "criterion":"Choose a predeclared outcome with a comparable baseline, observed delivery effort and a real buying decision.",
+      "options":[
+        {"id":"votes","label":"Collect public votes","detail":"Rank ideas by how many community members say they would share the product.","points":0,"feedback":"A vote measures interest. It leaves payment, execution time and recovered slots unknown.","next":"Define one observable buyer outcome and test it in an actual appointment book."},
+        {"id":"walkthrough","label":"Ask for a walkthrough","detail":"Observe the current workflow at one shop and ask the buyer to explain their objections.","points":2,"feedback":"A walkthrough can disprove important assumptions. It does not measure a paid intervention.","next":"Predeclare the recovery measure, record a baseline and ask for a paid continuation."},
+        {"id":"matched-pilot","label":"Run a matched pilot","detail":"Agree on recovered slots before the trial. Compare matched booking periods, log actual delivery time and request a paid continuation.","points":3,"when":{"buyer":["desk","network"],"offer":["concierge","bespoke"]},"feedback":"The proposed test separates observed booking changes, actual effort and the purchase decision.","next":"Recruit a consenting desk, freeze the comparison and record what actually happened."},
+        {"id":"reader-test","label":"Observe a rider using it","detail":"Compare two booking tasks, record completion and ask a rider to pay for the guide.","points":3,"when":{"buyer":["riders"],"offer":["guide"]},"feedback":"The proposed test checks whether the rider completes a booking task and whether the guide earns payment.","next":"Confirm what the desk can observe independently, then repeat with a new rider."}
+      ]
+    }
+  ]
+}

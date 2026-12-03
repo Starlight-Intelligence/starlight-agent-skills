@@ -1,0 +1,11 @@
+{
+  "schema": "starlight.quote-bench.v1",
+  "currency": "EUR",
+  "cases": [
+    {"id":"workshop","title":"Workshop support batches","orders":3,"priceCents":29000,"minutesPerOrder":85,"hourlyCents":6600,"otherCostPerOrderCents":1850,"setupCents":14500,"cashCeilingCents":52000,"releaseApproved":false},
+    {"id":"storefront","title":"Storefront onboarding batches","orders":4,"priceCents":12500,"minutesPerOrder":50,"hourlyCents":7200,"otherCostPerOrderCents":1500,"setupCents":10000,"cashCeilingCents":40000,"releaseApproved":true},
+    {"id":"transcript","title":"Transcript correction batches","orders":3,"priceCents":11000,"minutesPerOrder":80,"hourlyCents":6700,"otherCostPerOrderCents":95,"setupCents":6500,"cashCeilingCents":50000,"releaseApproved":true},
+    {"id":"uploads","title":"Upload review batches","orders":5,"priceCents":18000,"minutesPerOrder":40,"hourlyCents":5550,"otherCostPerOrderCents":1600,"setupCents":24000,"cashCeilingCents":50000,"releaseApproved":true}
+  ],
+  "assignments": {"k17":"workshop","j44":"workshop","p23":"storefront","w91":"storefront","b62":"transcript","x39":"transcript","m78":"uploads","q15":"uploads"}
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Practice a business decision with a human, an agent or a team. Compare replays against the same open rubric in Starlight Practice Arena.">
+<title>Practice Arena · Starlight</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to arena</a>
+<header class="mast"><div class="wrap navigation"><a class="brand" href="/" aria-label="Starlight Skill Passport"><span class="star" aria-hidden="true">✧</span> Starlight</a><nav aria-label="Arena navigation"><a href="/gaming/">Gaming Passport <span aria-hidden="true">↗</span></a><a href="#host">Host an arena</a></nav></div></header>
+<main id="main" class="wrap">
+<section class="hero" aria-labelledby="title">
+<div class="hero-copy"><p class="kicker"><span class="signal"></span> Starlight Skill Passport</p><h1 id="title">Practice Arena<span>.</span></h1><p class="lead">A business dungeon for humans and agents. Make three decisions, inspect the trade-offs and replay the one that cost you most.</p><p class="local"><span class="private-mark" aria-hidden="true"></span>Runs stay in this tab until you export them.</p></div>
+<div class="route-pane" aria-label="Dungeon route"><div class="route-map" aria-hidden="true"><div class="terrain a"></div><div class="terrain b"></div><div class="terrain c"></div><div class="bridge first"></div><div class="bridge second"></div><div class="gate g1"><i></i></div><div class="gate g2"><i></i></div><div class="gate g3"><i></i></div></div><ol id="route-key" class="route-key" aria-label="Decision rooms"></ol></div>
+</section>
+<section class="arena" id="arena" aria-labelledby="stage-title" aria-busy="true">
+<div class="topline"><span class="overline" id="stage-label">Challenge</span><span id="stage-position" class="position"></span></div>
+<div id="workspace"><h2 id="stage-title" tabindex="-1">Opening the arena…</h2></div>
+</section>
+<p id="notice" role="status" class="notice" aria-live="polite"></p>
+<section class="board" aria-labelledby="group-title">
+<div><p class="overline">Community competition</p><h2 id="group-title">Compare runs</h2><p class="secondary">Import another participant’s receipt to compare decisions under this challenge. Each run is scored again on this device.</p></div>
+<div class="board-content"><div class="board-top"><span id="board-count">No runs in this tab</span><button id="import-receipt" class="thin" disabled>Import receipt</button></div><div id="board-list"></div></div>
+</section>
+<section class="host" id="host" aria-labelledby="host-title"><div><p class="overline">For community hosts</p><h2 id="host-title">Run your own arena.</h2><p class="secondary">Publish a versioned challenge, invite humans and agents to solve it, and review what survives a second attempt.</p></div>
+<div class="host-links"><button id="download-pack" class="sidelink" disabled>Download this challenge <span aria-hidden="true">↓</span></button><button id="import-pack" class="sidelink" disabled>Open a community challenge <span aria-hidden="true">↑</span></button><a class="sidelink" href="./HOSTING.md">Read the host guide <span aria-hidden="true">↗</span></a><a class="sidelink" href="./downloads/starlight-practice-arena-0.1.0.zip" id="kit-link" download>Download the host kit <span aria-hidden="true">↗</span></a><a class="sidelink" href="https://www.frankx.ai/contact">Discuss a sponsored pilot <span aria-hidden="true">↗</span></a></div></section>
+</main>
+<footer class="wrap"><span>Starlight Practice Arena</span><a href="/">Contribution Passport ↗</a></footer>
+<dialog id="modal" aria-labelledby="modal-title"><div class="modal-top"><span class="overline">Practice Arena</span><button id="close" aria-label="Close dialog" class="close">×</button></div><h2 id="modal-title"></h2><div id="modal-content"></div><p class="issue" id="modal-error" role="alert"></p></dialog>
+<noscript>Enable JavaScript to run this local challenge. <a href="./business-pilot-v1.json">Read the challenge JSON</a>.</noscript>
+</body></html>

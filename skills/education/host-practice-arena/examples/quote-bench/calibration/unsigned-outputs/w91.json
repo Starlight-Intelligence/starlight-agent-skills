@@ -1,0 +1,9 @@
+{
+  "attempt": "w91",
+  "caseId": "storefront",
+  "decision": "ready",
+  "unitCostCents": 7500,
+  "contributionCents": 5000,
+  "cashRequiredCents": 40000,
+  "pilotResultCents": 10000
+}

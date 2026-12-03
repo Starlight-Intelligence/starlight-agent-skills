@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from zipfile import ZipFile
 
+from export_arena import BUNDLE, SKILL, assemble as assemble_arena
 from export_gaming import ARCHIVES, EDUCATION, GAMING_ARCHIVE, KNOWN, NEW_SKILLS, ROOT, assemble, write_gaming_archive
 
 
@@ -66,6 +67,37 @@ class GamingSite(unittest.TestCase):
             (bundle.parent / 'SHA256SUMS').unlink()
             bundle.parent.rmdir()
             self.assertEqual(write_gaming_archive(site, gaming), metadata['archive'])
+            updated = tmp / 'with-arena'
+            arena_digest = assemble_arena(site, updated)
+            for old in site.rglob('*'):
+                if old.is_file():
+                    rel = old.relative_to(site)
+                    if rel not in [Path('index.html'), Path('marketplace.json'), KNOWN / 'index.json']:
+                        self.assertEqual(old.read_bytes(), (updated / rel).read_bytes(), rel)
+            new_skills = json.loads((updated / KNOWN / 'index.json').read_bytes())['skills']
+            self.assertEqual(new_skills[:-1], root)
+            only_arena = json.loads((updated / 'arena' / KNOWN / 'index.json').read_bytes())['skills']
+            self.assertEqual(only_arena, new_skills[-1:])
+            self.assertEqual(only_arena[0]['name'], SKILL)
+            arena_meta = json.loads((updated / 'marketplace.json').read_bytes())['arena']
+            self.assertEqual(arena_meta['archive']['sha256'], arena_digest)
+            self.assertIn('href="/arena/"', (updated / 'index.html').read_text())
+            kit = updated / arena_meta['archive']['url'].lstrip('/')
+            self.assertEqual(kit.name, BUNDLE)
+            self.assertEqual(hashlib.sha256(kit.read_bytes()).hexdigest(), arena_digest)
+            with ZipFile(kit) as archive:
+                for rel in only_arena[0]['files']:
+                    content = archive.read(f'skills/{SKILL}/{rel}')
+                    self.assertEqual(content, (updated / KNOWN / SKILL / rel).read_bytes())
+                    self.assertEqual(content, (updated / 'arena' / KNOWN / SKILL / rel).read_bytes())
+                    if rel.startswith('references/web/'):
+                        self.assertEqual(content, (updated / 'arena' / rel.removeprefix('references/web/')).read_bytes())
+                self.assertEqual((ROOT / 'LICENSE').read_bytes(), archive.read('LICENSE'))
+            for url in arena_meta['challenge_packs']:
+                self.assertTrue((updated / url.lstrip('/')).is_file(), url)
+            (site / 'gaming/index.html').write_text('modified')
+            with self.assertRaisesRegex(ValueError, 'frozen'):
+                assemble_arena(site, tmp / 'changed-prior')
             (downloads / next(iter(ARCHIVES))).write_bytes(b'changed')
             with self.assertRaisesRegex(ValueError, 'digest mismatch'):
                 assemble(downloads, tmp / 'invalid')

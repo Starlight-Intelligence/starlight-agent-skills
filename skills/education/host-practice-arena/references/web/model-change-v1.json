@@ -1,0 +1,36 @@
+{
+  "schema": "starlight.arena.pack.v1",
+  "id": "model-change",
+  "version": "1.0.0",
+  "title": "The Model Switch",
+  "brief": "A support cooperative wants to test a new model for drafting replies. You have €460 in working cash. Choose who owns acceptance, price a bounded trial, and decide what evidence earns another run.",
+  "currency": "EUR",
+  "budgetCents": 46000,
+  "rooms": [
+    {
+      "id": "owner", "title": "Find the decision owner", "prompt": "Which team can give you a measurable decision at the end of a trial?", "criterion": "Identify a reachable buyer with graders, a baseline, and authority to accept a deliverable.",
+      "options": [
+        {"id":"support","label":"Support QA lead","detail":"Four team leads can each sponsor a batch up to €220. The QA lead controls a blinded queue of resolved tickets.","points":3,"ceilingCents":22000,"demand":4,"feedback":"A named owner can score historical tickets without contacting customers.","next":"Freeze the tickets, permission scope and acceptance rule before running models."},
+        {"id":"guild","label":"Community guild","detail":"Two guilds can each spend €140. Their moderators volunteer to review answers but have no recorded baseline yet.","points":2,"ceilingCents":14000,"demand":2,"feedback":"The audience is reachable. Volunteer enthusiasm alone does not give you a comparison.","next":"Collect independent baseline outputs before recruiting more moderators."},
+        {"id":"followers","label":"Social followers","detail":"A poll favors the new model. There are no committed buyers, review slots or approved budget.","points":0,"ceilingCents":0,"demand":0,"feedback":"The poll predicts attention. It leaves purchase authority and grading unresolved.","next":"Recruit a single team that can approve a bounded test."}
+      ]
+    },
+    {
+      "id":"trial","title":"Budget the experiment","prompt":"Choose a trial that can be delivered inside the buyer's ceiling and your working cash.","criterion":"Keep positive unit contribution, fund the planned orders, and cover setup.",
+      "options":[
+        {"id":"paired","label":"Paired offline replay","detail":"€180 per batch. 60 reviewer minutes at €60/hour, €15 variable tooling, €110 setup, up to four batches.","priceCents":18000,"laborMinutes":60,"hourlyCents":6000,"otherCostCents":1500,"setupCents":11000,"capacity":4,"feedback":"Paired offline replay keeps each tool on the same ticket and the reviewer inside the test budget.","next":"Account for retried calls and review time in the paired record."},
+        {"id":"micro","label":"Two micro-batches","detail":"€120 per batch. 45 reviewer minutes at €60/hour, €10 tooling, €70 setup, two-batch limit.","priceCents":12000,"laborMinutes":45,"hourlyCents":6000,"otherCostCents":1000,"setupCents":7000,"capacity":2,"feedback":"A small run can establish a workflow. Sampling uncertainty stays material.","next":"Use fresh cases before increasing volume."},
+        {"id":"showcase","label":"Live model showcase","detail":"€300 per session. 100 minutes at €60/hour, €40 tooling, €240 setup, one session.","priceCents":30000,"laborMinutes":100,"hourlyCents":6000,"otherCostCents":4000,"setupCents":24000,"capacity":1,"feedback":"A presentation has a different buyer ceiling and does not establish task performance.","next":"Scope a blind replay the buyer can actually fund."}
+      ]
+    },
+    {
+      "id":"promotion","title":"Decide what graduates","prompt":"Which evidence would justify a bounded next deployment?","criterion":"Compare the observable behavior, capture costs and failures, and assign an owner to approve any rollout.",
+      "options":[
+        {"id":"gated","label":"Blind holdout and rollback","detail":"On fresh cases, compare accepted drafts and unsafe sends. Include failed calls, human time and a named rollback owner.","points":3,"feedback":"The evidence can support a reversible rollout decision for this workflow.","next":"Repeat on a separate queue with the same rubric; retain the last known good configuration."},
+        {"id":"modtest","label":"Recruit blinded graders first","detail":"Freeze a small unanswered case set and assign two volunteer graders before announcing a winner.","when":{"owner":["guild","followers"]},"points":3,"feedback":"You established a way to observe behavior before increasing cost.","next":"Collect a baseline under the same permission boundary."},
+        {"id":"demos","label":"Use the best three examples","detail":"Publish the three clearest replies and announce that the new model wins.","points":0,"feedback":"Selecting successes hides omissions, errors and buyer review time.","next":"Grade all preregistered cases, including runs that failed to return."},
+        {"id":"latency","label":"Record median latency","detail":"Track response speed on every trial and postpone review of the actual replies.","points":1,"feedback":"Latency is observable. It leaves acceptance and permission handling unanswered.","next":"Pair latency with a rubric for the requested action."}
+      ]
+    }
+  ]
+}

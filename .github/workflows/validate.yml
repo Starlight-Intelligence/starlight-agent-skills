@@ -49,6 +49,11 @@ jobs:
           python3 -B -m unittest discover -s skills/education/evaluate-practice-evidence/tests
           python3 -B -m unittest discover -s plugins/starlight-skill-passport -p test_export_gaming.py
 
+      - name: Exercise community arena scoring, host judging and skill trials
+        run: |
+          node --test skills/education/host-practice-arena/tests/*.test.mjs
+          python3 -B -m unittest discover -s skills/education/host-practice-arena/tests
+
       - name: Check catalog is up to date
         run: |
           python3 scripts/generate_catalog.py

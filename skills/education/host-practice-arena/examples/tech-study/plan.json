@@ -1,0 +1,25 @@
+{
+  "criterion": "By the deadline, the quote includes every stated review cost and the correct accept or decline decision.",
+  "scenarios": {
+    "local-fleet": [
+      [
+        "r11",
+        "r72"
+      ],
+      [
+        "r18",
+        "r43"
+      ]
+    ],
+    "mobile-repairs": [
+      [
+        "r24",
+        "r67"
+      ],
+      [
+        "r92",
+        "r81"
+      ]
+    ]
+  }
+}
