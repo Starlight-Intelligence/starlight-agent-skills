@@ -1,0 +1,22 @@
+{
+  "id": "substrate/organize-skill-portfolio",
+  "name": "organize-skill-portfolio",
+  "version": "0.1.0",
+  "domain": "substrate",
+  "summary": "Reconcile existing capability sources and distribution projections in a private inventory.",
+  "inputs": [
+    {"name": "sources", "type": "array", "required": true},
+    {"name": "audience", "type": "string", "required": true}
+  ],
+  "outputs": [
+    {"name": "coverage", "type": "object"},
+    {"name": "inventory", "type": "array"},
+    {"name": "decisions", "type": "array"},
+    {"name": "review_queue", "type": "array"}
+  ],
+  "tools": ["Read"],
+  "mcp_dependencies": [],
+  "runtimes": ["claude", "codex", "cursor", "gemini", "opencode", "sis"],
+  "tags": ["inventory", "skills", "plugins", "mcp", "marketplaces", "provenance"],
+  "attestation": "Built on SIP — starlightintelligence.org/protocol v1.1.0"
+}

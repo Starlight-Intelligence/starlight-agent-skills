@@ -1,0 +1,97 @@
+{
+  "id": "substrate/release-skill-passport",
+  "name": "release-skill-passport",
+  "version": "0.1.0",
+  "domain": "substrate",
+  "summary": "Create and verify exact-byte contribution receipts with optional private prompt commitments.",
+  "inputs": [
+    {
+      "name": "artifact",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "creator",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "agent",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "human_contribution",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "agent_contribution",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "license",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "prompt",
+      "type": "string",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "schema",
+      "type": "string"
+    },
+    {
+      "name": "artifact_sha256",
+      "type": "string"
+    },
+    {
+      "name": "creator",
+      "type": "string"
+    },
+    {
+      "name": "agent",
+      "type": "string"
+    },
+    {
+      "name": "human_contribution",
+      "type": "string"
+    },
+    {
+      "name": "agent_contribution",
+      "type": "string"
+    },
+    {
+      "name": "license",
+      "type": "string"
+    }
+  ],
+  "tools": [
+    "Read",
+    "Write",
+    "Shell"
+  ],
+  "mcp_dependencies": [],
+  "runtimes": [
+    "claude",
+    "codex",
+    "cursor",
+    "gemini",
+    "opencode",
+    "sis"
+  ],
+  "tags": [
+    "passport",
+    "provenance",
+    "agents",
+    "sha256",
+    "prompt",
+    "release"
+  ],
+  "attestation": "Built on SIP — starlightintelligence.org/protocol v1.1.0"
+}

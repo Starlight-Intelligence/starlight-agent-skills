@@ -1,6 +1,6 @@
 # 🛰️ Starlight Agent Skills — Catalog
 
-The complete index of all **44 skills** in this library. Every skill ships as a self-contained, rich-portable package: a canonical `SKILL.md` (spec-compliant frontmatter), an optional `manifest.json`, and optional `examples/` + `tests/`. Skills run across Claude Code, Codex, Cursor, Gemini, OpenCode, and the Starlight Intelligence System — see [`adapters/`](../adapters/).
+The complete index of all **48 skills** in this library. Every skill ships as a self-contained, rich-portable package: a canonical `SKILL.md` (spec-compliant frontmatter), an optional `manifest.json`, and optional `examples/` + `tests/`. Skills run across Claude Code, Codex, Cursor, Gemini, OpenCode, and the Starlight Intelligence System — see [`adapters/`](../adapters/).
 
 > This file is generated. After adding or renaming a skill, run `python3 scripts/generate_catalog.py` to regenerate it, then `python3 scripts/validate_skills.py` to verify compliance.
 
@@ -18,7 +18,7 @@ _5 skills_
 
 ## 🧩 Substrate (income · payments · swarm)
 
-_6 skills_
+_10 skills_
 
 | Skill | Version | Description |
 |---|---|---|
@@ -26,8 +26,12 @@ _6 skills_
 | [`agentic-income`](../skills/substrate/agentic-income) | 0.1.0 | The substrate operating brain for building income systems with AI agents. Use when planning, building, or scaling an affiliate/content/product income network... |
 | [`capability-foundry`](../skills/substrate/capability-foundry) | 0.1.0 | Turn an outcome into a portable agent skill or plugin draft with Starlight Capability Foundry. Use when someone asks to create, adapt, export, or evaluate a... |
 | [`notion-operating-system`](../skills/substrate/notion-operating-system) | 0.1.0 | Design safe, private-first Notion operating systems, estate audits, parallel rebuilds, template systems, and public mirrors. Use when asked to map a Notion w... |
+| [`organize-skill-portfolio`](../skills/substrate/organize-skill-portfolio) | 0.1.0 | Inventory and reconcile existing skills, plugins, MCP configurations and marketplace catalogs. Use when a maintainer needs to find duplicate capabilities, id... |
 | [`payments-mandate`](../skills/substrate/payments-mandate) | 0.1.0 | How an agent safely handles a payment mandate — verify authorization before any settlement, hold the spend cap, fail closed on doubt, and keep a human on eve... |
+| [`qualify-marketplace-offer`](../skills/substrate/qualify-marketplace-offer) | 0.1.0 | Use when a publisher wants to sell a skill, plugin or agent pack, qualify Stripe checkout and fulfillment, assess the margin on an edition, or admit a third-... |
+| [`release-skill-passport`](../skills/substrate/release-skill-passport) | 0.1.0 | Record which parts of a released artifact a human and an agent made. Use when a creator wants a contribution passport, a private prompt commitment, or an ind... |
 | [`swarm-queen-coordination`](../skills/substrate/swarm-queen-coordination) | 0.1.0 | How a stream queen coordinates a worker swarm and runs the escalation contract that keeps money safe — queens run streams, the founder owns capital, humans h... |
+| [`verify-capability-deployment`](../skills/substrate/verify-capability-deployment) | 0.1.0 | Trace a shipped capability from source to a customer-observable result. Use when checking production claims across GitHub, Vercel, Cloudflare, Supabase, Comp... |
 
 ## 🌌 Cosmos (flagship pack)
 
