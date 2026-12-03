@@ -1,0 +1,41 @@
+{
+  "id": "substrate/review-mission-decision",
+  "name": "review-mission-decision",
+  "version": "0.1.0",
+  "domain": "substrate",
+  "summary": "Evaluate a consequential proposal against beneficiary, evidence, authority, rollback and budget.",
+  "inputs": [
+    {
+      "name": "brief",
+      "type": "object",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "disposition",
+      "type": "string"
+    },
+    {
+      "name": "reasons",
+      "type": "array"
+    }
+  ],
+  "tools": [
+    "Read"
+  ],
+  "mcp_dependencies": [],
+  "runtimes": [
+    "claude",
+    "codex",
+    "cursor",
+    "gemini",
+    "opencode",
+    "sis"
+  ],
+  "tags": [
+    "mission decision",
+    "guardian review"
+  ],
+  "attestation": "Built on SIP — starlightintelligence.org/protocol v1.1.0"
+}

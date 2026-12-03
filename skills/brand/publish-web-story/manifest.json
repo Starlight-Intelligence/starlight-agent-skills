@@ -1,0 +1,49 @@
+{
+  "id": "brand/publish-web-story",
+  "name": "publish-web-story",
+  "version": "0.1.0",
+  "domain": "brand",
+  "summary": "Edit and verify a source-backed web story across the human, search and agent experience.",
+  "inputs": [
+    {
+      "name": "brief",
+      "type": "object",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "reader_question",
+      "type": "string"
+    },
+    {
+      "name": "source",
+      "type": "string"
+    },
+    {
+      "name": "action",
+      "type": "string"
+    },
+    {
+      "name": "release_state",
+      "type": "string"
+    }
+  ],
+  "tools": [
+    "Read"
+  ],
+  "mcp_dependencies": [],
+  "runtimes": [
+    "claude",
+    "codex",
+    "cursor",
+    "gemini",
+    "opencode",
+    "sis"
+  ],
+  "tags": [
+    "website copy",
+    "cinematic web design"
+  ],
+  "attestation": "Built on SIP — starlightintelligence.org/protocol v1.1.0"
+}
