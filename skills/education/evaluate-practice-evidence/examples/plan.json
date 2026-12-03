@@ -1,0 +1,7 @@
+{
+  "criterion": "Before the team leaves cover, signal the chosen route and identify its visible fallback point.",
+  "scenarios": {
+    "bridge-crossing": [["p17", "p03"], ["p08", "p41"]],
+    "supply-escort": [["p22", "p11"], ["p05", "p36"]]
+  }
+}

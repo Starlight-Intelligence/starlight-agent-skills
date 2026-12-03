@@ -46,3 +46,33 @@ npx skills@1.10.0 add https://starlight-skill-passport.vercel.app --list
 Operators can generate the same files for either host with `python3 plugins/starlight-skill-passport/export_marketplace.py /tmp/skill-store`. Choose a new output directory outside the checkout. The exporter rebuilds the pinned archive, checks its published digest, and projects each packaged skill file byte for byte. Serve the generated root and its `.well-known` directory alongside the browser assets.
 
 Start with [discovery.json](https://starlight-skill-passport.vercel.app/discovery.json). It provides the shared receipt schema, the streaming CLI and the browser entry point. Keep private receipts and user sessions in a workspace the user controls. A public catalog can link a creator-approved receipt to the exact listed artifact and license revision. The repository mark uses the Starlight Intelligence System [identity asset](https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/5e1dea369ef09b07bafb743f8001dabbd5c0bf97/brand-assets/02-logos/favicon.svg).
+
+## Gaming Passport
+
+[Open the gaming skill tree](https://starlight-skill-passport.vercel.app/gaming/). Start with your own play evidence, choose a practice goal and keep the resulting journal on your device. You can export a journal, then use the contribution passport to fingerprint the exact export before sharing it with a coach. A player's reported observation, a locally parsed game file and a reviewed practice attempt describe different evidence.
+
+The two companion skills are [Track Game Progression](../../skills/education/track-game-progression/SKILL.md) and [Evaluate Practice Evidence](../../skills/education/evaluate-practice-evidence/SKILL.md). The second compares an observable behavior across baseline and coached attempts. A coach or guild can use the comparison to choose the next practice session. Academy assessment and credential issuance follow their own review process.
+
+The [Gaming Practice kit](https://starlight-skill-passport.vercel.app/gaming/downloads/starlight-gaming-practice-0.1.0.zip) contains both complete skills and the MIT license. Verify it with the [gaming edition's SHA256SUMS](https://starlight-skill-passport.vercel.app/gaming/downloads/SHA256SUMS). Run a local player's skill tree in a browser or install the same skills for an agent.
+
+```sh
+npx skills add https://starlight-skill-passport.vercel.app/gaming --list
+npx skills add https://starlight-skill-passport.vercel.app/gaming --skill track-game-progression evaluate-practice-evidence -a codex
+```
+
+The same install accepts `-a hermes-agent` or `-a openclaw`. The [Signal Watch quest](https://starlight-skill-passport.vercel.app/gaming/drill/) generates a six-cue practice result that a player can export straight into their journal.
+
+Creators, coaches and guild operators can [request a pilot through FrankX](https://www.frankx.ai/contact). Describe one game, one observable practice goal and the evidence players are willing to share. Keep account identifiers and private logs out of the inquiry.
+
+### Rebuild the hosting projection
+
+From the repository root, supply a directory containing the two published Skill Passport ZIPs for 0.1.0 and 0.1.1. Use a fresh output directory outside the checkout. Both archive digests are verified during the build.
+
+```sh
+python3 plugins/starlight-skill-passport/export_gaming.py /path/to/downloads /tmp/passport-site
+python3 -m http.server --directory /tmp/passport-site 8080
+```
+
+The root skills index contains six packages. The index under `gaming/.well-known/skills` exposes the two education skills. `marketplace.json` carries the gaming entry point, edition, bundle URL and digest. The frozen four-skill downloads come from the release archive. The static host needs to serve nested `.well-known` paths and directory indexes.
+
+The owning surface is Starlight Gaming Passport, using the SIS brand. The primary task is to turn a selected game observation into a reviewed practice attempt and retain the evidence on the player's device. The [design contract](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/e25fab4c5a0dac2ea8c7b91e9397972f5af4b454/portfolio/frontier-experience-constitution.md) governs this edition. The [browser smoke test](../../skills/education/track-game-progression/tests/browser.py) exercises the journal on phone, tablet and desktop widths. The [quest smoke test](../../skills/education/track-game-progression/tests/signal_watch_browser.py) exercises the full scored run and import. Both use synthetic observations.

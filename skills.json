@@ -37,7 +37,9 @@
         "organize-skill-portfolio",
         "release-skill-passport",
         "verify-capability-deployment",
-        "qualify-marketplace-offer"
+        "qualify-marketplace-offer",
+        "track-game-progression",
+        "evaluate-practice-evidence"
       ]
     }
   ]

@@ -1,0 +1,26 @@
+{
+  "id": "education/evaluate-practice-evidence",
+  "name": "evaluate-practice-evidence",
+  "version": "0.1.0",
+  "domain": "education",
+  "summary": "Compare blinded, matched practice trials and distinguish observed success, repeatability and missing evidence.",
+  "inputs": [
+    {"name": "plan", "type": "object", "required": true},
+    {"name": "scores", "type": "object", "required": true},
+    {"name": "key", "type": "object", "required": true}
+  ],
+  "outputs": [
+    {"name": "study_sha256", "type": "string"},
+    {"name": "criterion", "type": "string"},
+    {"name": "status", "type": "string"},
+    {"name": "coverage", "type": "object"},
+    {"name": "arms", "type": "object"},
+    {"name": "paired_changes", "type": "object"},
+    {"name": "next_action", "type": "string"}
+  ],
+  "tools": ["Read"],
+  "mcp_dependencies": [],
+  "runtimes": ["claude", "codex", "cursor", "gemini", "opencode", "sis"],
+  "tags": ["practice", "evaluation", "evidence", "coaching", "games"],
+  "attestation": "Built on SIP — starlightintelligence.org/protocol v1.1.0"
+}
