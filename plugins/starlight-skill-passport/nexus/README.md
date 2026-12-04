@@ -1,6 +1,6 @@
 # Nexus Passport
 
-Nexus is an additional route on the existing Skill Passport host. Open the Starlight identity, switch to its Arcanea representation, import a source reference, and send the same identity through Bellwater. The initial profile is Frank’s local showcase. The Products Queen and its member roles come from the existing [agent stack](https://github.com/frankxai/agentic-ops/blob/aae2dbd6040769264409158e4ce2c46ded4391e9/docs/AGENT-STACK.md). Editing this device’s copy grants no authority over those agents.
+Open the Bellwater Field Journal on the existing Skill Passport host. Choose **Play Bellwater** to enter the tidal lock, or **Open my passport** for the two identity views, artifact shelf, swarm and discipline-specific mastery. The journal offers an optional offline download. The game plays entirely on the device and field sounds require an explicit tap. The initial profile is Frank’s local showcase. The Products Queen and its member roles come from the existing [agent stack](https://github.com/frankxai/agentic-ops/blob/aae2dbd6040769264409158e4ce2c46ded4391e9/docs/AGENT-STACK.md). Editing this device’s copy grants no authority over those agents.
 
 From the repository root:
 
@@ -14,7 +14,7 @@ BASE_URL=http://127.0.0.1:8388/nexus/ python3 plugins/starlight-skill-passport/n
 
 ## Ownership and progression
 
-An actor, a representation and a provider account have separate identifiers. A personal inventory references the provider’s original artifact. It can hold an entry with unspecified rights. The source’s access controls still apply when the holder opens it. Public references support discovery. Distribution and commercial use require their own grant. The [provider guide](providers.md) defines input, redaction and replay handling.
+An actor, a representation and a provider account have separate identifiers. A personal inventory references the provider’s original artifact. It can hold an entry with unspecified rights. The source’s access controls still apply when the holder opens it. Public references support discovery. Distribution and commercial use require their own grant. The [hosting note](hosting.md) covers the cost and deployment decision. The [provider guide](providers.md) defines input, redaction and replay handling.
 
 | System | Authority | What crosses the boundary |
 | --- | --- | --- |

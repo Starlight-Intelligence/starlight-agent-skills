@@ -1,0 +1,49 @@
+{
+  "id": "bellwater-lantern-landing",
+  "title": "Fresh water at Lantern Landing",
+  "createdOn": "2026-12-04",
+  "provider": "OpenAI image generation",
+  "interface": "image_gen",
+  "model": null,
+  "measuredProviderCost": null,
+  "canonState": "creator-scenario proposal",
+  "sourceScene": "https://github.com/Arcanea-Labs/arcanea-ai-app/issues/812",
+  "visualReference": {
+    "path": "web/assets/bellwater-cartographer-960.webp",
+    "sha256": "24d21bfc0d6fc35737bcf6a9526d681782a8dc932c5f1f74952b6099d9cb1b68",
+    "provenance": "art-provenance.json"
+  },
+  "gameState": "completed expedition",
+  "thirdPartyArtwork": [],
+  "commercialClearance": "unreviewed",
+  "publicLicense": null,
+  "humanCreativeAcceptance": null,
+  "alt": "At Lantern Landing, the keeper raises an amber lamp as fresh water runs down the steps and a resident cups it in both hands.",
+  "review": "The newly lit village, the resident drawing water and the keeper's raised lamp visibly resolve the watercourse story. The creature and its bell belong to the preceding encounter. The mobile image preserves the lamp and the flowing water.",
+  "source": {
+    "format": "PNG",
+    "width": 1672,
+    "height": 941,
+    "bytes": 3042949,
+    "sha256": "8aaf5743d147d5f97af78c1056b6727abef462030546655d8485ccb9705cc833"
+  },
+  "renditions": [
+    {
+      "path": "web/assets/bellwater-landing-540.webp",
+      "format": "WebP",
+      "width": 540,
+      "height": 304,
+      "bytes": 42036,
+      "sha256": "fdc5c0ef51193982c19deaccc277d3b7e73a3897542579adc80fa0c9c9483687"
+    },
+    {
+      "path": "web/assets/bellwater-landing-960.webp",
+      "format": "WebP",
+      "width": 960,
+      "height": 540,
+      "bytes": 130402,
+      "sha256": "e4f4fb29ffbe6231fbd390be885b8079e0c3e0eaa885b489b2914a7fc523c260"
+    }
+  ],
+  "prompt": "A single new landscape cinematic ending illustration, 16:9 widescreen, for the Bellwater Sluice story. The supplied Bellwater image is reference ONLY for consistent world materials and original art style: hand-inked animation figures, rich painterly limestone/basalt, carried bronze tools, deep river greens. Show a completely new location and shift from the old lock to its upstream destination, Lantern Landing, during a quiet dusk after success. This is a human moment of earned relief. Close middle distance on the right third: an older sturdy woman sluice keeper, silvery dark braid, practical russet wool coat, lifts a single glowing amber-glass oil lamp out from her body, off shoulder height; one striking lit face in three-quarter profile and a genuine restrained smile, looking across at the household. Midground center: freshwater flows visibly for the first time up to the lowest stair through a central cut-stone channel, silver dusk on the new water, a household member leaning to cup the clean water. An inhabited row of salt-worn ochre and chalk-stucco houses clings to terraces above the dark basalt quay, tactile tide marks cut on their threshold blocks. Window lights come on under a deep muted cyan-blue evening sky, a band of warm apricot above the rooftops. Left third darker with shaded quay and quiet water, leave compositional room for game copy; preserve water, woman and lamp in the central 76% against mobile crop. Distinct silhouettes and visibly joyful red-amber window reflections, no crowds, no cheering, no monster, no hero traveler, no brass bell, no battle, no triumph iconography. Avoid being uniformly dark. Calm, luminous, tactile Arcanean realm illustration, mature, assured, narrative details used sparingly, upscale anime cinema composition; moderately bold ink contours. No lettering, no inscriptions, no graphics or UI. Full bleed horizontal image."
+}

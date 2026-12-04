@@ -289,14 +289,24 @@ function draw(canvas, open, wing, complete, large = false) {
 
 const limit = 240;
 const stages = {
-  landing: ["Bellwater Sluice", pack.subtitle],
-  approach: ["The blind intake", "Two clean arcs cross the silt. Read the feeding bed for a clean opening, or gather Saltlight for two charges at the cost of one breath."],
-  first: ["Silt pleat", "Loosen the grazer’s hold to reach the tuning bench."],
-  bench: ["The tuning bench", "A shed Echo husk and a Saltlight crystal fit one tool. The Tide fork spends a charge for three steps on an open beat. The Sounding cuff moves two steps when you brace on a folded beat."],
-  last: ["Bellmantle", "Move the filter feeder alive. Your new tool carries the rhythm of the first encounter."],
-  seam: ["The dry seam", "The Bellmantle lets go. Across the water the keeper raises her lamp. The stair is clear."],
-  complete: ["Lantern Landing", "The keeper lowers her lamp. Fresh water reaches the lowest house. The Bellmantle lives to filter another tide."],
-  lost: ["Back on the line", "The safety line pulls you clear. The bell still rings. You can take another run at the stair."]
+  landing: ["Bellwater Sluice", "I can hear the drowned bell from my kitchen. Help me clear the intake before the tide turns."],
+  approach: ["The blind intake", "I found two arcs in the silt. Something has been feeding here. The crystals are still warm."],
+  first: ["Silt pleat", "I can feel the grazer through the line. Its shell rises and falls with the water."],
+  bench: ["The tuning bench", "The grazer left its husk behind. Hold it to the light. The ridges fit either of these brass settings."],
+  last: ["Bellmantle", "There. Inside the bell. I need that animal moving and I need it alive."],
+  seam: ["The dry seam", "I can see your lamp now. The Bellmantle has let go. Take the dry stair while it holds."],
+  complete: ["Lantern Landing", "I opened the tap at the lowest house myself. Fresh water. I’ll take the next watch."],
+  lost: ["Back on the line", "I have your rope. Breathe. The shell folded before the wave hit. Watch for that line of white water."]
+};
+const objectives = {
+  landing: ["Clear the watercourse", "Follow the feeding bed to the drowned bell and move its keeper alive."],
+  approach: ["Choose an approach", "An undisturbed bed offers a safer first beat. Saltlight gives your tool a head start."],
+  first: ["Free the grazer", "Bring its grip to zero. The wave advances after each move."],
+  bench: ["Set the echo husk", "One shed core and one crystal. Your fitting determines how you move the Bellmantle."],
+  last: ["Release the Bellmantle", "Work its grip down to zero. Your fitting now changes the strength of a move."],
+  seam: ["Make the crossing", "The sluice is open. Cross to the keeper to record the expedition in your passport."],
+  complete: ["The crossing is yours", "The keeper has water, and the Bellmantle lives to filter another tide."],
+  lost: ["Recover your breath", "A push or a ring against folded plates costs two breath. Brace when the next wave builds."]
 };
 const labels = {
   enter: "Descend the stair", observe: "Read the silt", gather: "Gather Saltlight", brace: "Brace",
@@ -318,124 +328,320 @@ function element(tag, className, value) {
   return el;
 }
 
-function mount(node, options = {}) {
-  if (!node || typeof node.replaceChildren !== "function") throw Error("Supply an expedition container.");
-  if (mounted.has(node)) return mounted.get(node);
-  const passport = options.passport || root.Nexus;
-  const key = "starlight.nexus.v1:" + (passport?.actorId || "human:frank-riemer") + ":" + id;
-  let store, saveNotice = "", receiptNotice = "", receipt = null;
-  try { store = options.storage || root.localStorage; } catch { /* Browser storage is optional. */ }
-  let actions = [], state = initial();
+function journal(options) {
+  const actorId = options.passport?.actorId || root.Nexus?.actorId || "human:frank-riemer";
+  const key = "starlight.nexus.v1:" + actorId + ":" + id;
+  let store, actions = [], state = initial(), notice = "";
+  try { store = options.storage || root.localStorage; } catch { /* Optional device journal. */ }
   if (store) {
     try {
       const raw = store.getItem(key);
       if (raw) {
-        const journal = JSON.parse(raw);
-        if (journal.id !== id) throw Error();
-        state = replay(journal.actions);
-        actions = journal.actions.slice();
+        const saved = JSON.parse(raw);
+        if (saved.id !== id) throw Error();
+        state = replay(saved.actions);
+        actions = saved.actions.slice();
       }
     } catch {
-      saveNotice = "The field journal could not be read. A fresh expedition is ready.";
+      notice = "The field journal could not be read. A fresh expedition is ready.";
     }
-  } else saveNotice = "Progress is held for this visit.";
+  } else notice = "Progress is held for this visit.";
+  return {key, store, actions, state, notice};
+}
+function summary(state, actions) {
+  let status = actions.length ? "in-progress" : "fresh";
+  if (state.stage === "complete") status = "complete";
+  else if (state.stage === "lost" || actions.length >= limit) status = "failed";
+  return {stage: state.stage, actionCount: actions.length, status, label: stages[state.stage][0]};
+}
+function status(options = {}) {
+  const {state, actions} = journal(options);
+  return summary(state, actions);
+}
+function tacticalNote(move, s, open) {
+  switch (move) {
+    case "enter": return "Take the keeper’s line to the blind intake.";
+    case "observe": return "Keep all six breath. Begin on an open beat.";
+    case "gather": return "Bank two charges. Spend one breath and face a folded shell.";
+    case "guardTool": return "A good brace returns the wave for two grip.";
+    case "pulseTool": return "Spend a charge on an open beat to take three grip.";
+    case "cross": return "Bring the dry stair back into use.";
+    case "ring": return open ? "Spend one charge. Release three grip." : "Spend one charge and lose two breath.";
+    case "push": return open ? "Release one grip while the plates are apart." : "The closed shell throws you back. Lose two breath.";
+    case "brace":
+      if (open) return "Hold position. This opening will pass.";
+      if (s.tool === "guardTool") return "Return the wave. Release two grip and bank a charge.";
+      return s.charge < 3 ? "Catch the wave and bank one charge." : "Hold through the wave. Your charges are full.";
+  }
+}
+function svgElement(tag, attributes = {}) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  return node;
+}
+function pressureReading(s) {
+  const pattern = s.stage === "first" ? pack.rules.firstPattern : pack.rules.lastPattern;
+  const length = pattern.length;
+  const beats = Array.from({length}, (_, i) => pattern[(s.turn + i) % length]);
+  const panel = element("section", "bw-pressure");
+  panel.setAttribute("aria-label", "Pressure forecast");
+  const head = element("div", "bw-pressure-head");
+  head.append(element("span", "", "Pressure forecast"), element("span", "", "Beat " + (s.turn + 1)));
+  const svg = svgElement("svg", {viewBox: "0 0 320 38", preserveAspectRatio: "none", "aria-hidden": "true"});
+  const y = beat => beat === "closed" ? 7 : 30;
+  const centers = beats.map((b, i) => ({x: (i + 0.5) * 320 / length, y: y(b)}));
+  let path = "M 0 " + centers[0].y;
+  centers.forEach((point, i) => {
+    const prev = centers[Math.max(0, i - 1)];
+    const mid = (prev.x + point.x) / 2;
+    path += ' C ' + mid + ' ' + prev.y + ', ' + mid + ' ' + point.y + ', ' + point.x + ' ' + point.y;
+  });
+  path += " H 320";
+  svg.append(svgElement("path", {d:path + " V 38 H 0 Z",class:"bw-tide-fill"}),
+    svgElement("path", {d:path, class:"bw-tide-line"}));
+  centers.forEach((point,i) => svg.append(svgElement("circle", {cx:point.x, cy:point.y, r:i ? 2.6 : 4, class:i ? "bw-next-point" : "bw-now-point"})));
+  const legend = element("ol", "bw-beats");
+  legend.setAttribute("aria-label", "Upcoming beats");
+  beats.forEach((b, i) => {
+    const name = b === "open" ? "Open" : "Folded";
+    const time = i === 0 ? "Now" : i === 1 ? "Next" : "+" + i;
+    const item = element("li", i === 0 ? "current" : "");
+    item.append(element("span","",time), element("strong","", name));
+    legend.append(item);
+  });
+  panel.append(head, svg, legend);
+  return panel;
+}
+function vital(name, value, max) {
+  const el = element("div", "bw-vital");
+  const nameplate = element("span", "bw-vital-name", name);
+  const number = element("span", "bw-vital-value", value + "/" + max);
+  const bar = element("span", "bw-units");
+  bar.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < max; i++) bar.append(element("i", i < value ? "active" : ""));
+  el.append(nameplate, number, bar);
+  return el;
+}
+
+function mount(node, options = {}) {
+  if (!node || typeof node.replaceChildren !== "function") throw Error("Supply an expedition container.");
+  if (mounted.has(node)) return mounted.get(node);
+  const passport = options.passport || root.Nexus;
+  const saved = journal(options);
+  let actions = saved.actions, state = saved.state, saveNotice = saved.notice, receiptNotice = "", receipt = null;
   function save() {
     try {
-      if (!store) throw Error();
-      store.setItem(key, JSON.stringify({id, actions}));
+      saved.store.setItem(saved.key, JSON.stringify({id,actions}));
       saveNotice = "";
-    } catch { saveNotice = "The field journal is held for this visit. Storage is unavailable."; }
+    } catch { saveNotice = "Saving is unavailable. The field journal is held for this visit."; }
   }
 
   const book = element("article", "bellwater-book");
   book.setAttribute("aria-label", "Bellwater Sluice expedition");
-  const figure = element("figure", "bellwater-figure");
-  const canvas = element("canvas", "bellwater-plate");
-  canvas.setAttribute("aria-hidden", "true");
-  const caption = element("figcaption", "bellwater-caption");
-  figure.append(canvas, caption);
-  const body = element("div", "bellwater-body");
-  const progress = element("ol", "bellwater-track");
-  progress.setAttribute("aria-label", "Expedition route");
-  const title = element("h3", "bellwater-title");
+  const figure = element("div","bw-scene");
+  const img = element("img", "bw-scene-art");
+  img.alt = "";
+  img.width = 1440;
+  img.height = 810;
+  const craftPlate = element("canvas","bw-craft-plate");
+  craftPlate.setAttribute("aria-hidden","true");
+  let frameKey = "", craftDrawn = false;
+  const frames = {
+    cartographer: {widths:[540,960], alt:"A cartographer watches the drowned bell from the stair at Bellwater."},
+    encounter: {widths:[540,960,1440], alt:"Bellmantle opens copper gills beneath the tilted bell."},
+    landing: {widths:[540,960], alt:"At Lantern Landing, the keeper raises an amber lamp as fresh water runs down the steps and a resident cups it in both hands."}
+  };
+  function setFrame(stage) {
+    if (stage === "bench") {
+      img.hidden = true;
+      craftPlate.hidden = false;
+      if (!craftDrawn) { draw(craftPlate,true,true,false,false); craftDrawn = true; }
+      return;
+    }
+    img.hidden = false;
+    craftPlate.hidden = true;
+    if (stage === frameKey) return;
+    frameKey = stage;
+    const source = stage === "complete" ? "landing" :
+      ["first","last","seam"].includes(stage) ? "encounter" : "cartographer";
+    const frame = frames[source];
+    const path = width => "assets/bellwater-" + source + "-" + width + ".webp";
+    img.alt = stage === "first" ? "A small plated grazer combs the limestone at the water’s edge." : frame.alt;
+    img.sizes = stage === "first" ? "(min-width: 860px) 150vw, 300vw" : "(min-width: 860px) 54vw, 100vw";
+    img.srcset = frame.widths.map(width => path(width) + " " + width + "w").join(", ");
+    img.src = path(960);
+  }
+  const overlay = element("div","bw-scene-copy");
+  const speaker = element("p","bw-dispatch", "Draw keeper · Field dispatch");
+  const title = element("h3","bellwater-title");
   title.tabIndex = -1;
-  const story = element("p", "bellwater-story");
-  const stats = element("p", "bellwater-stats");
-  const cue = element("p", "bellwater-cue");
-  const feedback = element("p", "bellwater-feedback");
-  const buttons = element("div", "bellwater-actions");
-  const notice = element("p", "bellwater-save");
-  notice.setAttribute("role", "status");
-  body.append(progress, title, story, stats, cue, feedback, buttons, notice);
-  book.append(figure, body);
+  const story = element("p","bw-voice");
+  overlay.append(speaker,title,story);
+  figure.append(img,craftPlate,overlay);
+  const body = element("div","bellwater-body");
+  const progress = element("ol","bellwater-track");
+  progress.setAttribute("aria-label","Expedition route");
+  const objective = element("h4","bw-objective");
+  const brief = element("p","bw-brief");
+  const tactics = element("div","bw-tactics");
+  const feedback = element("p","bw-feedback");
+  const announcement = element("span","bw-a11y");
+  announcement.setAttribute("aria-live","polite");
+  announcement.setAttribute("aria-atomic","true");
+  const buttons = element("div","bellwater-actions");
+  const notice = element("p","bellwater-save");
+  notice.setAttribute("role","status");
+  const notes = element("details","bw-notes");
+  const disclosure = element("summary","","Keeper’s field notes");
+  const notesBody = element("div","bw-notes-body");
+  const plate = element("canvas", "bellwater-plate");
+  plate.setAttribute("aria-hidden","true");
+  const notesText = element("p","");
+  notesBody.append(plate,notesText);
+  if (root.NexusSound?.supported) {
+    const sound = element("button","bw-sound",root.NexusSound.enabled ? "Mute field sound" : "Enable field sound");
+    sound.id = "field-sound";
+    sound.type = "button";
+    sound.setAttribute("aria-pressed",String(Boolean(root.NexusSound.enabled)));
+    sound.onclick = async () => {
+      try {
+        const enabled = await root.NexusSound.toggle();
+        sound.textContent = enabled ? "Mute field sound" : "Enable field sound";
+        sound.setAttribute("aria-pressed",String(Boolean(enabled)));
+      } catch {
+        sound.textContent = "Field sound unavailable";
+        sound.disabled = true;
+      }
+    };
+    notesBody.append(sound);
+  }
+  notes.append(disclosure,notesBody);
+  body.append(progress,objective,brief,tactics,feedback,buttons,notice,notes,announcement);
+  book.append(figure,body);
   node.replaceChildren(book);
-  let previousDraw = null;
+  let lastPlate = "";
+  function updatePlate() {
+    if (!notes.open) return;
+    const fight = state.stage === "first" || state.stage === "last";
+    const args = [fight && beat(pack,state) === "open", state.stage === "first", state.stage === "complete", state.stage === "last"];
+    const key = args.join("-");
+    if (key !== lastPlate) { draw(plate,...args); lastPlate = key; }
+  }
+  notes.addEventListener("toggle",updatePlate);
   function accept() {
     if (state.stage !== "complete") return;
     try {
-      if (!passport || typeof passport.acceptExpedition !== "function") throw Error();
       receipt = passport.acceptExpedition(actions.slice());
       if (!receipt || !Number.isFinite(receipt.xp)) throw Error();
       receiptNotice = "Crossing recorded · " + receipt.xp + " gaming XP. One award per passport.";
-      node.dispatchEvent(new CustomEvent("nexus:progress", {bubbles: true, detail: receipt}));
+      node.dispatchEvent(new CustomEvent("nexus:progress",{bubbles:true,detail:receipt}));
     } catch {
       receipt = null;
-      receiptNotice = "Your crossing is complete. The passport receipt is pending.";
+      receiptNotice = "The crossing is complete. The passport receipt is pending.";
     }
   }
-  function render(focus = false) {
-    const s = state;
-    const [heading, description] = stages[s.stage];
-    const stageIndex = s.stage === "complete" ? 5 : stageOrder.indexOf(s.stage);
-    const fight = ["first", "last"].includes(s.stage);
-    const open = fight && beat(pack,s) === "open";
-    title.textContent = heading;
-    story.textContent = description;
-    stats.textContent = fight ? "Breath " + s.breath + "/6    ·    Grip " + s.hold + "    ·    Charge " + s.charge : "";
-    cue.textContent = fight ? (open ? "Open plates. Push to loosen the grip." : "Folded plates. Brace to bank the wave.") : "";
-    feedback.textContent = ["landing","complete","lost","approach"].includes(s.stage) ? "" : s.log;
-    caption.textContent = fight ? heading + "  /  " + (open ? "open plates" : "folded plates") : s.stage === "complete" ? "Field plate  /  passage opened" : "Field plate  /  Bellwater Sluice";
-    const drawKey = [open,s.stage==="first",s.stage==="complete",s.stage==="last"].join(",");
-    if (drawKey !== previousDraw) {
-      draw(canvas,open,s.stage==="first",s.stage==="complete",s.stage==="last");
-      previousDraw = drawKey;
+  function advance(move) {
+    const old = state.stage;
+    state = step(pack,state,move);
+    actions.push(move);
+    save();
+    try { root.NexusSound?.cue(move,state.stage); } catch { /* Optional sound never interrupts a move. */ }
+    if (state.stage === "complete") accept();
+    render(old === state.stage ? move : true);
+    if (root.matchMedia && !root.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (old !== state.stage) {
+        overlay.animate?.([{opacity:.55,transform:"translateY(5px)"},{opacity:1,transform:"translateY(0)"}], {duration:190,easing:"ease-out"});
+      } else {
+        const point = tactics.querySelector(".bw-now-point");
+        point?.animate?.([{opacity:.4},{opacity:1}], {duration:170,easing:"ease-out"});
+      }
     }
-    progress.replaceChildren(...stepNames.map((name, index) => {
-      const item = element("li", index < stageIndex ? "done" : index === stageIndex ? "current" : "", name);
-      if (index === stageIndex) item.setAttribute("aria-current","step");
+    signal();
+  }
+  function signal() {
+    node.dispatchEvent(new CustomEvent("nexus:expedition",{bubbles:true,detail:summary(state,actions)}));
+  }
+  function control(label, detail, handler, move = "") {
+    const button = element("button", "bw-action");
+    button.type = "button";
+    button.setAttribute("aria-label",label);
+    if (move) button.dataset.move = move;
+    button.append(element("strong","",label));
+    if (detail) {
+      const desc = element("span","bw-action-detail",detail);
+      desc.id = "bw-move-" + (move || "other");
+      button.setAttribute("aria-describedby",desc.id);
+      button.append(desc);
+    }
+    button.onclick = handler;
+    return button;
+  }
+  function reset() {
+    state = initial(); actions = []; receipt = null; receiptNotice = "";
+    save(); render(true); signal();
+  }
+  function render(focus) {
+    const s = state;
+    const fight = s.stage === "first" || s.stage === "last";
+    const open = fight && beat(pack,s) === "open";
+    const [name,voice] = stages[s.stage];
+    const [goal,instruction] = objectives[s.stage];
+    book.dataset.stage = s.stage;
+    setFrame(s.stage);
+    book.dataset.beat = fight ? (open ? "open" : "closed") : "";
+    title.textContent = name;
+    story.textContent = "“" + voice + "”";
+    objective.textContent = goal;
+    brief.textContent = instruction;
+    const current = s.stage === "complete" ? stageOrder.length : s.stage === "lost" ? (s.tool ? 3 : 1) : stageOrder.indexOf(s.stage);
+    progress.replaceChildren(...stepNames.map((label, i) => {
+      const item = element("li", i < current ? "done" : i === current ? "current" : "", label);
+      if (i === current) item.setAttribute("aria-current","step");
       return item;
     }));
-    function button(text, action, secondary = false) {
-      const b = element("button", secondary ? "bellwater-secondary" : "", text);
-      b.type = "button";
-      b.onclick = action;
-      return b;
+    tactics.replaceChildren();
+    if (fight) {
+      const vitals = element("div","bw-vitals");
+      vitals.append(vital("Breath",s.breath,6),vital("Grip",s.hold,s.stage === "last" ? 6 : 3),vital("Charge",s.charge,3));
+      tactics.append(vitals,pressureReading(s));
     }
-    const controls = actions.length >= limit ? [] : choices(s).map((move,index) => button(labels[move], () => {
-      state = step(pack, state, move);
-      actions.push(move);
-      save();
-      if (state.stage === "complete") accept();
-      render(true);
-    }, index > 0));
-    if (s.stage === "complete" && !receipt && passport) {
-      controls.push(button("Record crossing", () => { accept(); render(true); }));
+    const resultText = {
+      bench: "Recovered · Echo husk and Saltlight crystal",
+      seam: "Bellmantle grip released · Dry passage open",
+      complete: s.route === "observe" ? "The feeding bed is intact." : "The disturbed feeding bed needs one more tide to settle."
+    };
+    feedback.textContent = resultText[s.stage] || (fight ? s.log : "");
+    feedback.hidden = !feedback.textContent;
+    const controls = actions.length >= limit ? [] : choices(s).map(move => control(labels[move],tacticalNote(move,s,open),() => advance(move),move));
+    if (s.stage === "complete") {
+      if (receipt) {
+        const mastery = element("a","bw-mastery","View gaming mastery");
+        mastery.href = "#mastery";
+        if (options.onMastery) mastery.onclick = ev => { ev.preventDefault(); options.onMastery(); };
+        controls.push(mastery);
+      } else if (passport) controls.push(control("Record crossing","",()=>{accept();render(true);}));
     }
     if (s.stage === "complete" || s.stage === "lost" || actions.length >= limit) {
-      controls.push(button(s.stage === "complete" ? "Walk the stair again" : "Try the stair again", () => {
-        actions = []; state = initial(); receipt = null; receiptNotice = ""; save(); render(true);
-      }, s.stage==="complete"));
+      controls.push(control(s.stage === "complete" ? "Walk the stair again" : "Try the stair again","",reset));
     }
     buttons.replaceChildren(...controls);
-    notice.textContent = [receiptNotice,saveNotice,actions.length >= limit && !["lost","complete"].includes(s.stage) ? "Field journal full. A new run is available." : ""].filter(Boolean).join(" ");
-    for (const el of [cue, feedback, stats, notice]) el.hidden = !el.textContent;
-    if (focus) title.focus({preventScroll:true});
+    notice.textContent = [receiptNotice,saveNotice,actions.length >= limit && !["lost","complete"].includes(s.stage) ? "Journal full. Start a new run to continue." : ""].filter(Boolean).join(" ");
+    notice.hidden = !notice.textContent;
+    const tool = s.tool === "guardTool" ? "Sounding cuff" : s.tool === "pulseTool" ? "Tide fork" : null;
+    const tell = fight ? pack.cues[open ? "open" : "closed"] : "White lines on the water mark a folded shell. A split reflection marks an opening.";
+    notesText.textContent = [tell,tool ? "Equipped · " + tool + "." : "",actions.length ? "Moves in this run · " + actions.length + "." : ""].filter(Boolean).join(" ");
+    if (focus) announcement.textContent = fight ? name + ". " + s.log + " Next move: " + (open ? "open plates." : "folded plates.") + " Breath " + s.breath + ", grip " + s.hold + ", charge " + s.charge + "." : "";
+    updatePlate();
+    if (focus) {
+      const target = typeof focus === "string" && controls.find(button => button.dataset.move === focus);
+      (target || title).focus({preventScroll:true});
+    }
   }
   if (state.stage === "complete") accept();
   render();
-  const handle = Object.freeze({ getState: () => replay(actions), getActions: () => actions.slice() });
-  mounted.set(node, handle);
+  const handle = Object.freeze({getState:() => replay(actions), getActions:() => actions.slice(), getStatus:() => summary(state,actions)});
+  mounted.set(node,handle);
   return handle;
 }
-return Object.freeze({id, replay, mount});
+return Object.freeze({id,replay,mount,status});
 });

@@ -7,23 +7,83 @@
   "localNavigation": [
     {
       "width": 320,
-      "domContentLoadedMs": 287.1000000014901,
-      "loadMs": 287.1000000014901,
-      "responseBytes": 167955
+      "dpr": 1,
+      "domContentLoadedMs": 70.20000000111759,
+      "loadMs": 70.30000000074506,
+      "responseBytes": 311854,
+      "primaryActionTopPx": 593,
+      "primaryActionHeightPx": 45,
+      "discoveryImages": [
+        {
+          "selected": "bellwater-discovery-640.webp",
+          "variants": "assets/bellwater-cartographer-960.webp 960w, assets/bellwater-discovery-1536.webp 1536w",
+          "naturalWidth": 640,
+          "width": 320
+        }
+      ]
     },
     {
       "width": 390,
-      "domContentLoadedMs": 114.40000000037253,
-      "loadMs": 114.40000000037253,
-      "responseBytes": 167955
+      "dpr": 1,
+      "domContentLoadedMs": 75.90000000037253,
+      "loadMs": 76.29999999888241,
+      "responseBytes": 311854,
+      "primaryActionTopPx": 593,
+      "primaryActionHeightPx": 45,
+      "discoveryImages": [
+        {
+          "selected": "bellwater-discovery-640.webp",
+          "variants": "assets/bellwater-cartographer-960.webp 960w, assets/bellwater-discovery-1536.webp 1536w",
+          "naturalWidth": 640,
+          "width": 390
+        }
+      ]
     },
     {
       "width": 1366,
-      "domContentLoadedMs": 101.40000000037253,
-      "loadMs": 101.5,
-      "responseBytes": 257243
+      "dpr": 1,
+      "domContentLoadedMs": 117.80000000074506,
+      "loadMs": 118,
+      "responseBytes": 473528,
+      "primaryActionTopPx": 605,
+      "primaryActionHeightPx": 45,
+      "discoveryImages": [
+        {
+          "selected": "bellwater-discovery-1536.webp",
+          "variants": "assets/bellwater-cartographer-960.webp 960w, assets/bellwater-discovery-1536.webp 1536w",
+          "naturalWidth": 1366,
+          "width": 1366
+        }
+      ]
     }
   ],
+  "retina390Media": [
+    {
+      "selected": "bellwater-discovery-640.webp",
+      "variants": "assets/bellwater-cartographer-960.webp 960w, assets/bellwater-discovery-1536.webp 1536w",
+      "naturalWidth": 640,
+      "width": 390
+    }
+  ],
+  "shortViewports": [
+    {
+      "width": 320,
+      "height": 568,
+      "actionBottomPx": 505
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "actionBottomPx": 359
+    }
+  ],
+  "offline": {
+    "mode": "opt-in static assets",
+    "fileCount": 31,
+    "cacheBytes": 1468118,
+    "offlinePlay": true,
+    "offlineCacheRemoved": true
+  },
   "journey": {
     "fixture": "public Suno metadata copied from connector, private on-device import",
     "swarmRevisionSurvivedReload": true,
@@ -31,16 +91,92 @@
     "expeditionWins": 2,
     "uniqueGamingAwards": 1,
     "midRunReload": true,
+    "inputModes": [
+      "touch",
+      "keyboard"
+    ],
+    "optInAudioToggle": true,
     "expeditionUiReaction": {
       "method": "captured click to second animation frame, local host",
       "samples": 23,
-      "medianMs": 29.5,
-      "maxMs": 30.6
+      "medianMs": 30.9,
+      "maxMs": 34.5
     },
     "aggregateExportPassed": true,
     "redactedMemoryAndAtlasDownloads": 2
   },
   "screenshotsCaptured": true,
   "syntheticQualityAssurance": true,
-  "nexusTreeSha256": "75e829a7789d5dbd561df234608f99fb225ad1c948013609136a27fc0692f1da"
+  "projection": {
+    "fileCount": 31,
+    "bytes": 1465899,
+    "sha256": "871bfe015c550d3b60214de08b520a5006c6fcd62d77c07f3fe642620e4affe9",
+    "hashMethod": "Compact, sorted JSON map of relative-path to SHA-256 of each file in deployed /nexus/"
+  },
+  "baseline": {
+    "revision": "fc29f04",
+    "firstPlayableActionTopPx390": 2000,
+    "oldLanding": "Frank Riemer profile"
+  },
+  "visualReview": {
+    "status": "pass",
+    "basis": "Independent visual inspection of rendered Chromium views",
+    "observed": [
+      "Complete cartographer face in portrait and desktop discovery crop",
+      "Distinct grazer, Bellmantle and Lantern Landing scenes",
+      "Readable current beat, forecast and touch/keyboard choices in game",
+      "Professional and Arcanea passports retain a stable identity and show saved records"
+    ],
+    "sampledViewports": [
+      [
+        320,
+        844
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        1366,
+        844
+      ],
+      [
+        320,
+        568
+      ],
+      [
+        844,
+        390
+      ]
+    ],
+    "participantPreferenceScore": null
+  },
+  "portfolioChecks": [
+    {
+      "viewport": 320,
+      "minimumCardContrast": 10.28,
+      "controls": 5
+    },
+    {
+      "viewport": 390,
+      "minimumCardContrast": 10.28,
+      "controls": 5
+    },
+    {
+      "viewport": 768,
+      "minimumCardContrast": 10.28,
+      "controls": 5
+    },
+    {
+      "viewport": 1440,
+      "minimumCardContrast": 10.28,
+      "controls": 5
+    }
+  ],
+  "portableEdition": {
+    "bytes": 2190452,
+    "sha256": "2f5cf0ba9de15605c150f67de6c86660f564270e504c4871bb2d888033632244",
+    "fullOfflineJourney": true,
+    "externalRequests": 0
+  }
 }

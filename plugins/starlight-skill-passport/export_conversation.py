@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Project the Arena conversation onto the verified, immutable Practice Arena site."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -60,6 +61,22 @@ def verify_base(previous):
             raise ValueError('previous site differs from the published Practice Arena release')
 
 
+def build_offline_worker(site):
+    """Name the optional asset cache after its complete, immutable payload."""
+    web = site / 'nexus'
+    template = (HERE / 'nexus/service-worker.js.in').read_text(encoding='utf-8')
+    digest = hashlib.sha256(template.encode())
+    files = {'../gaming/parse.mjs': site / 'gaming/parse.mjs'}
+    for asset in sorted(web.rglob('*')):
+        if asset.is_file():
+            relative = asset.relative_to(web).as_posix()
+            files['./' if relative == 'index.html' else './' + relative] = asset
+    for url, asset in sorted(files.items()):
+        digest.update(url.encode() + b'\0' + hashlib.sha256(asset.read_bytes()).digest())
+    worker = template.replace('__RELEASE__', digest.hexdigest()[:20]).replace('__FILE_LIST__', json.dumps(sorted(files)))
+    (web / 'offline-worker.js').write_text(worker, encoding='utf-8')
+
+
 def overlay(previous, destination, vercel=False):
     shutil.copytree(previous, destination)
     arena = destination / 'arena'
@@ -79,6 +96,7 @@ def overlay(previous, destination, vercel=False):
         shutil.copyfile(CONVERSATION / source, path)
     # Add Nexus after archive verification so every historical skill package remains reproducible.
     shutil.copytree(HERE / 'nexus' / 'web', destination / 'nexus')
+    build_offline_worker(destination)
     catalog = destination / 'marketplace.json'
     entries = json.loads(catalog.read_bytes())
     entries['nexus'] = {

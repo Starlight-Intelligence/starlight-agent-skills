@@ -1,6 +1,16 @@
 # Nexus acceptance record — 4 December 2026
 
-Release candidate for the existing Skill Passport host. Source base `3776217aadb597e16b7ba3fc007d8d2a3e885540`. The [browser evidence](browser-evidence.json) identifies the tested site tree, environment and single-sample timings.
+## Field Journal release candidate
+
+The earlier edition opened a sample profile. At 390 × 844 px the first playable control was 2,000 px below the top. The Field Journal now opens on the cartographer and the bell, with Play Bellwater at y=593 and the authored ending revealed only after the crossing. The expedition includes a changing pressure forecast, two tools, gesture-enabled synthesised field sound and a replay-verified award.
+
+The final projected site passed 35 focused tests, five exporter tests, and local Chromium checks at 320, 390 and 1366 px, including short landscape. Separate portfolio tests covered 320, 390, 768 and 1440 px. At 390 px the release loaded 311,854 encoded bytes and took 76.3 ms in a fresh, unthrottled local browser. The median click to second frame was 30.9 ms across 23 gameplay inputs. These observations do not establish a field percentile.
+
+The opt-in offline asset pack used 1,468,118 bytes across 31 cached responses. Chromium also verified the portable one-file edition with networking disabled through a full 12-action crossing, earned artwork, 40 XP and reload. In the normal hosted journey, loss and two alternate clears still yielded a single 40 XP award. The final [browser evidence](browser-evidence.json) identifies the release tree. Source artwork records cover the [cartographer](art-provenance.json), [Bellmantle](encounter-art.json) and [Lantern Landing](landing-art.json).
+
+## Original identity and integration acceptance
+
+Release candidate for the existing Skill Passport host. Source base `3776217aadb597e16b7ba3fc007d8d2a3e885540`. The entries below record the first identity slice before the Field Journal redesign.
 
 | Outcome | Observed evidence |
 | --- | --- |

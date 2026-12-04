@@ -49,7 +49,7 @@
   function paintProfile(state) {
     const arcanea = mode === 'arcanea';
     document.documentElement.dataset.mode = mode;
-    document.querySelector('meta[name=theme-color]').content = arcanea ? '#101b1a' : '#f4f3ec';
+    if (document.documentElement.dataset.screen === 'passport') document.querySelector('meta[name=theme-color]').content = arcanea ? '#101b1a' : '#f4f3ec';
     document.querySelectorAll('[data-view]').forEach(btn => btn.setAttribute('aria-pressed',String(btn.dataset.view === mode)));
     setText('profile-label', arcanea ? 'Arcanea · Local sample passport' : 'Starlight · Local sample passport');
     setText('profile-name', arcanea ? state.identity.arcaneaName : state.identity.name);
@@ -157,8 +157,6 @@
     } catch(e) { notice(e.message || 'Import failed.',true); }
     finally { control.disabled=false; }
   }
-  $('snapshot-import').addEventListener('click',event => runImport(event.currentTarget,() => p.importSnapshot()));
-  $('suno-example').addEventListener('click',event => runImport(event.currentTarget,() => p.importSunoSnapshot()));
   $('github-form').addEventListener('submit',event => {
     event.preventDefault();
     runImport(event.submitter || $('github-form').querySelector('button'),() => p.importGitHub($('github-url').value.trim()));
@@ -260,8 +258,90 @@
     });
     if (!state.events.length) el.textContent='Activity will appear after your first action.';
   }
+  const destinations = Object.freeze({
+    discover: ['discover','discovery-title'], passport: ['passport','profile-name'],
+    inventory: ['passport','inventory-title'], crew: ['passport','crew-title'], mastery: ['passport','mastery-title'],
+    expedition: ['expedition','expedition-title'], play: ['expedition','expedition-title']
+  });
+  const routeFromLocation = () => {
+    const name = location.hash.slice(1);
+    return Object.hasOwn(destinations,name) ? name : 'discover';
+  };
+  let activeRoute = null, game;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const gameOptions = {passport: p, onMastery: () => navigate('mastery')};
+  function paintSession(state, provided) {
+    const status = provided || game?.getStatus?.() || window.NexusExpedition?.status?.(gameOptions);
+    const earned = state.achievements.find(a => a.domain === 'gaming' && a.missionId === 'arcanea.bellwater.sluice.v1');
+    const statusText = {fresh:'Ready to descend','in-progress':'Expedition in progress',complete:'Crossing complete',failed:'Returned to shore'};
+    setText('run-state',statusText[status?.status] || 'Ready to descend');
+    setText('run-detail',status && status.status !== 'fresh' ? status.label + ' · saved here' : 'Local expedition session');
+    setText('first-crossing',earned ? earned.xp + ' XP earned' : window.Nexus.policy.gaming.xp + ' gaming XP');
+    setText('crossing-detail',earned ? 'Verified crossing in this passport' : 'Awarded after replay verification');
+    setText('play-label',status?.status === 'in-progress' ? 'Resume Bellwater' : status?.status === 'complete' ? 'Revisit Bellwater' : 'Play Bellwater');
+  }
+  function showRoute(name, saved = null, initial = false, traversal = false) {
+    const [screen, headingId] = destinations[name];
+    const previous = activeRoute ? destinations[activeRoute][0] : null;
+    activeRoute = name;
+    for (const id of ['discover','passport','expedition']) $(id).hidden = id !== screen;
+    document.documentElement.dataset.screen = screen;
+    document.querySelector('meta[name=theme-color]').content = screen === 'passport' && mode === 'starlight' ? '#f4f3ec' : '#0c1919';
+    document.title = ({discover:'Bellwater Sluice',passport:'Identity passport',expedition:'Play Bellwater Sluice'})[screen] + ' · Nexus Field Journal';
+    document.querySelectorAll('[data-nav]').forEach(link => {
+      if (link.dataset.nav === screen) link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    });
+    document.querySelector('.skip').href = '#' + headingId;
+    if (screen === 'expedition' && !game) {
+      if (window.NexusExpedition?.mount) game = window.NexusExpedition.mount($('expedition-mount'),gameOptions);
+      else $('expedition-mount').textContent = 'The expedition module is unavailable.';
+    }
+    if (screen === 'passport' && previous !== 'passport') p.record('profile_opened');
+    if (name === 'inventory') p.record('portfolio_opened');
+    if (name === 'crew') p.record('swarm_opened');
+    let focusNode = null;
+    if (saved?.focusId) focusNode = $(saved.focusId);
+    if (!focusNode || focusNode.closest('[hidden]')) focusNode = $(headingId);
+    focusNode.tabIndex = focusNode.matches('a,button,input,select') ? focusNode.tabIndex : -1;
+    function restorePosition() {
+      if (activeRoute !== name) return;
+      if (!initial || location.hash) focusNode.focus({preventScroll:true});
+      if (Number.isFinite(saved?.scroll)) window.scrollTo(0, saved.scroll);
+      else if (name === 'crew' || name === 'mastery' || name === 'inventory') $(name).scrollIntoView({block:'start'});
+      else window.scrollTo(0,0);
+    }
+    // Fragment traversal performs default focus changes after the popstate handler.
+    if (traversal) requestAnimationFrame(restorePosition);
+    else restorePosition();
+  }
+  function navigate(name, trigger) {
+    if (!Object.hasOwn(destinations,name)) return;
+    if (activeRoute !== name) {
+      if (trigger && !trigger.id) trigger.id = 'field-return-' + document.querySelectorAll('[id^=field-return-]').length;
+      const previous = {...history.state,nexusView:{focusId:trigger?.id || '',scroll:scrollY}};
+      history.replaceState(previous,'',location.href);
+      history.pushState(null,'','#' + name);
+    }
+    showRoute(name);
+  }
+  document.addEventListener('click',event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    const name = link.getAttribute('href').slice(1);
+    if (Object.hasOwn(destinations,name)) {event.preventDefault();navigate(name,link);}
+    else if (link.classList.contains('skip')) {
+      event.preventDefault();const heading=$(name);heading.tabIndex=-1;heading.focus();
+    }
+  });
+  window.addEventListener('popstate',()=>showRoute(routeFromLocation(),history.state?.nexusView,false,true));
+  window.addEventListener('hashchange',()=>{
+    if (routeFromLocation() !== activeRoute) showRoute(routeFromLocation(),history.state?.nexusView);
+  });
+  document.addEventListener('nexus:expedition',e => paintSession(p.view(),e.detail));
   function render() {
-    const state=p.view();paintProfile(state);paintInventory(state);paintCrew(state.swarm);paintMastery(state);paintActivity(state);
+    const state=p.view();
+    paintProfile(state);paintInventory(state);paintCrew(state.swarm);paintMastery(state);paintActivity(state);paintSession(state);
   }
   window.addEventListener('nexus:change',render);
   window.addEventListener('storage',event=>{if (!event.key || event.key.startsWith(window.Nexus.prefix)) {render();p.refreshSignedReceipts().catch(e=>notice(e.message,true));}});
@@ -286,9 +366,8 @@
   if (location.protocol==='file:') $('gaming-link').hidden=true;
   try {
     render();
-    if (window.NexusExpedition?.mount) window.NexusExpedition.mount($('expedition-mount'));
-    else $('expedition-mount').textContent='The expedition module is unavailable.';
-    p.record('profile_opened');
+    window.NexusPortfolio?.mount($('portfolio-shelf'),p);
+    showRoute(routeFromLocation(),null,true);
     Promise.resolve(p.ready).then(render).catch(e=>notice(e.message,true));
   } catch(e) {notice(e.message,true);}
 })();

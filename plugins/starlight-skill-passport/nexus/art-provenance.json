@@ -38,6 +38,34 @@
       "format": "WebP",
       "bytes": 137904,
       "sha256": "24d21bfc0d6fc35737bcf6a9526d681782a8dc932c5f1f74952b6099d9cb1b68"
+    },
+    {
+      "path": "web/assets/bellwater-discovery-1536.webp",
+      "format": "WebP",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 302478,
+      "sha256": "bd75416a904a4bd3edd3268a0cd2e6a6654e499366423462220e147814f1f3b7",
+      "sourceCropPixels": [
+        0,
+        0,
+        1536,
+        1024
+      ]
+    },
+    {
+      "path": "web/assets/bellwater-discovery-640.webp",
+      "format": "WebP",
+      "width": 640,
+      "height": 900,
+      "bytes": 140804,
+      "sha256": "b1fdabe993f1b95f98fc5bc9ae4eb9067376b0a86bdd6673c67325c15eed219e",
+      "sourceCropPixels": [
+        724,
+        0,
+        1452,
+        1024
+      ]
     }
   ],
   "alt": "A field cartographer holds a brass sounding fork beside the half-submerged bell at Bellwater Sluice.",

@@ -1,38 +1,78 @@
 <!doctype html>
-<html lang="en" data-mode="starlight">
+<html lang="en" data-mode="starlight" data-screen="discover">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#eeeee6">
+  <meta name="theme-color" content="#0a1918">
   <meta name="description" content="A Starlight and Arcanea identity passport with a source-linked portfolio, persistent swarm, domain mastery and a playable expedition.">
-  <title>Nexus Passport · Starlight Intelligence</title>
+  <title>Bellwater Sluice · Nexus Field Journal</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/nexus-icon-192.png">
+  <link rel="icon" href="./assets/nexus-icon-192.png">
   <link rel="stylesheet" href="passport.css">
   <link rel="stylesheet" href="expedition.css">
+  <link rel="stylesheet" href="portfolio.css">
   <script defer src="providers/adapters.js"></script>
   <script defer src="kernel.js"></script>
   <script defer src="nexus.js"></script>
+  <script defer src="field-sound.js"></script>
   <script defer src="expedition.js"></script>
   <script defer src="bridges/creator.js"></script>
   <script defer src="bridges/measurement.js"></script>
   <script defer src="bridges/memory.js"></script>
+  <script defer src="portfolio.js"></script>
   <script defer src="ui.js"></script>
+  <script defer src="./offline.js"></script>
   <script type="module" src="providers/steam.mjs"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to passport</a>
-  <div class="shell">
-    <header class="masthead">
-      <a class="wordmark" href="#main" aria-label="Nexus Passport home"><span class="brand-star" aria-hidden="true"></span><span>Nexus<span class="wordmark-divider">/</span><span class="wordmark-product">Passport</span></span></a>
-      <div class="view-switch" role="group" aria-label="Identity representation">
-        <button type="button" data-view="starlight" aria-pressed="true">Starlight</button>
-        <button type="button" data-view="arcanea" aria-pressed="false">Arcanea</button>
+  <a class="skip" href="#main">Skip to journal</a>
+  <header class="journal-head">
+    <div class="journal-head-inner">
+      <a class="journal-word" href="#discover" aria-label="Nexus field journal home"><span class="journal-compass" aria-hidden="true"></span>Nexus <i>Field Journal</i></a>
+      <nav aria-label="Main navigation" class="journal-nav"><a href="#discover" data-nav="discover">Discover</a><a href="#passport" data-nav="passport">Passport</a></nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="discover" class="discovery-screen" aria-labelledby="discovery-title">
+      <div class="destination">
+        <picture class="destination-art" aria-hidden="true">
+          <source media="(max-width: 720px) and (orientation: portrait)" srcset="assets/bellwater-discovery-640.webp" type="image/webp" width="640" height="900">
+          <img id="discovery-art" src="assets/bellwater-discovery-1536.webp" srcset="assets/bellwater-cartographer-960.webp 960w, assets/bellwater-discovery-1536.webp 1536w" sizes="100vw" width="1536" height="1024" fetchpriority="high" alt="">
+        </picture>
+        <div class="destination-ink"></div>
+        <div class="destination-content frame">
+          <p class="destination-kicker"><span class="journal-sigil" aria-hidden="true"></span>Arcanea expedition</p>
+          <h1 id="discovery-title" tabindex="-1">Bellwater <em>Sluice</em></h1>
+          <p class="destination-intro">A drowned bell is still keeping time. The people upstream have one tide left.</p>
+          <div class="destination-actions">
+            <a class="play-destination" id="play-bellwater" href="#expedition"><span class="play-icon" aria-hidden="true"></span><span id="play-label">Play Bellwater</span></a>
+            <a class="open-identity" id="open-passport" href="#passport">Open my passport <span class="action-arrow up" aria-hidden="true"></span></a>
+          </div>
+        </div>
+        <div class="destination-credit" aria-hidden="true">Bellwater · The old intake</div>
       </div>
-    </header>
-    <main id="main">
+      <div class="discovery-ledger frame" aria-label="Expedition record">
+        <div><span>Field journal</span><strong id="run-state">Ready to descend</strong><small id="run-detail">Local expedition session</small></div>
+        <div><span>First crossing</span><strong id="first-crossing">40 gaming XP</strong><small id="crossing-detail">Awarded after replay verification</small></div>
+        <div><span>Passport</span><strong>Frank Riemer</strong><small>Sample identity · saved on this device</small></div>
+      </div>
+      <div class="field-brief frame">
+        <div><p class="field-kicker">Field notes</p><h2>A living lock</h2></div>
+        <p>Read the tide in the grazer’s shell. At the tuning bench, fit a tool from the core it sheds. The Bellmantle guards the last crossing.</p>
+      </div>
+    </section>
+    <section id="passport" class="passport-screen shell" aria-labelledby="profile-name" hidden>
+      <div class="passport-bar"><a class="back-journal" href="#discover"><span aria-hidden="true"></span> Field journal</a>
+        <div class="view-switch" role="group" aria-label="Identity representation">
+          <button type="button" data-view="starlight" aria-pressed="true">Starlight</button>
+          <button type="button" data-view="arcanea" aria-pressed="false">Arcanea</button>
+        </div>
+      </div>
       <section class="profile" aria-labelledby="profile-name">
         <div class="profile-copy">
           <p class="eyebrow" id="profile-label">Starlight · Local sample passport</p>
-          <h1 id="profile-name">Frank Riemer</h1>
+          <h1 id="profile-name" tabindex="-1">Frank Riemer</h1>
           <p class="profile-role" id="profile-role">Intelligence architect</p>
           <div class="profile-actions"><a class="button primary" id="hero-action" href="#inventory">Open portfolio <span class="action-arrow down" aria-hidden="true"></span></a><a class="text-action" id="hero-secondary" href="#crew">View swarm <span class="action-arrow up" aria-hidden="true"></span></a></div>
         </div>
@@ -44,7 +84,7 @@
             <span class="book-title">Passport</span>
             <span class="book-bottom"><i></i> Identity record</span>
           </div>
-          <div class="guardian-scene" aria-hidden="true"><div class="tide-disc"></div><img src="assets/bellwater-cartographer-540.webp" srcset="assets/bellwater-cartographer-540.webp 540w, assets/bellwater-cartographer-960.webp 960w" sizes="(max-width: 600px) calc(100vw - 36px), (max-width: 1280px) 46vw, 560px" width="540" height="360" alt=""></div>
+          <div class="guardian-scene" aria-hidden="true"><div class="tide-disc"></div><img loading="lazy" decoding="async" src="assets/bellwater-cartographer-540.webp" srcset="assets/bellwater-cartographer-540.webp 540w, assets/bellwater-cartographer-960.webp 960w" sizes="(max-width: 600px) calc(100vw - 36px), (max-width: 1280px) 46vw, 560px" width="540" height="360" alt=""></div>
           <figcaption><span class="caption-mark" aria-hidden="true"></span><span id="art-caption">Starlight · Identity edition</span></figcaption>
         </figure>
       </section>
@@ -58,11 +98,12 @@
       </div>
       <section class="chapter" id="inventory" aria-labelledby="inventory-title">
         <div class="chapter-title"><div><p class="eyebrow">Creative portfolio</p><h2 id="inventory-title">Artifact inventory</h2></div><button class="button secondary" id="import-toggle" type="button" aria-expanded="false" aria-controls="import-panel">Import artifact <span aria-hidden="true">+</span></button></div>
+        <div id="portfolio-shelf"></div>
         <div class="form-panel" id="import-panel" hidden>
           <h3>Import an artifact</h3>
           <p>Keep a private reference to the source and its rights record. Signed Kernel receipts can also be imported as JSON.</p>
           <form id="github-form"><label for="github-url">GitHub commit URL</label><div class="inline-form"><input id="github-url" type="url" autocomplete="off" placeholder="https://github.com/owner/repo/commit/…" required><button class="button primary" type="submit">Import commit</button></div></form>
-          <div class="import-more"><button type="button" id="snapshot-import" class="button secondary">Import GitHub example</button><button type="button" id="suno-example" class="button secondary">Import “Stay A Little” · Suno</button><label class="file-control">Import JSON <input id="file-import" type="file" accept=".json,application/json"></label></div>
+          <div class="import-more"><label class="file-control">Import JSON <input id="file-import" type="file" accept=".json,application/json"></label></div>
           <details class="format-note"><summary>Supported file format</summary><p>Choose an authorized export supported by an adapter, or a JSON source reference with its provider, title and URL. Keep credentials and private conversation text out of the file.</p><code>{"schemaVersion":"nexus.artifact-import.v1","provider":"suno","title":"My composition","url":"https://suno.com/song/…"}</code></details>
         </div>
         <div class="inventory-filters" id="inventory-filters" role="group" aria-label="Filter inventory" hidden><button type="button" data-filter="all" aria-pressed="true">All artifacts</button><button type="button" data-filter="creative" aria-pressed="false">Creative works</button></div>
@@ -87,14 +128,15 @@
         <div id="achievement-list" class="achievement-list"></div>
         <details id="device-activity" class="format-note"><summary>Device activity</summary><div id="activity-list"></div></details>
       </section>
-      <section class="chapter expedition-chapter" id="expedition" aria-labelledby="expedition-title">
-        <div class="chapter-title"><div><p class="eyebrow">Arcanea expedition</p><h2 id="expedition-title">Bellwater Sluice</h2></div></div>
-        <div id="expedition-mount"></div>
-      </section>
-    </main>
     <section class="portable" aria-labelledby="export-title"><div><h2 id="export-title">Take your records with you</h2><p>Download a private JSON copy.</p></div><form id="export-form"><label for="export-scope">Export</label><select id="export-scope"><option value="passport">Full passport</option><option value="portfolio">Creative portfolio</option><option value="swarm">Swarm profile</option><option value="achievements">Achievements</option><option value="measurements">Device measurements</option></select><button class="button secondary" type="submit">Download</button></form></section>
-    <footer><span class="footer-word">Nexus Passport</span><p>This copy of Frank’s passport is saved in this browser.</p><a id="gaming-link" href="../gaming/">Gaming Passport</a><a href="#main">Back to profile</a></footer>
-  </div>
+    </section>
+    <section id="expedition" class="play-screen" aria-labelledby="expedition-title" hidden>
+      <div class="play-top frame"><a class="back-journal" href="#discover"><span aria-hidden="true"></span> Field journal</a><a href="#passport" class="play-passport">My passport <span class="action-arrow up" aria-hidden="true"></span></a></div>
+      <h1 id="expedition-title" class="visually-hidden" tabindex="-1">Play Bellwater Sluice</h1>
+      <div id="expedition-mount" class="frame"></div>
+    </section>
+  </main>
+  <footer class="journal-footer"><div class="frame"><span class="footer-word">Nexus Field Journal</span><p>Frank’s sample passport · local device edition</p><button class="offline-control" type="button" id="keep-offline" hidden>Save for offline play</button><span id="offline-status" role="status"></span><a id="gaming-link" href="../gaming/">Gaming Passport</a><a href="#discover">Discover</a></div></footer>
   <div id="notice" class="notice" role="status" aria-live="polite"></div>
   <noscript><p class="no-script">Enable JavaScript to open your local passport, import artifacts and play the expedition.</p></noscript>
 </body>
