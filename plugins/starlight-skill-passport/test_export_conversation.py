@@ -3,12 +3,19 @@ import hashlib
 import json
 from pathlib import Path
 import tempfile
+import subprocess
 import unittest
 
 from export_conversation import CONVERSATION, WEB_FILES, overlay, rebuild_base, verify_base
 
 
 class ConversationSite(unittest.TestCase):
+    def test_nexus_passport_contracts(self):
+        plugin = Path(__file__).resolve().parent
+        cases = sorted((plugin / 'nexus/tests').glob('*.test.*'))
+        self.assertTrue(cases)
+        subprocess.run(['node', '--test', *cases], cwd=plugin.parents[1], check=True)
+
     def test_preserves_both_release_trees_and_routes_the_coach(self):
         with tempfile.TemporaryDirectory() as tmp:
             temp = Path(tmp)
@@ -25,7 +32,13 @@ class ConversationSite(unittest.TestCase):
             before, edge, proxy = snapshot(old), snapshot(public), snapshot(vercel)
             self.assertEqual(len(before), 230)
             self.assertEqual(len([p for p in before if p.endswith('.zip')]), 4)
-            self.assertEqual([p for p in sorted(before) if before[p] != edge[p]], ['arena/index.html'])
+            self.assertEqual([p for p in sorted(before) if before[p] != edge[p]], ['arena/index.html', 'gaming/index.html', 'index.html', 'marketplace.json'])
+            market = json.loads((public / 'marketplace.json').read_bytes())
+            self.assertEqual(market.pop('nexus')['url'], '/nexus/')
+            self.assertEqual(market, json.loads((old / 'marketplace.json').read_bytes()))
+            for route in ['index.html', 'gaming/index.html']:
+                self.assertIn('href="/nexus/"', (public / route).read_text())
+            self.assertTrue((public / 'nexus/index.html').is_file())
             self.assertEqual(set(proxy) - set(edge), {'vercel.json'})
             self.assertTrue(all(proxy[p] == value for p, value in edge.items()))
             for source, relative in WEB_FILES.items():

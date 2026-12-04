@@ -1,0 +1,45 @@
+{
+  "id": "bellwater-cartographer",
+  "title": "Field cartographer at Bellwater Sluice",
+  "createdOn": "2026-12-04",
+  "workflow": "Original scenario illustration generated for the Nexus passport",
+  "provider": "OpenAI image generation",
+  "interface": "image_gen",
+  "model": null,
+  "measuredProviderCost": null,
+  "sourceScene": "https://github.com/Arcanea-Labs/arcanea-ai-app/issues/812",
+  "canonState": "creator-scenario proposal",
+  "inputReferenceImages": [],
+  "containsIdentifiableRealPerson": false,
+  "commercialClearance": "unreviewed",
+  "copyrightClaim": "unspecified",
+  "publicLicense": null,
+  "review": {
+    "technical": "Source and both delivery sizes decoded and hashed.",
+    "creative": "Internally inspected. Scene shows a brass sounding fork, submerged bell, ripples, tidal lock and field cartographer. No text or third-party reference artwork. Human acceptance has not been recorded."
+  },
+  "source": {
+    "format": "PNG",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "85527dd92d71952979fcb02dfebcee95b1ea39eb5dc3647b52580504049d0ebe"
+  },
+  "renditions": [
+    {
+      "width": 540,
+      "height": 360,
+      "format": "WebP",
+      "bytes": 48616,
+      "sha256": "05d1cbc16ea1f118f80e33d103ecb0a4d6639c74477f60b877d7c82d261efb22"
+    },
+    {
+      "width": 960,
+      "height": 640,
+      "format": "WebP",
+      "bytes": 137904,
+      "sha256": "24d21bfc0d6fc35737bcf6a9526d681782a8dc932c5f1f74952b6099d9cb1b68"
+    }
+  ],
+  "alt": "A field cartographer holds a brass sounding fork beside the half-submerged bell at Bellwater Sluice.",
+  "prompt": "Create one finished, original key-art still for the Bellwater Sluice, an unpublished creator-made expedition in a cinematic fantasy passport app. No text, UI, lettering, logo, or watermark. Wide horizontal composition, roughly 3:2. At dawn inside a monumental tidal lock carved from black basalt, an adult, androgynous field cartographer with a distinctive profile and a short rain-darkened copper mantlet stands on a narrow worn stone walkway at the RIGHT two-thirds of the frame, seen in quiet three-quarter profile, a forked brass sounding tool held at the side. A ring of water ripples spreads on the pool around a half-submerged bronze bell. Huge banks of teal-grey masonry occupy the left third as quiet dark negative space, one beautiful slanted shaft of silver daylight on the face and greens of water; tiny amber keeper's lamp on far bank, tangible purpose. Painted anime film background with exact hand-inked clothes and tactile painterly lithographic shadow; contemporary editorial cinema, observant and human, saturated deep mineral teal, patinated bronze, muted ivory; no purple, no magical glowing runes, no corporate graphics, no neon. Clear, emotionally specific and immediately legible in a 375px-wide banner. Character original, no existing franchise/reference assets, no recognizable real person. Use shadow sparingly, detailed and visible on mobile. Full bleed, no borders, one picture."
+}

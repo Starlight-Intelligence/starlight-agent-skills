@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Project the Arena conversation onto the verified, immutable Practice Arena site."""
 import argparse
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -76,6 +77,21 @@ def overlay(previous, destination, vercel=False):
         path = arena / target
         path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(CONVERSATION / source, path)
+    # Add Nexus after archive verification so every historical skill package remains reproducible.
+    shutil.copytree(HERE / 'nexus' / 'web', destination / 'nexus')
+    catalog = destination / 'marketplace.json'
+    entries = json.loads(catalog.read_bytes())
+    entries['nexus'] = {
+        'name': 'Nexus Passport', 'url': '/nexus/', 'schema_version': 'starlight.nexus.v1',
+        'schema': '/nexus/schemas/passport-v1.schema.json', 'storage': 'browser-local',
+    }
+    export_arena.write_json(catalog, entries)
+    for relative, anchor in [('index.html', '<footer>'), ('gaming/index.html', '<footer class="wrap footer">')]:
+        page = destination / relative
+        source = page.read_text(encoding='utf-8')
+        if source.count(anchor) != 1:
+            raise ValueError(f'expected one navigation anchor in {relative}')
+        page.write_text(source.replace(anchor, anchor + '<a href="/nexus/">Nexus Passport</a>'), encoding='utf-8')
     if vercel:
         shutil.copyfile(CONVERSATION / 'vercel.json', destination / 'vercel.json')
 

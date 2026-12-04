@@ -1,0 +1,46 @@
+{
+  "outcome": "passed",
+  "runner": "Python Playwright",
+  "browser": "Chromium 158.0.8127.0",
+  "host": "Linux x86_64",
+  "method": "local HTTP, fresh Chromium context per width, no bandwidth or CPU throttling; one navigation sample per width",
+  "localNavigation": [
+    {
+      "width": 320,
+      "domContentLoadedMs": 287.1000000014901,
+      "loadMs": 287.1000000014901,
+      "responseBytes": 167955
+    },
+    {
+      "width": 390,
+      "domContentLoadedMs": 114.40000000037253,
+      "loadMs": 114.40000000037253,
+      "responseBytes": 167955
+    },
+    {
+      "width": 1366,
+      "domContentLoadedMs": 101.40000000037253,
+      "loadMs": 101.5,
+      "responseBytes": 257243
+    }
+  ],
+  "journey": {
+    "fixture": "public Suno metadata copied from connector, private on-device import",
+    "swarmRevisionSurvivedReload": true,
+    "expeditionLosses": 1,
+    "expeditionWins": 2,
+    "uniqueGamingAwards": 1,
+    "midRunReload": true,
+    "expeditionUiReaction": {
+      "method": "captured click to second animation frame, local host",
+      "samples": 23,
+      "medianMs": 29.5,
+      "maxMs": 30.6
+    },
+    "aggregateExportPassed": true,
+    "redactedMemoryAndAtlasDownloads": 2
+  },
+  "screenshotsCaptured": true,
+  "syntheticQualityAssurance": true,
+  "nexusTreeSha256": "75e829a7789d5dbd561df234608f99fb225ad1c948013609136a27fc0692f1da"
+}

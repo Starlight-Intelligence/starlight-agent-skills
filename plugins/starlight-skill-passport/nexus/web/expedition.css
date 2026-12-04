@@ -1,0 +1,19 @@
+.bellwater-book{--arc-story-night:#10211f;--arc-story-paper:#f4efe0;--arc-gold-medium:#d6b980;--arc-brand-atlantean-teal:#72b3a5;color:#efece1;background:#162523;border:1px solid #42544c;border-radius:16px;overflow:hidden;isolation:isolate}
+.bellwater-book .bellwater-figure{margin:0;position:relative;background:#10211f;border-bottom:1px solid #40524a}
+.bellwater-book .bellwater-plate{display:block;width:100%;height:clamp(128px,35vw,220px);object-fit:cover;object-position:center 42%}
+.bellwater-book .bellwater-caption{position:absolute;bottom:9px;left:15px;font:500 .69rem/1.4 ui-monospace,monospace;letter-spacing:.04em;color:#e2dcca;background:#10211fe8;padding:3px 7px;border-radius:3px}
+.bellwater-book .bellwater-body{padding:clamp(16px,4vw,29px)}
+.bellwater-book .bellwater-track{display:flex;gap:3px;margin:0 0 22px;padding:0;list-style:none}
+.bellwater-book .bellwater-track li{flex:1;min-width:0;font:500 clamp(.60rem,1.8vw,.72rem)/1.5 system-ui,sans-serif;color:#bac6be;border-top:2px solid #445a50;padding-top:5px}
+.bellwater-book .bellwater-track li.done{border-color:#92a88e}.bellwater-book .bellwater-track li.current{color:#f3d59f;border-color:#edd09a}
+.bellwater-book .bellwater-title{color:#faf4e3;font:400 clamp(1.65rem,5vw,2.45rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:0 0 10px}
+.bellwater-book .bellwater-title:focus{outline:none}
+.bellwater-book .bellwater-story,.bellwater-book .bellwater-feedback,.bellwater-book .bellwater-cue,.bellwater-book .bellwater-save{font:400 .92rem/1.55 system-ui,sans-serif;margin:0 0 10px;max-width:56ch;color:#d2dbd3}
+.bellwater-book .bellwater-feedback{font-size:.85rem;color:#c7d1c6}.bellwater-book .bellwater-cue{color:#f9e1ae}
+.bellwater-book .bellwater-stats,.bellwater-book .bellwater-save{font:500 .78rem/1.5 system-ui,sans-serif;color:#ead8b7}.bellwater-book .bellwater-save{margin:10px 0 0}
+.bellwater-book .bellwater-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.bellwater-book .bellwater-actions button{color:#162421;background:#e3cfaa;border:1px solid #e3cfaa;border-radius:8px;min-height:44px;min-width:64px;padding:9px 14px;font:600 .85rem/1.3 system-ui,sans-serif;cursor:pointer}
+.bellwater-book .bellwater-actions .bellwater-secondary{background:#203530;color:#f4e8cf;border-color:#607568}
+.bellwater-book .bellwater-actions button:focus-visible{outline:2px solid #ffe6a3;outline-offset:3px}
+.bellwater-book .bellwater-actions button:hover{filter:brightness(1.08)}
+@media(min-width:780px){.bellwater-book{display:grid;grid-template-columns:minmax(170px,.72fr) minmax(300px,1.28fr)}.bellwater-book .bellwater-figure{border-bottom:0;border-right:1px solid #40524a}.bellwater-book .bellwater-plate{height:100%;position:absolute;inset:0;object-fit:cover;object-position:52% 50%}}
