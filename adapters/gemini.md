@@ -1,19 +1,15 @@
 # Gemini CLI
 
-Gemini CLI has no native skill registry; deliver the skill as system-prompt
-content or via the ADK.
+Gemini CLI discovers workspace skills in `.agents/skills/` and `.gemini/skills/`. A workspace can share its existing `.agents/skills/` installation with Codex. Keep the complete skill directory so relative references resolve.
 
-## System-prompt content
+For example, from a product workspace containing the checked-out skill library:
 
-Pass the body of `SKILL.md` (without frontmatter) as `--system` prompt content,
-or store it under the project's Gemini settings as a reusable instruction block.
+```sh
+mkdir -p .agents/skills
+cp -R starlight-agent-skills/skills/coding/starlight-design-review .agents/skills/
+gemini skills list
+```
 
-## ADK / MCP
+Record the resolved skill name, checkout revision and host version. In an existing session use `/skills reload` and `/skills list` to verify discovery. For this repository, `GEMINI.md` imports the same `AGENTS.md` contract that Codex reads. Inspect `/memory show` for loaded project instructions. A host that only exposes ADK can still provide the skill content and its supporting resources explicitly.
 
-For skills with `mcp_dependencies`, expose them through an MCP server and connect
-Gemini to it. The skill body is the tool instruction; `manifest.json`
-inputs/outputs are the schema.
-
-## Notes
-
-Preserve the output contract and "Built on SIP" footer in generated artifacts.
+[Gemini CLI skill discovery](https://geminicli.com/docs/cli/skills/) · [Project context imports](https://geminicli.com/docs/cli/gemini-md/)

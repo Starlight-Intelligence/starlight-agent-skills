@@ -18,7 +18,7 @@ Create one excellent editable template system, then compile channel-native packa
 
 ## Inputs
 
-For customer-facing interfaces, editorial or media, load the [Frontier Experience Constitution](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/e25fab4c5a0dac2ea8c7b91e9397972f5af4b454/portfolio/frontier-experience-constitution.md) before production. Carry its revision and the owning product’s source decisions into the studio receipt.
+For customer-facing interfaces, editorial or media, load the [Frontier Experience Constitution](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/79304c05af162ab2e189f54e497d7811ba8cb94f/portfolio/frontier-experience-constitution.md) before production. Carry its revision and the owning product’s source decisions into the studio receipt.
 
 - Product manifest, exact source revision and canonical reference or specification.
 - Template Studio task envelope with buyer job, customization boundary, token ceiling, target platforms, acceptance and stop conditions.

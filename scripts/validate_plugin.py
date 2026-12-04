@@ -122,14 +122,25 @@ def main() -> None:
         r"https://github\.com/Starlight-Intelligence/starlight-design-intelligence/blob/"
         r"([0-9a-f]{40})/portfolio/frontier-experience-constitution\.md\)"
     )
+    entry_points = [
+        ROOT / "AGENTS.md",
+        ROOT / "skills/coding/starlight-design-review/SKILL.md",
+        ROOT / "skills/coding/site-qa-receipt/SKILL.md",
+    ]
+    entry_points.extend(
+        PLUGIN_ROOT / "skills" / name / "SKILL.md" for name in sorted(REQUIRED_SKILLS)
+    )
     revisions = set()
-    for name in sorted(REQUIRED_SKILLS):
-        matches = constitution.findall((PLUGIN_ROOT / "skills" / name / "SKILL.md").read_text())
+    for entry in entry_points:
+        matches = constitution.findall(entry.read_text())
         if len(matches) != 1:
-            fail(f"{name} must link exactly one immutable Frontier Experience Constitution")
+            fail(f"{entry.relative_to(ROOT)} must link exactly one immutable Frontier Experience Constitution")
         revisions.add(matches[0])
     if len(revisions) != 1:
-        fail("studio instruction pins disagree")
+        fail("portfolio instruction pins disagree")
+    for filename in ("CLAUDE.md", "GEMINI.md"):
+        if "@AGENTS.md" not in (ROOT / filename).read_text().splitlines():
+            fail(f"{filename} must import the repository contract")
 
     subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "build_product_studios_plugin.py"), "--check"],

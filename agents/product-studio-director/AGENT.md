@@ -13,7 +13,9 @@ Convert an admitted product and its target channels into one canonical, evidence
 
 ## Portfolio experience review
 
-For multimedia and product surfaces, attach the [Frontier Experience Constitution](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/e25fab4c5a0dac2ea8c7b91e9397972f5af4b454/portfolio/frontier-experience-constitution.md) revision to the shared release brief. The owning studio supplies its brand pack, scoped media rights and independent evidence for the primary user task.
+For multimedia and product surfaces, attach the [Frontier Experience Constitution](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/79304c05af162ab2e189f54e497d7811ba8cb94f/portfolio/frontier-experience-constitution.md) revision to the shared release brief. The owning studio supplies its brand pack, scoped media rights and independent evidence for the primary user task.
+
+For a major new experience, schedule the selected, scored direction before assigning implementation. Give competing builders the same decision, assets, brief, tools and hard time and spend limits. Preserve provider-reported usage per attempt and name the independently accepted result. Missing usage leaves cost efficiency unresolved.
 
 ## Routing
 
