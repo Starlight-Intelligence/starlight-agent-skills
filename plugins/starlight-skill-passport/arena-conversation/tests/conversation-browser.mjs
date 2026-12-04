@@ -75,6 +75,12 @@ export async function verifyArena({ page, args = {} }) {
       await send("My draft is <b id='rendered-raw-by-coach'>literal markup</b>");
       ok(await page.locator("#rendered-raw-by-coach").count() === 0,"free-text markup rendered as text");
       ok(net.length===0 && allCalls.every(r=>!r.payload.includes("Utrecht ceramics")), "local coaching made no network request carrying user messages");
+      await page.route("**/api/arena-coach",route=>route.fulfill({status:503,contentType:"application/json",body:JSON.stringify({error:"unavailable"})}));
+      await page.locator("#mode-toggle").click();
+      await send("How could I validate a public volunteer event?");
+      const post=JSON.parse(net[0].payload);
+      ok(net.length===1 && !net[0].payload.toLowerCase().includes("ceramics") && (!post.context || Object.keys(post.context).length===0),"earlier local details remain private when sharing next turn");
+      await page.locator("#mode-toggle").click();
       await page.locator("#session-tools summary").click();
       ok(await page.locator("#export-chat").isVisible() && await page.locator("#export-brief").isVisible(),"portable outputs accessible");
       const dl = page.waitForEvent("download",{timeout:6000}); await page.locator("#export-chat").click(); const download=await dl;
@@ -85,13 +91,12 @@ export async function verifyArena({ page, args = {} }) {
       const confirm = page.locator('dialog[open] button').filter({hasText:/confirm|clear|erase|delete/i});
       if(await confirm.count()) await confirm.last().click();
       ok(await page.locator("#thread [data-role=user]").count()===0,"clear removes previous authored turns");
-      await page.route("**/api/arena-coach",route=>route.fulfill({status:503,contentType:"application/json",body:JSON.stringify({error:"unavailable"})}));
-      await page.locator("#mode-toggle").click();
-      await send("How do I validate a local volunteer event?");
-      ok(net.length===1 && !net[0].payload.toLowerCase().includes("ceramics"),"old local context stays out of a newly shared conversation");
+      await send("I have €400.");
+      const question=(await page.locator("#thread [data-role=assistant] .reply").last().innerText()).toLowerCase();
+      ok(question.includes("?") && (question.includes("budget") || question.includes("amount") || question.includes("figures")), "unlabeled money prompts clarification");
       await page.setViewportSize({width:1440,height:960});
       ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"desktop width fits");
-      if (args.preflight) return {...result,status:browserErrors.length?"failed":"passed",browserErrors};
+      if (args.preflight) { ok(browserErrors.length===0,"no uncaught browser errors"); return {...result,status:"passed"}; }
       await page.goto(new URL("classic/",base).href,{waitUntil:"networkidle"});
       ok(await page.getByRole("button",{name:/Enter dungeon/i}).isVisible(),"classic archive still playable");
     }
