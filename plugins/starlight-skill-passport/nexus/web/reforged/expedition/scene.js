@@ -1480,6 +1480,140 @@ function battlefield(c, map) {
   return surface;
 }
 
+// The heron's folded bill forms a hook before it lifts. The skate's cream seam
+// stays on its anatomical west edge, matching the protected and exposed sides.
+function drawHeron(c, open) {
+  ellipse(c, 0, 1, 15, 3, '#142c2b99');
+  stroke(
+    c,
+    [
+      [-5, -8],
+      [-7, -1],
+      [-11, 1],
+    ],
+    brass,
+    1.5,
+  );
+  stroke(
+    c,
+    [
+      [2, -9],
+      [4, -1],
+      [8, 1],
+    ],
+    brass,
+    1.5,
+  );
+  path(
+    c,
+    [
+      [-17, -11],
+      [-6, -17],
+      [4, -18],
+      [9, -13],
+      [4, -7],
+      [-6, -7],
+    ],
+    '#859d96',
+    ink,
+    1.1,
+  );
+  path(
+    c,
+    [
+      [-17, -11],
+      [-7, -16],
+      [1, -16],
+      [-4, -11],
+    ],
+    '#d4ceaa',
+    ink,
+    0.8,
+  );
+  const headY = open ? -30 : -16;
+  stroke(
+    c,
+    [
+      [5, -13],
+      [10, -22],
+      [13, headY],
+    ],
+    '#d9d8bd',
+    3,
+  );
+  ellipse(c, 13, headY, 3, 2.3, '#b4c9b6', ink);
+  path(
+    c,
+    [
+      [15, headY - 1],
+      [open ? 19 : 25, open ? -45 : -14],
+      [16, headY + 1],
+    ],
+    brass,
+    ink,
+    0.6,
+  );
+  rect(c, 13, headY - 1, 1.4, 1.4, ink);
+}
+
+function drawSkate(c, t, open) {
+  const fin = 2 * Math.sin(t * 3);
+  ellipse(c, 0, 1, 18, 4, '#142c2b99');
+  stroke(
+    c,
+    [
+      [-9, -6],
+      [-17, -4],
+      [-23, -7 + fin],
+      [-29, -6 + fin],
+    ],
+    '#d9c8a0',
+    1.4,
+  );
+  path(
+    c,
+    [
+      [-15, -7],
+      [-8, -16 - fin],
+      [-7, -11],
+      [5, -9],
+      [14, -8],
+      [18, -6],
+      [7, -3],
+      [-6, 3 + fin],
+      [-9, 0],
+    ],
+    '#93645f',
+    ink,
+    1.4,
+  );
+  path(
+    c,
+    [
+      [-11, -6],
+      [0, -10],
+      [13, -8],
+      [17, -6],
+      [5, -6],
+      [-3, -3],
+    ],
+    '#c98b70',
+    ink,
+    0.7,
+  );
+  stroke(
+    c,
+    [
+      [-8, -12],
+      [-11, -7],
+      [-6, -1],
+    ],
+    open ? '#efffd3' : '#eee1b2',
+    1.7,
+  );
+  rect(c, 11, -8, 2, 1.5, ink);
+}
+
 function showEnemy(c, foe, t, reduced) {
   if (foe.hp <= 0) return;
   const x = foe.x,
@@ -1495,6 +1629,8 @@ function showEnemy(c, foe, t, reduced) {
   c.translate(x, y);
   c.scale(scale, scale);
   if (boss) drawBellmantle(c, reduced ? 0 : t, vulnerable, warning);
+  else if (foe.type === 'heron') drawHeron(c, vulnerable);
+  else if (foe.type === 'skate') drawSkate(c, reduced ? 0 : t, vulnerable);
   else drawGrazer(c, reduced ? 0 : t, vulnerable);
   c.restore();
 }
@@ -1561,6 +1697,8 @@ export const ROOM = Object.freeze({
   ],
   spawn: { x: 78, y: 323 },
   grazer: { x: 142, y: 260 },
+  heron: { x: 200, y: 225 },
+  skate: { x: 163, y: 177 },
   bellmantle: { x: 157, y: 109 },
   bench: { x: 203, y: 306 },
   exit: { x: 160, y: 42 },

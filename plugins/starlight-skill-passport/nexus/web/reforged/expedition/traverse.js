@@ -30,6 +30,7 @@ export function fieldRun(persist, engine, passport) {
   let record = engine.replay(trace),
     durability = 3,
     cooldown = 0,
+    wildlifeCleared = 0,
     collected = false,
     finished = false;
   let storageError = '',
@@ -53,7 +54,8 @@ export function fieldRun(persist, engine, passport) {
       persist.setItem(
         SAVE,
         JSON.stringify({
-          v: 1,
+          v: 2,
+          wildlifeCleared,
           trace,
           hero: { x: h.x, y: h.y },
           kit,
@@ -95,7 +97,7 @@ export function fieldRun(persist, engine, passport) {
     try {
       kit = persist.getItem(kitKey) === 'cuff' ? 'cuff' : 'fork';
       const cached = JSON.parse(persist.getItem(SAVE) || 'null');
-      if (cached?.v === 1 && Array.isArray(cached.trace)) {
+      if ([1, 2].includes(cached?.v) && Array.isArray(cached.trace)) {
         const verified = engine.replay(cached.trace);
         const { x, y } = cached.hero || {};
         if (Number.isFinite(x) && Number.isFinite(y) && !blocked(x, y)) {
@@ -104,6 +106,15 @@ export function fieldRun(persist, engine, passport) {
         }
         trace = cached.trace.slice();
         record = verified;
+        // Previous editions had no wildlife route. Honor their already-forged tools.
+        if (verified.tool) {
+          wildlifeCleared =
+            cached.v === 1
+              ? 2
+              : Number.isInteger(cached.wildlifeCleared)
+                ? clamp(cached.wildlifeCleared, 0, 2)
+                : 0;
+        }
         durability = Number.isInteger(cached.durability)
           ? clamp(cached.durability, 0, 3)
           : 3;
@@ -121,10 +132,24 @@ export function fieldRun(persist, engine, passport) {
     }
   }
   boot();
+  const wildlife = () =>
+    record.stage === 'last' && wildlifeCleared < 2
+      ? ['heron', 'skate'][wildlifeCleared]
+      : null;
   const phase = () =>
-    durability === 0 || record.stage === 'lost' ? 'lost' : record.stage;
-  const combat = () => ['first', 'last'].includes(phase());
-  const foe = () => (record.stage === 'last' ? ROOM.bellmantle : ROOM.grazer);
+    durability === 0 || record.stage === 'lost'
+      ? 'lost'
+      : wildlife() || record.stage;
+  const combat = () => ['first', 'heron', 'skate', 'last'].includes(phase());
+  const foe = () =>
+    ROOM[wildlife() || (record.stage === 'last' ? 'bellmantle' : 'grazer')];
+  const flankOpen = () => h.x <= ROOM.skate.x - 12;
+  const vulnerable = () =>
+    wildlife() === 'heron'
+      ? clock >= 1.65 && clock < 2.7
+      : wildlife() === 'skate'
+        ? flankOpen()
+        : openBeat(record);
   const reach = () => (kit === 'fork' ? 58 : 39);
   const wakeRadius = () => (kit === 'cuff' ? 27 : 34);
   function start() {
@@ -143,6 +168,7 @@ export function fieldRun(persist, engine, passport) {
     pulse = null;
     landmark = '';
     collected = finished = false;
+    wildlifeCleared = 0;
     dirty = true;
     save();
     say('Back at the north lock. Follow the silt trails.');
@@ -190,10 +216,15 @@ export function fieldRun(persist, engine, passport) {
       pulse.age += dt;
       if (pulse.age > 0.34) pulse = null;
     }
-    if (combat()) {
+    if (combat() && (!wildlife() || near(h, foe(), 65))) {
       const before = clock;
       clock = (clock + dt) % 3.6;
-      if (before < 2.7 && clock >= 2.7 && near(h, foe(), wakeRadius())) {
+      if (
+        before < 2.7 &&
+        clock >= 2.7 &&
+        near(h, foe(), wakeRadius()) &&
+        !(wildlife() === 'skate' && flankOpen())
+      ) {
         durability--;
         pulse = { type: 'hit', x: h.x, y: h.y, age: 0 };
         dirty = true;
@@ -234,6 +265,36 @@ export function fieldRun(persist, engine, passport) {
       clock = 0;
       say(record.log);
       save();
+      return;
+    }
+    if (wildlife()) {
+      if (!['strike', 'brace'].includes(action)) return;
+      if (!near(h, foe(), reach())) {
+        say('Move within instrument range of the creature.');
+        return;
+      }
+      const heron = wildlife() === 'heron';
+      if (
+        (heron && action === 'brace' && vulnerable()) ||
+        (!heron && action === 'strike' && flankOpen())
+      ) {
+        wildlifeCleared++;
+        clock = 0;
+        pulse = { type: heron ? 'brace' : 'pulse', x: h.x, y: h.y, age: 0 };
+        say(
+          heron
+            ? 'The needle heron draws its bill free and takes flight. A skate guards the west channel.'
+            : 'The loose seam rings. The ribbon skate slips downstream, exposing the Bellmantle.',
+        );
+        dirty = true;
+        save();
+      } else {
+        say(
+          heron
+            ? 'Read the bill. Brace when it lifts, before the line snaps.'
+            : 'The skate faces east. Circle to its west flank and strike the loose seam.',
+        );
+      }
       return;
     }
     if (combat()) {
@@ -315,9 +376,10 @@ export function fieldRun(persist, engine, passport) {
     const s = phase();
     const monster = foe();
     const foeType =
-      record.stage === 'last' || record.stage === 'seam' || s === 'complete'
+      wildlife() ||
+      (record.stage === 'last' || record.stage === 'seam' || s === 'complete'
         ? 'bellmantle'
-        : 'grazer';
+        : 'grazer');
     const enemy =
       combat() || ['landing', 'approach'].includes(s)
         ? [
@@ -326,8 +388,11 @@ export function fieldRun(persist, engine, passport) {
               type: foeType,
               hp: record.hold || 3,
               wakeRadius: wakeRadius(),
-              state:
-                clock > 1.8
+              state: wildlife()
+                ? vulnerable()
+                  ? 'open'
+                  : 'idle'
+                : clock > 1.8
                   ? 'telegraph'
                   : combat() && openBeat(record)
                     ? 'open'
@@ -350,13 +415,17 @@ export function fieldRun(persist, engine, passport) {
     const stage = phase();
     if (stage === 'complete' || stage === 'lost') return '';
     const target =
-      stage === 'last'
-        ? ROOM.bellmantle
-        : stage === 'seam'
-          ? ROOM.exit
-          : stage === 'bench' && collected
-            ? ROOM.bench
-            : ROOM.grazer;
+      stage === 'skate'
+        ? { x: ROOM.skate.x - 20, y: ROOM.skate.y }
+        : stage === 'heron'
+          ? ROOM.heron
+          : stage === 'last'
+            ? ROOM.bellmantle
+            : stage === 'seam'
+              ? ROOM.exit
+              : stage === 'bench' && collected
+                ? ROOM.bench
+                : ROOM.grazer;
     const radius =
       stage === 'bench'
         ? collected
@@ -369,6 +438,8 @@ export function fieldRun(persist, engine, passport) {
             : 62;
     const dx = target.x - h.x,
       dy = target.y - h.y;
+    if (stage === 'skate' && near(h, foe(), reach()) && !flankOpen())
+      return 'Circle west of the skate';
     if (Math.hypot(dx, dy) <= radius) return 'Within reach';
     const compass = [
       'east',
@@ -407,7 +478,7 @@ export function fieldRun(persist, engine, passport) {
       receiptRecorded: finished,
       clock,
       bearing: bearing(),
-      open: combat() && openBeat(record),
+      open: combat() && vulnerable(),
       withinReach: near(h, foe(), reach()),
       nearBench: near(h, ROOM.bench, 36),
       paused,

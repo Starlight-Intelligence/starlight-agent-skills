@@ -62,6 +62,30 @@ for (const kit of ['fork', 'cuff']) {
       run.status().record.tool,
       kit === 'fork' ? 'pulseTool' : 'guardTool',
     );
+    const previousEdition = JSON.parse(store.getItem(SAVE));
+    previousEdition.v = 1;
+    delete previousEdition.wildlifeCleared;
+    const previousRun = fieldRun(
+      storage({ [SAVE]: JSON.stringify(previousEdition) }),
+      reducer,
+    );
+    assert.equal(previousRun.status().stage, 'last');
+    assert.equal(previousRun.status().record.tool, run.status().record.tool);
+    assert.equal(run.status().stage, 'heron');
+    navigate(run, ROOM.heron);
+    run.act('strike');
+    assert.equal(run.status().stage, 'heron');
+    for (let i = 0; i < 38; i++) run.tick(0.05, 0, 0);
+    run.act('brace');
+    assert.equal(run.status().stage, 'skate');
+    run = fieldRun(store, reducer, passport);
+    assert.equal(run.status().stage, 'skate');
+    navigate(run, { x: ROOM.skate.x + 20, y: ROOM.skate.y });
+    run.act('strike');
+    assert.equal(run.status().stage, 'skate');
+    navigate(run, { x: ROOM.skate.x - 20, y: ROOM.skate.y });
+    run.act('strike');
+    assert.equal(run.status().stage, 'last');
     navigate(run, ROOM.bellmantle);
     clear(run, 'last');
     navigate(run, ROOM.exit);
