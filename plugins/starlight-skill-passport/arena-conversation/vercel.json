@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/arena-coach",
+      "destination": "https://starlight-skill-passport.frankxai.workers.dev/api/arena-coach"
+    }
+  ]
+}

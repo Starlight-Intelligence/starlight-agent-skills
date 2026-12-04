@@ -54,6 +54,11 @@ jobs:
           node --test skills/education/host-practice-arena/tests/*.test.mjs
           python3 -B -m unittest discover -s skills/education/host-practice-arena/tests
 
+      - name: Verify Arena conversation and frozen editions
+        run: |
+          node --test plugins/starlight-skill-passport/arena-conversation/tests/coach.test.mjs plugins/starlight-skill-passport/arena-conversation/api/worker.test.mjs
+          python3 -B -m unittest discover -s plugins/starlight-skill-passport -p test_export_conversation.py
+
       - name: Check catalog is up to date
         run: |
           python3 scripts/generate_catalog.py
