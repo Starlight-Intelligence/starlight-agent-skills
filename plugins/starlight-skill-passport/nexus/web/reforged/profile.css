@@ -757,3 +757,20 @@ dialog::backdrop {
   padding: 2px 5px;
   text-shadow: none;
 }
+
+.source-record {
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.source-record summary {
+  cursor: pointer;
+  padding-block: 12px;
+  min-height: 44px;
+}
+.source-record summary:focus-visible {
+  outline: 3px solid #e5bb81;
+  outline-offset: 2px;
+}
+.source-record .source {
+  margin-top: 0;
+}
