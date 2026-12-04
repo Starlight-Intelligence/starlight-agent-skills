@@ -151,6 +151,42 @@ function unavailable() {
     link('Open the passport', '../'),
   );
 }
+function passportRecord() {
+  openPanel('passportRecord', 'Identity record', 'Nexus · Local sample passport');
+  const state = snapshot();
+  if (!state) {
+    unavailable();
+    return;
+  }
+  const subject = state.identity;
+  content.append(
+    element('h3', subject.name),
+    element('p', subject.title),
+    element('p', subject.id, 'meta'),
+    element('h3', state.catalog.character.name),
+    element('p', 'Arcanea representation of ' + subject.name + '. The field cartographer is the explorer shown in the Bellwater illustration.'),
+    link('Open Starlight identity', '../#starlight'),
+    element('h3', 'Source records'),
+  );
+  const evidenceLabels = {
+    'provider-verified': 'Checked with the provider',
+    'connector-snapshot': 'Captured by a connector',
+    'user-declared': 'User-supplied reference',
+  };
+  if (!state.artifacts.length)
+    content.append(element('p', 'Save a source in the passport to see its evidence here.'));
+  for (const artifact of state.artifacts) {
+    const details = element('details', null, 'source-record');
+    details.append(
+      element('summary', artifact.title),
+      element('p', evidenceLabels[artifact.evidence] + ' · ' + artifact.provider),
+      element('p', 'Ownership ' + artifact.ownership + ' · License ' + artifact.license, 'meta'),
+    );
+    if (artifact.url) details.append(link('Open original', artifact.url));
+    content.append(details);
+  }
+  content.append(link('Manage source records', '../#inventory'));
+}
 function identity() {
   openPanel('identity', 'Field cartographer', 'North lock · Bellwater');
   const plate = element('div', null, 'inspection-plate');
@@ -601,7 +637,7 @@ sheet.addEventListener('click', (event) => {
       sheet.close();
   }
 });
-const panels = { capabilities, achievements, swarm, gallery };
+const panels = { passportRecord, capabilities, achievements, swarm, gallery };
 document
   .querySelectorAll('[data-panel]')
   .forEach((b) => b.addEventListener('click', () => panels[b.dataset.panel]()));
