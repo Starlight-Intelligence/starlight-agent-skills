@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Project the Arena conversation onto the verified, immutable Practice Arena site."""
 import argparse
+import hashlib
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -59,6 +61,22 @@ def verify_base(previous):
             raise ValueError('previous site differs from the published Practice Arena release')
 
 
+def build_offline_worker(site):
+    """Name the optional asset cache after its complete, immutable payload."""
+    web = site / 'nexus'
+    template = (HERE / 'nexus/service-worker.js.in').read_text(encoding='utf-8')
+    digest = hashlib.sha256(template.encode())
+    files = {'../gaming/parse.mjs': site / 'gaming/parse.mjs'}
+    for asset in sorted(web.rglob('*')):
+        if asset.is_file():
+            relative = asset.relative_to(web).as_posix()
+            files['./' if relative == 'index.html' else './' + relative] = asset
+    for url, asset in sorted(files.items()):
+        digest.update(url.encode() + b'\0' + hashlib.sha256(asset.read_bytes()).digest())
+    worker = template.replace('__RELEASE__', digest.hexdigest()[:20]).replace('__FILE_LIST__', json.dumps(sorted(files)))
+    (web / 'offline-worker.js').write_text(worker, encoding='utf-8')
+
+
 def overlay(previous, destination, vercel=False):
     shutil.copytree(previous, destination)
     arena = destination / 'arena'
@@ -76,6 +94,22 @@ def overlay(previous, destination, vercel=False):
         path = arena / target
         path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(CONVERSATION / source, path)
+    # Add Nexus after archive verification so every historical skill package remains reproducible.
+    shutil.copytree(HERE / 'nexus' / 'web', destination / 'nexus')
+    build_offline_worker(destination)
+    catalog = destination / 'marketplace.json'
+    entries = json.loads(catalog.read_bytes())
+    entries['nexus'] = {
+        'name': 'Nexus Passport', 'url': '/nexus/', 'schema_version': 'starlight.nexus.v1',
+        'schema': '/nexus/schemas/passport-v1.schema.json', 'storage': 'browser-local',
+    }
+    export_arena.write_json(catalog, entries)
+    for relative, anchor in [('index.html', '<footer>'), ('gaming/index.html', '<footer class="wrap footer">')]:
+        page = destination / relative
+        source = page.read_text(encoding='utf-8')
+        if source.count(anchor) != 1:
+            raise ValueError(f'expected one navigation anchor in {relative}')
+        page.write_text(source.replace(anchor, anchor + '<a href="/nexus/">Nexus Passport</a>'), encoding='utf-8')
     if vercel:
         shutil.copyfile(CONVERSATION / 'vercel.json', destination / 'vercel.json')
 

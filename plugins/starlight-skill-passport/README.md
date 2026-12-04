@@ -112,3 +112,7 @@ python3 plugins/starlight-skill-passport/export_conversation.py --vercel /tmp/ar
 ```
 
 Supply an existing published Arena site before the output path to verify and reuse it. Both builds reproduce the four prior ZIP archives and all native skill packages. Serve the files with directory indexes and nested `.well-known` paths enabled. The Vercel-only configuration forwards `/api/arena-coach` to the Cloudflare Worker.
+
+## Nexus Passport
+
+The [Nexus profile and build guide](nexus/README.md) covers the dual Starlight and Arcanea identity, selected provider imports, the local swarm, and the Bellwater expedition. The existing conversation exporter includes the new route at `/nexus/`.

@@ -1,0 +1,9 @@
+# Memory and Atlas handoffs
+
+The owner selects one inventory item and downloads either a Memory handoff or an Atlas draft. Both files carry an allowlisted provider, an artifact category and a fresh disclosure ID. Memory also includes its preparation time. A title, provider account, asset ID, URL, licence, prompt, conversation body, image and deployment credentials stay on the device. The two outputs use independent IDs and contain no common identifier linking the item across systems.
+
+**Memory.** The downloaded `nexus.memory-handoff.v1` JSON is a staging packet. A host that has independently authenticated the importing user and resolved their tenant calls `NexusHandoff.bindMemoryTenant(packet, {tenant_id: authenticatedTenant})`. The function returns an `SISMemoryRecord` in memory, with private classification, zero trust, rolling 90-day retention, redacted provenance and no provider mirrors. It performs no network or filesystem operation. Replaying the same file yields the same memory ID. The receiving service owns access checks, tenant isolation and any authorized ingestion. [Canonical wire type](https://github.com/Starlight-Intelligence/starlight-memory/blob/5f10c751c2ef5b49253aa2b29874361d6813cc22/src/types.ts)
+
+**Atlas.** The Markdown projection is an explicit private-shareable observation for the vault owner to review. The owner may pass the file to their own vault capture pipeline. The default Memory Vault indexing profile includes `observations/`. Atlas derives trust `none` in the absence of a SIP attestation. This export omits links, account IDs and attestation claims. [Canonical projection and trust rules](https://github.com/Starlight-Intelligence/starlight-atlas/blob/f33cd54971edf6929cb2c4a7cb3ee8e62cc62404/src/build.mjs)
+
+`node --test path/to/bridges/memory.test.mjs` exercises data minimization, tampered packets, destination separation and the tenant-binding boundary.

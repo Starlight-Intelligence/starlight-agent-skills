@@ -1,0 +1,47 @@
+/* Generated from the exact static release by export_conversation.py. */
+const scope = new URL(self.registration.scope);
+const prefix = 'nexus-offline:' + scope.pathname + ':';
+const cacheName = prefix + '__RELEASE__';
+const files = __FILE_LIST__;
+const allowed = new Set(files.map(path => new URL(path, scope).href));
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    try {
+      await cache.addAll(files.map(path => new Request(new URL(path, scope), {
+        credentials: 'same-origin', cache: 'reload'
+      })));
+      const entry = await cache.match(scope.href);
+      if (!entry || !entry.headers.get('Content-Type')?.includes('text/html') ||
+          !(await entry.text()).includes('manifest.webmanifest')) {
+        throw new Error('The passport was unavailable during offline setup.');
+      }
+    } catch (error) {
+      await caches.delete(cacheName);
+      throw error;
+    }
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    for (const name of await caches.keys()) {
+      if (name.startsWith(prefix) && name !== cacheName) await caches.delete(name);
+    }
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.origin !== scope.origin || url.search || event.request.headers.has('Range')) return;
+  if (url.href === new URL('index.html', scope).href) url.href = scope.href;
+  if (!allowed.has(url.href)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(cacheName);
+    const saved = await cache.match(url.href);
+    return saved || fetch(event.request);
+  })());
+});
