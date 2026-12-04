@@ -32,7 +32,9 @@ and the result is signed as a `starlight.receipt.v1`.
 
 ## Portfolio experience review
 
-For portfolio experience verification, derive assertions from the [Frontier Experience Constitution](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/e25fab4c5a0dac2ea8c7b91e9397972f5af4b454/portfolio/frontier-experience-constitution.md) and record its revision in the existing evidence bundle. Report the actual device, route, candidate revision and task result.
+For portfolio experience verification, derive assertions from the [Frontier Experience Constitution](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/79304c05af162ab2e189f54e497d7811ba8cb94f/portfolio/frontier-experience-constitution.md) and record its revision in the existing evidence bundle. Report the actual device, route, candidate revision and task result.
+
+Bind assertions to the selected interaction: input, state transition, interruption and recovery. Label viewport emulation, simulator and physical hardware in the receipt. For a native surface collect the contracted task on the platform build; this web driver can cover its browser route. Carry the physical-device evidence and measured frame or task timing into the independent review.
 
 ## Workflow
 

@@ -8,9 +8,9 @@ clean and DRY.
 | Runtime | Guide | Discovery |
 |---------|-------|-----------|
 | Claude Code | [`claude.md`](claude.md) | `~/.claude/skills/<name>/SKILL.md` (native) |
-| Codex | [`codex.md`](codex.md) | paste into `AGENTS.md` or wrap as MCP |
+| Codex | [`codex.md`](codex.md) | `.agents/skills/<name>/SKILL.md` (workspace) |
 | Cursor | [`cursor.md`](cursor.md) | convert to `.cursor/rules/*.mdc` |
-| Gemini CLI | [`gemini.md`](gemini.md) | system-prompt content / ADK |
+| Gemini CLI | [`gemini.md`](gemini.md) | `.agents/skills/<name>/SKILL.md` (workspace) |
 | OpenCode | [`opencode.md`](opencode.md) | `.opencode/skills/<name>.md` |
 | Starlight Intelligence System | [`sis.md`](sis.md) | `scripts/port-skill.mjs` + `skill-rules.json` |
 

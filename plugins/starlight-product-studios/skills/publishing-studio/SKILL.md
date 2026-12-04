@@ -18,7 +18,7 @@ Produce one canonical, source-traceable publication that can compile into severa
 
 ## Inputs
 
-For customer-facing interfaces, editorial or media, load the [Frontier Experience Constitution](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/e25fab4c5a0dac2ea8c7b91e9397972f5af4b454/portfolio/frontier-experience-constitution.md) before production. Carry its revision and the owning product’s source decisions into the studio receipt.
+For customer-facing interfaces, editorial or media, load the [Frontier Experience Constitution](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/79304c05af162ab2e189f54e497d7811ba8cb94f/portfolio/frontier-experience-constitution.md) before production. Carry its revision and the owning product’s source decisions into the studio receipt.
 
 - Product manifest and exact source repository revision.
 - Publishing Studio task envelope with buyer job, deliverables, token ceiling, deadline, target channels, acceptance and stop conditions.

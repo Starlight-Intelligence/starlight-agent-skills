@@ -25,7 +25,9 @@ Judge whether the experience communicates the right thing, in the right order, w
 
 ## Portfolio experience review
 
-Load the [Frontier Experience Constitution](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/e25fab4c5a0dac2ea8c7b91e9397972f5af4b454/portfolio/frontier-experience-constitution.md) and its sibling review contract at the same revision. Record one actual task result and the changed state visible in the mobile and desktop evidence.
+Load the [Frontier Experience Constitution](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/79304c05af162ab2e189f54e497d7811ba8cb94f/portfolio/frontier-experience-constitution.md) and its sibling review contract at the same revision. Record one actual task result and the changed state visible in the mobile and desktop evidence.
+
+For a new primary journey, resolve the owning surface’s design decision and run the preflight linked from the constitution before implementation. The selected interaction and two rejected directions travel with the release. During review, operate the selected interaction on the target runtime, interrupt it, and verify the saved, exported or recovered state. Attach the build revision, inputs, observed state changes and independent verdict. Label browser viewports, simulators and physical devices separately.
 
 ## Workflow
 
