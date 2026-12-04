@@ -1,0 +1,34 @@
+{
+  "assets": [
+    {
+      "id": "bellwater-cartographer",
+      "source": "https://github.com/Starlight-Intelligence/starlight-agent-skills/blob/8b575806/plugins/starlight-skill-passport/nexus/art-provenance.json",
+      "file": "../assets/bellwater-discovery-640.webp"
+    },
+    {
+      "id": "bellwater-encounter",
+      "source": "https://github.com/Starlight-Intelligence/starlight-agent-skills/blob/8b575806/plugins/starlight-skill-passport/nexus/encounter-art.json",
+      "file": "../assets/bellwater-encounter-960.webp"
+    }
+  ],
+  "sources": {
+    "brand_license": "https://github.com/frankxai/arcanea/blob/main/LICENSE",
+    "source_rights_contract": "https://github.com/Arcanea-Labs/arcanea-ai-app/tree/34884f1b79ec32bd66fbb9426191ca11c4b996fa/packages/rights-manifest",
+    "suno_distribution": "https://help.suno.com/en/articles/2410177",
+    "higgsfield_terms": "https://higgsfield.ai/terms-of-use-agreement"
+  },
+  "purpose": "Owner-requested Arcanea/Nexus preview. Source brand and content rights reserved. The expedition illustration belongs to the independent Bellwater creator realm.",
+  "providerAudio": "Public Suno deep link and existing connector metadata only; no cover art or audio redistributed.",
+  "externalArt": [
+    {
+      "name": "Leyla",
+      "url": "https://www.arcanea.ai/guardians/v4/leyla-hero-v4.webp",
+      "sha256": "ec8c1faac9a0d99da13ee569fb2f8dda497ae740e2958098e79c031c9d36046a"
+    },
+    {
+      "name": "Veloura",
+      "url": "https://www.arcanea.ai/guardians/v2/veloura-godbeast.webp",
+      "sha256": "125a3f7c3d80ff2f9e8dad82458a130d9d6ff930865473a0c526ca6f25293df2"
+    }
+  ]
+}

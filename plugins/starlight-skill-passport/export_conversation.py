@@ -68,7 +68,7 @@ def build_offline_worker(site):
     digest = hashlib.sha256(template.encode())
     files = {'../gaming/parse.mjs': site / 'gaming/parse.mjs'}
     for asset in sorted(web.rglob('*')):
-        if asset.is_file():
+        if asset.is_file() and not asset.is_relative_to(web / 'reforged' / 'studies'):
             relative = asset.relative_to(web).as_posix()
             files['./' if relative == 'index.html' else './' + relative] = asset
     for url, asset in sorted(files.items()):
