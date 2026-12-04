@@ -97,3 +97,18 @@ python3 -m http.server --directory /tmp/arena-site 8080
 ```
 
 The root marketplace lists seven skills. The arena’s own index exposes its one host skill under `/arena/.well-known/skills/index.json`. Each community can also serve the skill’s `references/web/` directory on its own static host. To enable its host-kit download link, copy the published ZIP to `downloads/starlight-practice-arena-0.1.0.zip` inside that directory. The product is Practice Arena under the SIS brand. Its primary task is to complete and replay a scored run. The same portfolio [experience constitution](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/e25fab4c5a0dac2ea8c7b91e9397972f5af4b454/portfolio/frontier-experience-constitution.md) governs the published interface.
+
+### Arena conversation
+
+[Open the Arena coach](https://starlight-skill-passport.vercel.app/arena/) to work through a decision with an on-device guide. The optional hosted coach sends a bounded prompt and context to Cloudflare Workers AI after consent. Download the local session or bring a concrete challenge to the [classic scored arena](https://starlight-skill-passport.vercel.app/arena/classic/). The original challenge packs, hosting guide, native installation and host kit remain at the links above.
+
+The published host skill is pinned to edition 0.1.0. Its separate [conversation implementation](arena-conversation/) includes the local coach, browser client and opt-in Worker. A community can run the local experience from a static host. Operators enabling hosted inference should follow the [Worker deployment notes](arena-conversation/api/README.md).
+
+From a full Git checkout, generate the complete Cloudflare-compatible static tree, or include the Vercel rewrite explicitly:
+
+```sh
+python3 plugins/starlight-skill-passport/export_conversation.py /tmp/arena-chat-site
+python3 plugins/starlight-skill-passport/export_conversation.py --vercel /tmp/arena-chat-vercel
+```
+
+Supply an existing published Arena site before the output path to verify and reuse it. Both builds reproduce the four prior ZIP archives and all native skill packages. Serve the files with directory indexes and nested `.well-known` paths enabled. The Vercel-only configuration forwards `/api/arena-coach` to the Cloudflare Worker.
