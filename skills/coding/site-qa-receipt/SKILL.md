@@ -94,6 +94,10 @@ second hands it to the Kernel. Use it instead of improvising the browser steps.
 
 See [`examples/example-01.md`](examples/example-01.md).
 
+For a protocol-backed route, contract both the HTTP status and parsed result on
+the customer hostname. The [semantic release smoke](../../../docs/examples/semantic-release-smoke/README.md)
+replays a successful HTTP response with a failed application result.
+
 ---
 
 Built on SIP — Starlight Intelligence Protocol

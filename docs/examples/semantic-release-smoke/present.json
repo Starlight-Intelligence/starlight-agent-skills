@@ -1,0 +1,8 @@
+{
+  "http_status": 200,
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {"messages": [{"role": "user", "content": {"type": "text", "text": "Example receipt"}}]}
+  }
+}
