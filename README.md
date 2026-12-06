@@ -28,7 +28,7 @@
 > Reusable `SKILL.md` capabilities — prompts, manifests, examples, tests, and adapters —
 > for Claude Code, Codex, Cursor, Gemini, OpenCode, and the Starlight Intelligence System.
 
-![Skills](https://img.shields.io/badge/skills-51-7fffd4?style=for-the-badge&labelColor=0d1117)
+![Skills](https://img.shields.io/badge/skills-52-7fffd4?style=for-the-badge&labelColor=0d1117)
 ![Domains](https://img.shields.io/badge/domains-8-c084fc?style=for-the-badge&labelColor=0d1117)
 [![Built on SIP](https://img.shields.io/badge/Built_on-SIP-78a6ff?style=for-the-badge&labelColor=0d1117)](https://github.com/frankxai/Starlight-Intelligence-System)
 [![License: MIT](https://img.shields.io/badge/license-MIT-white?style=for-the-badge&labelColor=0d1117)](https://opensource.org/licenses/MIT)
@@ -58,7 +58,7 @@ Play the [Practice Arena](https://starlight-skill-passport.vercel.app/arena/) as
 
 ## What's inside
 
-**51 skills across 8 domains**, each a self-contained, rich-portable package.
+**52 skills across 8 domains**, each a self-contained, rich-portable package.
 Browse the full [**Catalog**](docs/CATALOG.md).
 
 | Domain | Skills | Examples |
@@ -69,7 +69,7 @@ Browse the full [**Catalog**](docs/CATALOG.md).
 | 🔬 research | 3 | `arxiv-paper-to-brief`, `mission-page-to-summary`, `claim-verification` |
 | 🎬 media | 5 | `social-repurposer`, `thumbnail-concept`, `caption-and-hashtag` |
 | 🎓 education | 6 | `explain-like-cosmic-professor`, `simulation-lab-builder` |
-| 💻 coding | 12 | `cosmic-code-lab`, `starlight-spec`, `starlight-autoplan`, `starlight-qa` |
+| 💻 coding | 13 | `cosmic-code-lab`, `starlight-spec`, `starlight-autoplan`, `top-tier-engineering-methods` |
 | ✨ brand | 3 | `starlight-voice`, `arcanea-mythic-overlay`, `frankx-authority-post` |
 
 The **substrate** domain holds brand-neutral operating skills (income systems, affiliate
@@ -82,6 +82,28 @@ The **studios** domain contains the five federated product verticals. They selec
 specialists, preserve one canonical product source, compile channel packages through governed
 adapters, and emit exact-revision evidence receipts. `agents/product-studio-director` routes
 cross-media products to one primary studio and bounded contributing studios.
+
+## Built on the best method packs in the open
+
+We do not vendor three routers and hope they compose. We read them, credited them, and built
+**one** method decision layer on top: [`top-tier-engineering-methods`](skills/coding/top-tier-engineering-methods).
+It names a primary method per task, borrows individual practices from the others, and composes them
+under one authority policy: evidence before completion, a checker who did not write the work, and
+money/publication gates that fail closed. All three packs carry some review mechanism already; the
+addition is the routing schema, not the invention of review.
+
+| In their own language | What the pack is shaped around | What we take |
+|---|---|---|
+| **pstack** — "each principle is a *when*, not an observation" | 24 conditional rules for judgment no test enforces | Name at most three rules; subtract before adding; build the lever; prove it works |
+| **Matt Pocock** — "real engineering, not vibe coding" | Grilling the whole unblocked frontier in rounds, a shared language, red-green-refactor, deepening modules | Frontier-rounds grilling before code; `GLOSSARY.md` vocabulary; feedback loops; architecture surveys |
+| **Addy Osmani** — "production-grade engineering skills" | DEFINE → PLAN → BUILD → VERIFY → REVIEW → SHIP, anti-rationalizations, review personas, three-tier evals | Common Rationalizations tables, constraint bar set once, thin slices, Definition of Done |
+| **Starlight** — "state management for machines and humans" | Installable artifacts, maker ≠ checker, evidence before completion, fail-closed money gates | The router, the gate, and the durable receipt |
+
+The packs are shaped for different moments, not ranked: Pocock is sharpest at requirements,
+Addy at whole-feature coverage, pstack at design judgment, Starlight at the boundary where work
+becomes consequential. Stacking two active routers collides on command names and TDD philosophy;
+this repo installs one router and borrows a la carte. Full map with sources and read dates:
+[`references/method-map.md`](skills/coding/top-tier-engineering-methods/references/method-map.md).
 
 ## The ecosystem
 

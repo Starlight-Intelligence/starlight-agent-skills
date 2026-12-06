@@ -4,6 +4,26 @@
   "_attestation": "Built on SIP — starlightintelligence.org/protocol v1.1.0",
   "activation_rules": [
     {
+      "skill": "top-tier-engineering-methods",
+      "triggers": {
+        "keywords": [
+          "which skill framework",
+          "two skill frameworks",
+          "agent skipped tests",
+          "agent skipped the spec",
+          "pick a methodology",
+          "name the rule",
+          "top tier engineering methods",
+          "route the engineering method"
+        ],
+        "file_patterns": [],
+        "commands": [
+          "/top-tier-engineering-methods"
+        ]
+      },
+      "priority": "high"
+    },
+    {
       "skill": "apod-to-short",
       "triggers": {
         "keywords": [
