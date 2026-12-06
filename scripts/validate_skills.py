@@ -5,7 +5,7 @@ For each `SKILL.md` under `skills/<domain>/<name>/`:
   * YAML frontmatter is present and single-line (block scalars / multi-line
     values are rejected — keep `description` a single quoted line)
   * `name` is strict kebab-case, is <= 64 chars, AND equals the folder name
-  * `description` is non-empty and <= 1024 chars
+  * `description` is non-empty, <= 1024 chars, and names a trigger ("Use when ...")
   * only Agent Skills-compatible top-level keys are accepted
   * `metadata.version` is semver X.Y.Z
   * `metadata.domain` is a known domain AND equals the parent folder
@@ -26,6 +26,9 @@ import sys
 ROOT = os.path.join(os.path.dirname(__file__), "..", "skills")
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
+# A description that never says when it fires will not activate. Accept the
+# common trigger phrasings ("Use when/for/before/to ...", or a bare "when").
+TRIGGER_RE = re.compile(r"\buse (when|for|to|before|after|if|this|it)\b|\bwhen\b", re.I)
 DOMAINS = {"substrate", "research", "media", "education", "coding", "brand", "cosmos", "studios"}
 ALLOWED_FRONTMATTER_KEYS = {
     "name",
@@ -156,6 +159,10 @@ def main() -> int:
             errors.append(f"{path}: missing 'description'")
         elif len(desc) > 1024:
             errors.append(f"{path}: 'description' exceeds 1024 characters")
+        elif not TRIGGER_RE.search(desc):
+            errors.append(
+                f"{path}: 'description' must name a trigger ('Use when ...') or it will not activate"
+            )
 
         metadata = fm.get("metadata", {})
         if metadata and not isinstance(metadata, dict):
