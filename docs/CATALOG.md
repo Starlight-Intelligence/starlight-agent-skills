@@ -1,6 +1,6 @@
 # 🛰️ Starlight Agent Skills — Catalog
 
-The complete index of all **51 skills** in this library. Every skill ships as a self-contained, rich-portable package: a canonical `SKILL.md` (spec-compliant frontmatter), an optional `manifest.json`, and optional `examples/` + `tests/`. Skills run across Claude Code, Codex, Cursor, Gemini, OpenCode, and the Starlight Intelligence System — see [`adapters/`](../adapters/).
+The complete index of all **52 skills** in this library. Every skill ships as a self-contained, rich-portable package: a canonical `SKILL.md` (spec-compliant frontmatter), an optional `manifest.json`, and optional `examples/` + `tests/`. Skills run across Claude Code, Codex, Cursor, Gemini, OpenCode, and the Starlight Intelligence System — see [`adapters/`](../adapters/).
 
 > This file is generated. After adding or renaming a skill, run `python3 scripts/generate_catalog.py` to regenerate it, then `python3 scripts/validate_skills.py` to verify compliance.
 
@@ -84,7 +84,7 @@ _6 skills_
 
 ## 💻 Coding
 
-_12 skills_
+_13 skills_
 
 | Skill | Version | Description |
 |---|---|---|
@@ -99,6 +99,7 @@ _12 skills_
 | [`starlight-qa`](../skills/coding/starlight-qa) | 0.1.0 | Exercise a web experience or API through real user flows, semantic accessibility checks, responsive viewports, console/network inspection, and release-specif... |
 | [`starlight-ship`](../skills/coding/starlight-ship) | 0.1.0 | Prepare an authorized change for review or landing by checking repository state, required gates, secrets, diff scope, deployment evidence, rollback, and merg... |
 | [`starlight-spec`](../skills/coding/starlight-spec) | 0.1.0 | Convert an approved product intent into a backlog-ready specification with boundaries, contracts, tasks, verification, rollback, and human approval points. U... |
+| [`top-tier-engineering-methods`](../skills/coding/top-tier-engineering-methods) | 0.1.0 | Choose exactly one engineering method for the task in front of you, then enforce it with anti-rationalizations, verification gates, and a maker-not-checker r... |
 | [`waitlist-door-check`](../skills/coding/waitlist-door-check) | 0.1.0 | Find dead doors on a product page: calls to action that lead nowhere, broken signup forms, and checkout buttons on products that are not ready to sell, ranke... |
 
 ## ✨ Brand & Voice

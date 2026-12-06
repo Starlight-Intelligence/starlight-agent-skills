@@ -13,7 +13,7 @@ Starlight voice, coding, cosmos, research, media, education, and substrate ops t
 
 - studios: `publishing-studio`, `template-studio`, `software-studio`, `media-studio`, `world-experience-studio`
 - `starlight-voice`
-- `cosmic-code-lab`
+- coding: `top-tier-engineering-methods` (the method router), `cosmic-code-lab`, `starlight-spec`, `starlight-autoplan`, `starlight-qa`
 - cosmos: `apod-to-short`, `arxiv-space-paper-to-brief`, `cosmic-mythic-overlay`, `nasa-image-to-atlas-page`, `rights-check-nasa-esa`, `rocket-launch-to-reel`, `space-social-repurposer`
 - research / media / education in `skills/`
 - [Practice Arena](plugins/starlight-skill-passport/README.md#practice-arena): `host-practice-arena`
