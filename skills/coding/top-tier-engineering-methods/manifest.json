@@ -1,0 +1,25 @@
+{
+  "id": "coding/top-tier-engineering-methods",
+  "name": "top-tier-engineering-methods",
+  "version": "0.1.0",
+  "domain": "coding",
+  "summary": "A single router that selects one engineering method per task, borrows named practices from the others, and enforces evidence and maker-not-checker gates.",
+  "inputs": [
+    { "name": "task", "type": "string", "required": true, "description": "The task in one sentence, with its decision owner and check." },
+    { "name": "installed_frameworks", "type": "string", "required": false, "description": "Frameworks actually present in the repo contract." }
+  ],
+  "outputs": [
+    { "name": "task_shape", "type": "string", "description": "requirements | lifecycle | rules | pipeline." },
+    { "name": "primary_method", "type": "string", "description": "The one selected method and its source pack." },
+    { "name": "borrowed", "type": "array", "description": "Named individual practices with their source pack." },
+    { "name": "anti_rationalizations", "type": "array", "description": "Three excuse/rebuttal pairs." },
+    { "name": "verification_gates", "type": "array", "description": "Ordered checks with commands or observable proof." },
+    { "name": "evidence", "type": "array", "description": "What actually ran and produced; empty means not done." },
+    { "name": "human_gates", "type": "array", "description": "Irreversible actions with recommendation and cost of being wrong." }
+  ],
+  "tools": ["Read", "Glob", "Grep", "Bash"],
+  "mcp_dependencies": [],
+  "runtimes": ["claude", "codex", "cursor", "gemini", "opencode", "sis"],
+  "tags": ["methodology", "routing", "engineering-judgment", "verification", "grilling", "sdlc", "pstack"],
+  "attestation": "Built on SIP — starlightintelligence.org/protocol v1.1.0"
+}

@@ -1,0 +1,153 @@
+{
+  "artifact": "Verified Engineering Methods static views layer",
+  "path": "site/",
+  "authoringAgent": "DeepSeek V4.1 Flash (vercel/deepseek/deepseek-v4.1-flash) through OpenCode",
+  "created": "2026-12-06",
+  "revision": "1",
+  "status": "design build, awaiting product-owner review",
+  "scope": "New files under site/ only. No existing file outside site/ was edited.",
+  "assetTier": {
+    "tier": "B",
+    "why": "Tier B is custom high-fidelity rendered media. The hero figure is a hand-built, code-native schematic of the router (HTML/CSS, no raster, no stock), paired with a typographic system and a static grain overlay. No generated image was produced, so no .vis.provenance sidecar is required by the visual provenance rule.",
+    "primaryAsset": "The router plate on index.html: three sources on a signal bus feeding one dark decision block, then four task-shape cells.",
+    "rejected": [
+      "orbit or node-network cliché",
+      "fake product UI screenshot",
+      "generic 3D primitive",
+      "decorative hero image with no content meaning"
+    ]
+  },
+  "fonts": {
+    "loadedFrom": "Google Fonts, display=swap, preconnect to fonts.googleapis.com and fonts.gstatic.com",
+    "families": [
+      {
+        "role": "display",
+        "family": "Instrument Serif",
+        "weights": "400, 400 italic"
+      },
+      {
+        "role": "text",
+        "family": "Archivo",
+        "weights": "400, 500, 600"
+      },
+      {
+        "role": "labels and data",
+        "family": "IBM Plex Mono",
+        "weights": "400, 500"
+      }
+    ],
+    "fallbacks": {
+      "serif": "Iowan Old Style, Palatino Linotype, Palatino, Georgia, serif",
+      "sans": "Segoe UI, system-ui, -apple-system, sans-serif",
+      "mono": "ui-monospace, Cascadia Mono, Consolas, monospace"
+    },
+    "note": "Fonts load from the network. With no connection the pages fall back to the stacks above and keep their hierarchy; only the serif voice changes."
+  },
+  "viewports": {
+    "designTargets": ["390x844 phone", "1440x900 desktop"],
+    "breakpoints": ["1100px", "920px", "700px", "420px"],
+    "layoutNotes": "Phone first. One screen, one job: the first phone viewport holds the claim and the single primary action. Tables collapse into labelled stacked rows below 920px; the comparison table scrolls horizontally with a sticky first column below 700px."
+  },
+  "mobileNativePredicates": [
+    {
+      "predicate": "viewport meta with width=device-width, initial-scale=1, viewport-fit=cover",
+      "implementation": "All three pages, line 5 of head",
+      "verification": "grep: 3 of 3 pages carry viewport-fit=cover; no maximum-scale and no user-scalable"
+    },
+    {
+      "predicate": "100svh for heroes, 100dvh for app shells, never bare 100vh",
+      "implementation": ".hero { min-height: 100svh }, .hero--sub { min-height: 74svh }, .nav-sheet { height: 100dvh }",
+      "verification": "grep: 0 occurrences of 100vh; 100svh and 100dvh present"
+    },
+    {
+      "predicate": "-webkit-tap-highlight-color: transparent",
+      "implementation": "html rule in styles.css",
+      "verification": "grep"
+    },
+    {
+      "predicate": "font-size: 16px on form controls",
+      "implementation": ".input { font-size: 16px }",
+      "verification": "grep plus visual check at 390px, iOS focus zoom not reproduced because no zoom-blocking meta exists"
+    },
+    {
+      "predicate": "hover styles only inside @media (hover: hover) and (pointer: fine)",
+      "implementation": "one gated block at the end of styles.css",
+      "verification": "grep: every :hover rule sits inside the single gated block; base rules carry no :hover"
+    },
+    {
+      "predicate": "prefers-reduced-motion honoured",
+      "implementation": "media query that removes the hero rise, plate rise, smooth scroll and all transitions",
+      "verification": "grep plus CSS review; animation is limited to opacity and transform"
+    },
+    {
+      "predicate": "no user-scalable=no, no maximum-scale",
+      "implementation": "omitted from every viewport tag",
+      "verification": "grep: 0 occurrences"
+    },
+    {
+      "predicate": "safe areas and touch action",
+      "implementation": "env(safe-area-inset-top/bottom) on header, nav sheet and footer; touch-action: manipulation on links and buttons; overscroll-behavior: contain only inside the nav sheet",
+      "verification": "grep plus the sheet is a fixed 100dvh layer"
+    },
+    {
+      "predicate": "no overscroll-behavior: none on marketing pages",
+      "implementation": "only the nav sheet sets containment",
+      "verification": "grep: 1 occurrence, scoped to .nav-sheet"
+    }
+  ],
+  "antiSlopChecks": [
+    "Fonts are Instrument Serif, Archivo and IBM Plex Mono. No Arial, Inter, Roboto or default browser stack as the visible voice.",
+    "No purple gradient, no glassmorphism, no generic SaaS gradient mesh. Palette is warm bone, ink, one vermilion signal, one night block.",
+    "Texture is present: fixed SVG grain at 5 percent plus a 104px drafting grid on paper.",
+    "No hero to three cards to CTA. The index runs claim, failure modes, sources, routing table, two doors, one waitlist.",
+    "No fake testimonials, no logos wall, no invented stats. Every number traces to the supplied content: 43 skills, 8 domains, 24 conditional rules, 122,902 stars, 5 review skills, 3 sources, 4 task shapes, 6 lifecycle stages.",
+    "No price, discount, count, timer or seat scarcity for this pack. The only ladder prices are the supplied playbook ranges, labelled as the line's published ranges.",
+    "Honest preview state: the form says it is not connected; submission states say nothing was sent.",
+    "Copy is sentence case, active, second person. No em dash. No seamless, unleash, supercharge, empower or 10x.",
+    "Contrast: ink on bone and bone on night pass body-text contrast. Signal text uses the darker signal-strong on paper."
+  ],
+  "contentProvenance": {
+    "sources": "pstack (24 conditional rules, cursor-plugins, Lauren Tan / Cursor, MIT), Matt Pocock (real engineering, not vibe coding; frontier grilling, shared language, red-green-refactor, deepen modules), Addy Osmani (production-grade engineering skills; DEFINE to SHIP, anti-rationalization tables, review personas, three-tier evals, 122,902 stars).",
+    "estateFacts": "43 skills across 8 domains; review skills starlight-spec, starlight-eng-review, starlight-design-review, starlight-devex-review, starlight-ship; ladder free (Starlight Kernel, open source), do-it-yourself (playbooks 149-199 EUR, all-access 349 EUR, first pack Multi-agent Ops), done-for-you (managed agent teams).",
+    "notClaimed": "The pack does not claim to invent review. No contributor, date, customer or benchmark was fabricated. Price for this pack is open and rendered as open."
+  },
+  "visualInspection": {
+    "method": "Served locally at 127.0.0.1:4173 and inspected in BrowserOS neo with CDP device metrics. Phone at 390x844, desktop at 1440x900.",
+    "screensReviewed": [
+      "index 390: hero, router plate, problem block, source rows, routing table, doors, waitlist form",
+      "index 1440: hero, cohort panel, footer",
+      "index 390: mobile nav sheet open, including active page state",
+      "product 1440: hero with authority stack, comparison table",
+      "product 390: waitlist email step and the optional three-field step after submit",
+      "capabilities 1440: hero and data rail, ladder, router-to-review chain",
+      "capabilities 390: ladder stack, chain stack"
+    ],
+    "fixesFromInspection": [
+      "the mobile eyebrow tag moved from a border-left rule to a signal dot after the rule wrapped onto its own line",
+      "mobile routing rows changed from an uneven two-column label grid to labelled stacks",
+      "hero subheadline re-broken to two clean lines after the italic phrase split across a line",
+      "submit button no longer wraps at desktop; field-row buttons stop shrinking",
+      "waitlist panel gained a three-line seat-facts rail to balance the right column",
+      "programmatic focus on the optional step heading softened from a signal ring to a hairline"
+    ]
+  },
+  "validation": {
+    "html": "All three pages parsed with Python html.parser: no mismatched or unclosed tags.",
+    "css": "Braces balanced 382/382 after edits; no 100vh or h-screen.",
+    "js": "node --check app.js passes.",
+    "notRun": "No Lighthouse, axe or real-device Safari pass in this build. No formal WCAG audit."
+  },
+  "deployment": {
+    "deployed": false,
+    "published": false,
+    "committed": false,
+    "note": "Nothing was deployed, published, or committed. The site was served from a local python http.server on 127.0.0.1:4173 for visual inspection and that server was stopped afterwards. No live property, domain or checkout was touched.",
+    "waitlist": "The form is a design prototype. It posts nowhere and tells the user so in the status copy."
+  },
+  "knownGaps": [
+    "The waitlist endpoint, gift email and demand-signal schema wiring are not part of this design build.",
+    "Product contents and authority sections were checked structurally at desktop but did not receive a final dedicated screenshot pass.",
+    "The ladder's done-for-you tier intentionally shows no number because none was supplied.",
+    "Cross-browser check beyond Chromium was not run."
+  ]
+}

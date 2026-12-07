@@ -195,4 +195,4 @@ Built on SIP.
 
 ## Portfolio experience review
 
-For portfolio screens, editorial, media and release reviews, resolve the [Frontier Experience Constitution](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/e25fab4c5a0dac2ea8c7b91e9397972f5af4b454/portfolio/frontier-experience-constitution.md). Record the revision with the owning product, brand pack, primary task and evidence location. Preserve skill-specific execution and publication authority.
+For portfolio screens, editorial, media and release reviews, resolve the [Frontier Experience Constitution](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/79304c05af162ab2e189f54e497d7811ba8cb94f/portfolio/frontier-experience-constitution.md). Record the revision with the owning product, brand pack, primary task and evidence location. Preserve skill-specific execution and publication authority.
