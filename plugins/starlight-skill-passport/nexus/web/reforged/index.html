@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10191e"><meta name="robots" content="noindex"><title>Cartographer · Nexus Field Passport</title><link rel="stylesheet" href="profile.css">
+<script defer src="../providers/adapters.js"></script><script defer src="../kernel.js"></script><script defer src="../nexus.js"></script><script defer src="../expedition.js"></script><script defer src="profile.js"></script>
+</head><body>
+<a class="skip" href="#records">Skip to field records</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="definitions" aria-hidden="true"><defs>
+<symbol id="mark" viewBox="0 0 24 24"><path d="m12 1 3 7 7 4-7 3-3 8-3-8-7-3 7-4ZM12 5v14M5 12h14"/></symbol>
+<symbol id="fork" viewBox="0 0 24 24"><path d="M6 3v6a6 6 0 0 0 12 0V3M12 15v7M9 2v6m6-6v6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+<symbol id="water" viewBox="0 0 24 24"><path d="M2 8q4 4 8 0t8 0q2 2 4 1M2 13q4 4 8 0t8 0q2 2 4 1M2 18q4 4 8 0t8 0q2 2 4 1"/></symbol>
+<symbol id="scope" viewBox="0 0 24 24"><circle cx="11" cy="10" r="6"/><path d="m15 15 6 6M8 10h6m-3-3v6"/></symbol>
+<symbol id="cuff" viewBox="0 0 24 24"><path d="m6 4 10-2 3 14-10 4ZM7 8l10-2M9 16l9-2"/></symbol>
+</defs></svg>
+<main>
+<section class="instrument" aria-labelledby="identity"><header><a class="brand" href="../" aria-label="Nexus passport"><svg><use href="#mark"/></svg>Nexus</a><a class="legacy" href="../#starlight">Starlight identity <span class="external" aria-hidden="true"></span></a></header>
+<div class="soundtitle"><div class="kicker"><i></i>Survey instrument</div><h1 id="identity">Cartographer</h1></div>
+<button class="portrait" id="inspect" type="button" aria-label="North lock · Bellwater — Inspect the cartographer portrait"><picture><source media="(min-width:760px)" srcset="../assets/bellwater-cartographer-960.webp"><img src="../assets/bellwater-discovery-640.webp" width="640" height="900" fetchpriority="high" alt="A cartographer in a copper mantlet carries a brass sounding fork above the tidal lock."></picture><span class="optics"></span><span class="reticle"></span><span class="scope-label">North lock · Bellwater</span><span class="inspect-icon"><svg><use href="#scope"/></svg></span></button>
+<div class="monitor"><button id="tone" type="button"><svg class="waveform" viewBox="0 0 360 44" preserveAspectRatio="none" aria-hidden="true"></svg><span class="readout"><span id="resonance">Fork resonance</span><span id="tone-state">Sound reference tone <span aria-hidden="true">▷</span></span></span></button></div>
+<div class="controls"><div class="kits"><button id="equipment"><svg id="tool-symbol"><use href="#fork"/></svg><span id="tool-name">Sounding fork</span></button><button id="guardian"><svg><use href="#water"/></svg>Leyla · Flow</button></div><a class="launch" href="./expedition/">Enter Bellwater <svg><use href="#arrow"/></svg></a></div></section>
+<section class="records" id="records" aria-labelledby="records-title"><div class="records-head"><div class="kicker">Nexus passport</div><h2 id="records-title">Field records</h2></div>
+<div class="index"><button data-panel="passportRecord">Identity record <span class="external" aria-hidden="true"></span></button><button data-panel="capabilities">Capability tree <span class="external" aria-hidden="true"></span></button><button data-panel="achievements">Achievement evidence <span class="external" aria-hidden="true"></span></button><button data-panel="swarm">Swarm relationships <span class="external" aria-hidden="true"></span></button><button data-panel="gallery">Creative archive <span class="external" aria-hidden="true"></span></button></div>
+<div id="storage-error" role="status"></div><p class="identity-note" id="identity-note"></p><a class="old" href="../#starlight">Open Starlight passport <span class="external" aria-hidden="true"></span></a></section>
+</main>
+<dialog id="detail" aria-labelledby="sheet-title"><div class="sheet"><header class="sheet-header"><span class="kicker" id="sheet-label"></span><button id="close" aria-label="Close detail" type="button">×</button></header><h2 id="sheet-title"></h2><div id="sheet-body"></div><p id="feedback" role="status" aria-live="polite"></p></div></dialog>
+<noscript><p>Enable JavaScript to inspect your equipment and field records.</p></noscript>
+</body></html>

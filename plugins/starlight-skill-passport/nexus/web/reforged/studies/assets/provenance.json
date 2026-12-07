@@ -1,0 +1,20 @@
+{
+  "scope": "Original Bellwater design studies; private review. Commercial clearance remains unreviewed.",
+  "scenario": "https://github.com/Arcanea-Labs/arcanea-ai-app/issues/812",
+  "owningBranch": "https://github.com/Starlight-Intelligence/starlight-agent-skills/tree/agent/codex/nexus-passport/plugins/starlight-skill-passport/nexus",
+  "guardianCanon": "https://github.com/Arcanea-Labs/arcanea-ai-app/blob/65b58292fe06e960d92532bdd38facbf6c748cae/.arcanea/lore/CANON_LOCKED.md",
+  "images": [
+    {
+      "file": "bellwater-encounter-960.webp",
+      "sha256": "ae4bbc3bb9dc2a0ad85763d79f7c7e3bba6e9fd7b150361d41ff5e90869e27ca",
+      "source": "https://github.com/Starlight-Intelligence/starlight-agent-skills/tree/agent/codex/nexus-passport/plugins/starlight-skill-passport/nexus/web/assets/bellwater-encounter-960.webp",
+      "manifest": "encounter-art.json"
+    },
+    {
+      "file": "bellwater-discovery-640.webp",
+      "sha256": "b1fdabe993f1b95f98fc5bc9ae4eb9067376b0a86bdd6673c67325c15eed219e",
+      "source": "https://github.com/Starlight-Intelligence/starlight-agent-skills/tree/agent/codex/nexus-passport/plugins/starlight-skill-passport/nexus/web/assets/bellwater-discovery-640.webp",
+      "manifest": "art-provenance.json"
+    }
+  ]
+}

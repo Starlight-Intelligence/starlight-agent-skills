@@ -1,0 +1,416 @@
+[
+  {
+    "direction": "tideglass",
+    "view": "profile",
+    "viewport": 390,
+    "fit": true,
+    "targets": [
+      [
+        "Sounding fork",
+        171,
+        49,
+        -81
+      ],
+      [
+        "Leyla \u00b7 Flow",
+        171,
+        49,
+        -81
+      ],
+      [
+        "Enter Bellwater",
+        350,
+        49,
+        -23
+      ]
+    ],
+    "move": null,
+    "detail": "Strike brass against the lock rail to hear the water return. The cartographer carries this instrument on entry.",
+    "navigation": "direction=tideglass&view=expedition",
+    "errors": []
+  },
+  {
+    "direction": "tideglass",
+    "view": "expedition",
+    "viewport": 390,
+    "fit": true,
+    "targets": [
+      [
+        "Sound pulse",
+        171,
+        49,
+        -81
+      ],
+      [
+        "Brace",
+        171,
+        49,
+        -81
+      ],
+      [
+        "Return to passport",
+        350,
+        49,
+        -23
+      ],
+      [
+        "Step to refuge",
+        122.8,
+        44,
+        -337.6
+      ]
+    ],
+    "move": {
+      "dx": 85.0,
+      "dy": -26.0
+    },
+    "detail": "The water answers the fork. A ripple spreads toward the Bellmantle.",
+    "navigation": "direction=tideglass&view=profile",
+    "errors": []
+  },
+  {
+    "direction": "folio",
+    "view": "profile",
+    "viewport": 390,
+    "fit": true,
+    "targets": [
+      [
+        "Sounding fork",
+        173.5,
+        46,
+        -80
+      ],
+      [
+        "Leyla \u00b7 Flow",
+        178.5,
+        46,
+        -80
+      ],
+      [
+        "Enter Bellwater",
+        352,
+        49,
+        -20
+      ]
+    ],
+    "move": null,
+    "detail": "Strike brass against the lock rail to hear the water return. The cartographer carries this instrument on entry.",
+    "navigation": "direction=folio&view=expedition",
+    "errors": []
+  },
+  {
+    "direction": "folio",
+    "view": "expedition",
+    "viewport": 390,
+    "fit": true,
+    "targets": [
+      [
+        "Step to refuge",
+        122.8,
+        44,
+        -269
+      ],
+      [
+        "Sound pulse",
+        173.5,
+        46,
+        -80
+      ],
+      [
+        "Brace",
+        178.5,
+        46,
+        -80
+      ],
+      [
+        "Return to passport",
+        352,
+        49,
+        -20
+      ]
+    ],
+    "move": {
+      "dx": 76.3,
+      "dy": -26.0
+    },
+    "detail": "The water answers the fork. A ripple spreads toward the Bellmantle.",
+    "navigation": "direction=folio&view=profile",
+    "errors": []
+  },
+  {
+    "direction": "sounding",
+    "view": "profile",
+    "viewport": 390,
+    "fit": true,
+    "targets": [
+      [
+        "Sounding fork",
+        174,
+        49,
+        -81
+      ],
+      [
+        "Leyla \u00b7 Flow",
+        174,
+        49,
+        -81
+      ],
+      [
+        "Enter Bellwater",
+        356,
+        49,
+        -22
+      ]
+    ],
+    "move": null,
+    "detail": "Strike brass against the lock rail to hear the water return. The cartographer carries this instrument on entry.",
+    "navigation": "direction=sounding&view=expedition",
+    "errors": []
+  },
+  {
+    "direction": "sounding",
+    "view": "expedition",
+    "viewport": 390,
+    "fit": true,
+    "targets": [
+      [
+        "Step to refuge",
+        122.8,
+        44,
+        -260
+      ],
+      [
+        "Sound pulse",
+        174,
+        49,
+        -81
+      ],
+      [
+        "Brace",
+        174,
+        49,
+        -81
+      ],
+      [
+        "Return to passport",
+        356,
+        49,
+        -22
+      ]
+    ],
+    "move": {
+      "dx": 79.7,
+      "dy": -26.0
+    },
+    "detail": "The water answers the fork. A ripple spreads toward the Bellmantle.",
+    "navigation": "direction=sounding&view=profile",
+    "errors": []
+  },
+  {
+    "direction": "tideglass",
+    "view": "profile",
+    "viewport": 320,
+    "fit": true,
+    "targets": [
+      [
+        "Sounding fork",
+        136,
+        49,
+        16
+      ],
+      [
+        "Leyla \u00b7 Flow",
+        136,
+        49,
+        16
+      ],
+      [
+        "Enter Bellwater",
+        280,
+        49,
+        74
+      ]
+    ],
+    "move": null,
+    "detail": "Strike brass against the lock rail to hear the water return. The cartographer carries this instrument on entry.",
+    "navigation": "direction=tideglass&view=expedition",
+    "errors": []
+  },
+  {
+    "direction": "tideglass",
+    "view": "expedition",
+    "viewport": 320,
+    "fit": true,
+    "targets": [
+      [
+        "Sound pulse",
+        136,
+        49,
+        16
+      ],
+      [
+        "Brace",
+        136,
+        49,
+        16
+      ],
+      [
+        "Return to passport",
+        280,
+        49,
+        74
+      ],
+      [
+        "Step to refuge",
+        122.8,
+        44,
+        -169
+      ]
+    ],
+    "move": {
+      "dx": 69.7,
+      "dy": -26.0
+    },
+    "detail": "The water answers the fork. A ripple spreads toward the Bellmantle.",
+    "navigation": "direction=tideglass&view=profile",
+    "errors": []
+  },
+  {
+    "direction": "folio",
+    "view": "profile",
+    "viewport": 320,
+    "fit": true,
+    "targets": [
+      [
+        "Sounding fork",
+        138.5,
+        46,
+        17
+      ],
+      [
+        "Leyla \u00b7 Flow",
+        143.5,
+        46,
+        17
+      ],
+      [
+        "Enter Bellwater",
+        282,
+        49,
+        77
+      ]
+    ],
+    "move": null,
+    "detail": "Strike brass against the lock rail to hear the water return. The cartographer carries this instrument on entry.",
+    "navigation": "direction=folio&view=expedition",
+    "errors": []
+  },
+  {
+    "direction": "folio",
+    "view": "expedition",
+    "viewport": 320,
+    "fit": true,
+    "targets": [
+      [
+        "Step to refuge",
+        122.8,
+        44,
+        -138
+      ],
+      [
+        "Sound pulse",
+        138.5,
+        46,
+        17
+      ],
+      [
+        "Brace",
+        143.5,
+        46,
+        17
+      ],
+      [
+        "Return to passport",
+        282,
+        49,
+        77
+      ]
+    ],
+    "move": {
+      "dx": 61.0,
+      "dy": -26.0
+    },
+    "detail": "The water answers the fork. A ripple spreads toward the Bellmantle.",
+    "navigation": "direction=folio&view=profile",
+    "errors": []
+  },
+  {
+    "direction": "sounding",
+    "view": "profile",
+    "viewport": 320,
+    "fit": true,
+    "targets": [
+      [
+        "Sounding fork",
+        139,
+        49,
+        16
+      ],
+      [
+        "Leyla \u00b7 Flow",
+        139,
+        49,
+        16
+      ],
+      [
+        "Enter Bellwater",
+        286,
+        49,
+        75
+      ]
+    ],
+    "move": null,
+    "detail": "Strike brass against the lock rail to hear the water return. The cartographer carries this instrument on entry.",
+    "navigation": "direction=sounding&view=expedition",
+    "errors": []
+  },
+  {
+    "direction": "sounding",
+    "view": "expedition",
+    "viewport": 320,
+    "fit": true,
+    "targets": [
+      [
+        "Step to refuge",
+        122.8,
+        44,
+        -163
+      ],
+      [
+        "Sound pulse",
+        139,
+        49,
+        16
+      ],
+      [
+        "Brace",
+        139,
+        49,
+        16
+      ],
+      [
+        "Return to passport",
+        286,
+        49,
+        75
+      ]
+    ],
+    "move": {
+      "dx": 64.5,
+      "dy": -26.0
+    },
+    "detail": "The water answers the fork. A ripple spreads toward the Bellmantle.",
+    "navigation": "direction=sounding&view=profile",
+    "errors": []
+  }
+]
