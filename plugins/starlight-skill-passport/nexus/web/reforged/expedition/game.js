@@ -58,6 +58,8 @@ const goals = {
   approach: 'Reach the silt grazer.',
   first: 'Loosen the silt grazer’s grip.',
   bench: 'Carry the shed core to the southeast bench.',
+  heron: 'Follow the needle heron. Brace when its bill lifts.',
+  skate: 'Circle west of the ribbon skate and strike its loose seam.',
   last: 'Release the Bellmantle at the north lock.',
   seam: 'Reach the north sluice wheel.',
   complete: 'Bellwater crossing recorded.',
@@ -117,7 +119,7 @@ function context(s) {
 function update() {
   const s = run.status(),
     r = s.record,
-    combat = ['first', 'last'].includes(s.stage);
+    combat = ['first', 'heron', 'skate', 'last'].includes(s.stage);
   contextAction = context(s);
   setText($('vitality'), s.durability + '/3');
   setText($('mana'), r.charge + '/3');
@@ -142,13 +144,21 @@ function update() {
   const cue = s.open ? 'Shell open' : 'Shell closed';
   setText(
     signal,
-    combat
-      ? (warning ? 'Wake rising · ' : '') + cue + ' · grip ' + r.hold
-      : s.stage === 'seam' || s.stage === 'complete'
-        ? 'Channel open'
-        : s.stage === 'lost'
-          ? 'Line recovered'
-          : 'Still water',
+    s.stage === 'heron'
+      ? s.open
+        ? 'Bill lifted · brace now'
+        : 'Bill low · hold position'
+      : s.stage === 'skate'
+        ? s.open
+          ? 'West seam exposed · strike'
+          : 'East shield intact'
+        : combat
+          ? (warning ? 'Wake rising · ' : '') + cue + ' · grip ' + r.hold
+          : s.stage === 'seam' || s.stage === 'complete'
+            ? 'Channel open'
+            : s.stage === 'lost'
+              ? 'Line recovered'
+              : 'Still water',
   );
   signal.dataset.tone = warning ? 'surge' : s.open ? 'open' : 'idle';
   const meter = $('wake-meter');

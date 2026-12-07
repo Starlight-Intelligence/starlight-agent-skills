@@ -9,6 +9,12 @@
       "id": "bellwater-encounter",
       "source": "https://github.com/Starlight-Intelligence/starlight-agent-skills/blob/8b575806/plugins/starlight-skill-passport/nexus/encounter-art.json",
       "file": "../assets/bellwater-encounter-960.webp"
+    },
+    {
+      "id": "bellwater-needle-heron-ribbon-skate",
+      "source": "../expedition/scene.js",
+      "authors": "Renaissance expedition implementation",
+      "medium": "Original procedural Canvas silhouettes; independent Bellwater playtest wildlife."
     }
   ],
   "sources": {
