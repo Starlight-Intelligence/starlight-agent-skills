@@ -1,0 +1,61 @@
+{
+  "id": "bellwater-encounter",
+  "title": "Bellmantle at the intake",
+  "createdOn": "2026-12-04",
+  "provider": "OpenAI image generation",
+  "interface": "image_gen",
+  "model": null,
+  "measuredProviderCost": null,
+  "canonState": "creator-scenario proposal",
+  "sourceScene": "https://github.com/Arcanea-Labs/arcanea-ai-app/issues/812",
+  "visualRef": {
+    "id": "bellwater-cartographer",
+    "provenance": "art-provenance.json",
+    "sha256": "85527dd92d71952979fcb02dfebcee95b1ea39eb5dc3647b52580504049d0ebe",
+    "use": "Art direction, lock materials, original bell design and dawn lighting"
+  },
+  "inputThirdPartyArtwork": [],
+  "ownerReview": null,
+  "commercialClearance": "unreviewed",
+  "publicLicense": null,
+  "alt": "Bellmantle opens copper gills beneath the tilted bronze bell while a smaller grazer combs the limestone.",
+  "focalPoint": {
+    "x": 0.68,
+    "y": 0.47
+  },
+  "review": {
+    "creative": "Internally inspected. Bellmantle is a living filter feeder under the disused bell. Its folded nacre plates, gills and muscular foot read separately from the metal. A small grazer feeds on the algae-covered limestone in the foreground.",
+    "delivery": "Local file decode, measured dimensions and SHA-256 for all responsive renditions. The bronze rim, copper gills and small grazer remain legible in the mobile image."
+  },
+  "source": {
+    "format": "PNG",
+    "width": 1672,
+    "height": 941,
+    "bytes": 3072069,
+    "sha256": "aba4346e18310e6e76b0dc7c6ce14dd36e69655f31bf8501d035f2f875d724a7"
+  },
+  "renditions": [
+    {
+      "path": "web/assets/bellwater-encounter-540.webp",
+      "width": 540,
+      "height": 304,
+      "bytes": 41096,
+      "sha256": "207ab2a749ef1d3b80ef662c197f7a91483e19c4492bc2b882085e0b677c8952"
+    },
+    {
+      "path": "web/assets/bellwater-encounter-960.webp",
+      "width": 960,
+      "height": 540,
+      "bytes": 130206,
+      "sha256": "ae4bbc3bb9dc2a0ad85763d79f7c7e3bba6e9fd7b150361d41ff5e90869e27ca"
+    },
+    {
+      "path": "web/assets/bellwater-encounter-1440.webp",
+      "width": 1440,
+      "height": 810,
+      "bytes": 255708,
+      "sha256": "d04779c238d02d1e40b1aa76f84cd4a34ad5153b58af15f735c45e9c056a31b6"
+    }
+  ],
+  "prompt": "Make one completely new encounter still for Bellwater Sluice, a companion scene to the supplied project's original field-cartographer image. That reference provides only art direction, morning light, original creature-free lock, basalt masonry, copper details and weathered bronze bell design. Change the camera and story decisively. Landscape 16:9. At waterline in the inlet below the lock: a great living tidal filter feeder, Bellmantle, is visibly nested under the lip of the enormous disused bronze bell, tilted to one side and partly underwater as at a working wharf. On the center-right frame its thick paired articulated ivory-and-green nacre shell plates open like book leaves, exposing rust/copper-coloured fine gill fans, translucent algae-green pleats and muscular pale gray foot gripping wet limestone. The living animal reads immediately in silhouette, biologically plausible intertidal bivalve/chiton hybrid, appealing original visual design without fantasy eyes, teeth, octopus arms or glowing magic. The darker exterior of the bell arches over the creature's shell like its roof; patinated bronze and living nacre should be easy to distinguish. Shells and gills reflect a warm shaft of dawn light. One smaller stone-coloured ribbed silt grazer in the foreground cleans its feeding bed, scraping a pair of channels through algae if room; read as a secondary animal. The left quarter falls away into restrained deep teal shadow (water and the near side of arch), negative space for presentation; far middle a tiny operator with one warm lantern on the walkway, no close-up human, exposes scale. A pressure ripple visibly arcs across the surface. The mood is discovery and sympathy: the river users have to move the living animal without harm. Preserve the painterly mineral texture, crisp hand-inked contours and tactile painted water of reference. No theatrical action, text, drawn interface, lettering, map, logo, glowing rings or franchise elements. Low wide perspective; dramatic but soft dawn, legible lively creature in the middle-right third, all essential details inside central 76% horizontally & vertically to survive mobile crops. Render as finished widescreen cinema concept art, purely the image with no border."
+}

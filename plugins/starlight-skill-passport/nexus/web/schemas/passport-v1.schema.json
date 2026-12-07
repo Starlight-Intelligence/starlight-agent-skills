@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:starlight:nexus:passport:1",
+  "title": "Starlight Nexus private passport projection",
+  "description": "Device-scoped projection. A local profile identifier denotes an actor, independently of provider account ownership. References never transfer media rights.",
+  "type": "object",
+  "required": ["schemaVersion", "identity", "swarm", "guild", "catalog", "artifacts", "progress", "achievements", "events", "metrics"],
+  "properties": {
+    "schemaVersion": {"const": "starlight.nexus.v1"},
+    "identity": {
+      "allOf": [{"$ref": "#/$defs/entity"}],
+      "required": ["name", "type", "arcaneaId", "visibility", "verification"],
+      "properties": {"type": {"const": "human"}, "verification": {"const": "local-profile"}, "visibility": {"const": "private"}}
+    },
+    "catalog": {
+      "type": "object", "required": ["game", "mission", "character", "resources"],
+      "properties": {
+        "game": {"$ref": "#/$defs/entity"}, "mission": {"$ref": "#/$defs/entity"},
+        "character": {"$ref": "#/$defs/entity"}, "resources": {"type": "array", "items": {"$ref": "#/$defs/entity"}}
+      }
+    },
+    "swarm": {
+      "allOf": [{"$ref": "#/$defs/entity"}],
+      "required": ["ownerId", "members", "revision", "name"],
+      "properties": {
+        "type": {"const": "swarm"}, "revision": {"type":"integer", "minimum":0},
+        "members": {"type": "array", "maxItems": 16, "items": {"type": "object", "required": ["id","name","role"],
+          "properties": {"id": {"type":"string", "pattern":"^agent:[a-zA-Z0-9][a-zA-Z0-9:._-]*$"}, "name": {"type":"string", "maxLength":80}, "role": {"type":"string", "maxLength":100}}}}
+      }
+    },
+    "guild": {
+      "allOf": [{"$ref": "#/$defs/entity"}], "required": ["xp", "level", "memberIds", "scope"],
+      "properties": {"type": {"const": "guild"}, "scope": {"const": "device"}, "xp":{"type":"integer","minimum":0}, "level":{"type":"integer","minimum":1}}
+    },
+    "artifacts": {"type":"array", "items":{"$ref":"#/$defs/artifact"}},
+    "inventory": {"type":"array", "items":{"$ref":"#/$defs/artifact"}},
+    "portfolio": {"type":"array", "items":{"$ref":"#/$defs/artifact"}},
+    "progress": {
+      "type":"object", "required":["gaming","engineering","education","creative"],
+      "additionalProperties":{"type":"object", "required":["xp","accepted","requirement","mastery"], "properties":{
+        "xp":{"type":"integer","minimum":0}, "accepted":{"type":"integer","minimum":0},
+        "mastery":{"type":"array","items":{"type":"object","required":["id","name","threshold","unlocked","requires"],"properties":{
+          "id":{"type":"string","pattern":"^capability:"}, "threshold":{"type":"integer","minimum":1},"unlocked":{"type":"boolean"},
+          "requires":{"type":"array","items":{"type":"string","pattern":"^capability:"}}}}}
+      }}
+    },
+    "achievements":{"type":"array","items":{"allOf":[{"$ref":"#/$defs/entity"}],"required":["actorId","domain","evidence","at","scope"],
+      "properties":{"type":{"const":"achievement"}, "domain":{"enum":["gaming","engineering","education","creative"]},
+        "evidence":{"enum":["local-replay","kernel-verified"]}, "at":{"type":"string","format":"date-time"}}}},
+    "events":{"type":"array","items":{"type":"object","required":["type","at"],"properties":{"type":{"type":"string"},"at":{"type":"string","format":"date-time"}}}},
+    "metrics":{"type":"object","required":["scope","acceptedOutcomes","distinctArtifacts","humanAdoption","agentAdoption","commercialConversion","modelExpenditure","creativeQuality"],
+      "properties":{"scope":{"const":"this-device"}, "acceptedOutcomes":{"type":"integer","minimum":0},"distinctArtifacts":{"type":"integer","minimum":0}}}
+  },
+  "$defs": {
+    "entityClass": {
+      "oneOf": [
+        {"const":"human","description":"A person operating a passport. External accounts require separate binding."},
+        {"const":"agent","description":"A software actor identified independently of its current model or execution."},
+        {"const":"swarm","description":"A persistent team of agents with a human owner and named member roles."},
+        {"const":"game","description":"An interactive ruleset and its versioned world or scenario package."},
+        {"const":"character","description":"A domain-specific representation linked to an actor without creating another account."},
+        {"const":"capability","description":"A learnable or callable ability with prerequisite capabilities."},
+        {"const":"mission","description":"A bounded undertaking with an outcome and an acceptance rule."},
+        {"const":"achievement","description":"An accepted outcome with a subject, progression domain and evidence."},
+        {"const":"resource","description":"An item or quantity the ruleset can produce or consume."},
+        {"const":"artifact","description":"A versioned reference to a produced object with source, custody and rights metadata."},
+        {"const":"guild","description":"A membership group with its own progression policy and contribution scope."}
+      ]
+    },
+    "entity": {
+      "type":"object","required":["id","type"],
+      "properties":{"id":{"type":"string","minLength":1,"maxLength":400},
+        "type":{"$ref":"#/$defs/entityClass"}}
+    },
+    "artifact":{
+      "allOf":[{"$ref":"#/$defs/entity"}],
+      "required":["holderId","url","externalId","provider","title","visibility","ownership","license","source","rights","evidence","kind","importedAt"],
+      "properties":{
+        "type":{"const":"artifact"},"url":{"type":["string","null"],"format":"uri"},"provider":{"enum":["suno","higgsfield","github","steam","chatgpt","figma","canva","gencreator"]},
+        "visibility":{"const":"private"},"ownership":{"const":"unverified"},"evidence":{"enum":["user-declared","connector-snapshot","provider-verified"]},
+        "title":{"type":"string","minLength":1,"maxLength":320},"importedAt":{"type":"string","format":"date-time"},
+        "source":{"type":"object","required":["retrievedVia","capturedAt"]},
+        "rights":{"type":"object","required":["mode","redistribute","commercialUse"],"properties":{"mode":{"const":"metadata-reference"},"redistribute":{"const":false},"commercialUse":{"const":"unknown"}}}
+      }
+    }
+  }
+}
