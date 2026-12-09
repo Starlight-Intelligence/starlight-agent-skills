@@ -1,6 +1,6 @@
 # 🛰️ Starlight Agent Skills — Catalog
 
-The complete index of all **52 skills** in this library. Every skill ships as a self-contained, rich-portable package: a canonical `SKILL.md` (spec-compliant frontmatter), an optional `manifest.json`, and optional `examples/` + `tests/`. Skills run across Claude Code, Codex, Cursor, Gemini, OpenCode, and the Starlight Intelligence System — see [`adapters/`](../adapters/).
+The complete index of all **53 skills** in this library. Every skill ships as a self-contained, rich-portable package: a canonical `SKILL.md` (spec-compliant frontmatter), an optional `manifest.json`, and optional `examples/` + `tests/`. Skills run across Claude Code, Codex, Cursor, Gemini, OpenCode, and the Starlight Intelligence System — see [`adapters/`](../adapters/).
 
 > This file is generated. After adding or renaming a skill, run `python3 scripts/generate_catalog.py` to regenerate it, then `python3 scripts/validate_skills.py` to verify compliance.
 
@@ -59,11 +59,12 @@ _3 skills_
 
 ## 🎬 Media
 
-_5 skills_
+_6 skills_
 
 | Skill | Version | Description |
 |---|---|---|
 | [`caption-and-hashtag`](../skills/media/caption-and-hashtag) | 0.1.0 | Write a platform-tuned caption plus a researched, non-spammy hashtag set for a post. Use when finishing a social post, asked for 'caption and hashtags', or o... |
+| [`editorial-foundry`](../skills/media/editorial-foundry) | 0.1.0 | Produce a finished, editable briefing, research report or executive deck (PDF, PPTX, DOCX, responsive HTML) from one source spec with claim-level citations,... |
 | [`nasa-image-to-short`](../skills/media/nasa-image-to-short) | 0.1.0 | Turn any NASA/ESA still image (not just APOD) into a vertical short package — hook, narration, captions, shot list, rights line. Use when making a space shor... |
 | [`rocket-launch-to-youtube`](../skills/media/rocket-launch-to-youtube) | 0.1.0 | Turn a rocket launch (mission details + footage notes) into a full YouTube package — title options, description, chapters, tags, and a long-form script. Use... |
 | [`social-repurposer`](../skills/media/social-repurposer) | 0.1.0 | Repurpose one source asset (article, video, paper brief, image) into a platform-tailored social pack — X thread, LinkedIn post, Instagram caption, YouTube sh... |

@@ -305,6 +305,27 @@
       "priority": "low"
     },
     {
+      "skill": "editorial-foundry",
+      "triggers": {
+        "keywords": [
+          "executive brief",
+          "research report",
+          "executive deck",
+          "board deck",
+          "investor deck",
+          "academy handout",
+          "publication spec"
+        ],
+        "file_patterns": [
+          "**/publication.json"
+        ],
+        "commands": [
+          "/editorial-foundry"
+        ]
+      },
+      "priority": "medium"
+    },
+    {
       "skill": "social-repurposer",
       "triggers": {
         "keywords": [
