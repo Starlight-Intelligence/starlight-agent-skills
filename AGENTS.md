@@ -196,3 +196,7 @@ Built on SIP.
 ## Portfolio experience review
 
 For portfolio screens, editorial, media and release reviews, resolve the [Frontier Experience Constitution](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/79304c05af162ab2e189f54e497d7811ba8cb94f/portfolio/frontier-experience-constitution.md). Record the revision with the owning product, brand pack, primary task and evidence location. Preserve skill-specific execution and publication authority.
+
+## Academy and community requests
+
+Use the matching skill in skills/education automatically when a request matches its scope. Start curriculum and transfer design with academy-builder. Use learning-creative-director for worked contrasts, community-builder for participation and editorial-intelligence for claims and copy. Route visibility and delivery checks to academy-platform-operations. For a full program follow [the handoffs](docs/academy-practice.md). Never interpret a draft as permission to publish.

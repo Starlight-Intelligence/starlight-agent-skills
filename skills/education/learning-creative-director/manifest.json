@@ -1,0 +1,58 @@
+{
+  "id": "education/learning-creative-director",
+  "name": "learning-creative-director",
+  "version": "0.1.0",
+  "domain": "education",
+  "tags": [
+    "academy",
+    "community",
+    "learning"
+  ],
+  "summary": "Use when asked to storyboard a lesson, or design a worked example, or create a learning storyboard. Write the mistaken rule as a prediction.",
+  "inputs": [
+    {
+      "name": "brief",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "prediction",
+      "type": "string"
+    },
+    {
+      "name": "contrast",
+      "type": "string"
+    },
+    {
+      "name": "feedback",
+      "type": "string"
+    },
+    {
+      "name": "accessible_version",
+      "type": "string"
+    },
+    {
+      "name": "transfer",
+      "type": "string"
+    },
+    {
+      "name": "reviewer_key",
+      "type": "string"
+    }
+  ],
+  "tools": [
+    "Read"
+  ],
+  "mcp_dependencies": [],
+  "runtimes": [
+    "codex",
+    "claude",
+    "gemini",
+    "opencode",
+    "hermes",
+    "openclaw"
+  ],
+  "attestation": "Built on SIP — starlightintelligence.org/protocol v1.1.0"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "education/community-builder",
+  "name": "community-builder",
+  "version": "0.1.0",
+  "domain": "education",
+  "tags": [
+    "academy",
+    "community",
+    "learning"
+  ],
+  "summary": "Use when asked to design community onboarding, or build a community ritual, or write a weekly check-in. Define the smallest useful result a quiet member can keep.",
+  "inputs": [
+    {
+      "name": "brief",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "welcome",
+      "type": "string"
+    },
+    {
+      "name": "exchange",
+      "type": "string"
+    },
+    {
+      "name": "host",
+      "type": "string"
+    },
+    {
+      "name": "return_path",
+      "type": "string"
+    },
+    {
+      "name": "safety",
+      "type": "string"
+    }
+  ],
+  "tools": [
+    "Read"
+  ],
+  "mcp_dependencies": [],
+  "runtimes": [
+    "codex",
+    "claude",
+    "gemini",
+    "opencode",
+    "hermes",
+    "openclaw"
+  ],
+  "attestation": "Built on SIP — starlightintelligence.org/protocol v1.1.0"
+}

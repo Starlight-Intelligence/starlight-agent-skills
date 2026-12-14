@@ -1,0 +1,54 @@
+{
+  "id": "education/academy-platform-operations",
+  "name": "academy-platform-operations",
+  "version": "0.1.0",
+  "domain": "education",
+  "tags": [
+    "academy",
+    "community",
+    "learning"
+  ],
+  "summary": "Use when asked to audit circle access, or check academy delivery, or review course visibility. Map welcome, lesson, reply and recovery links to intended roles.",
+  "inputs": [
+    {
+      "name": "brief",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "verdict",
+      "type": "string"
+    },
+    {
+      "name": "matrix",
+      "type": "string"
+    },
+    {
+      "name": "ticket",
+      "type": "string"
+    },
+    {
+      "name": "rollback",
+      "type": "string"
+    },
+    {
+      "name": "retest",
+      "type": "string"
+    }
+  ],
+  "tools": [
+    "Read"
+  ],
+  "mcp_dependencies": [],
+  "runtimes": [
+    "codex",
+    "claude",
+    "gemini",
+    "opencode",
+    "hermes",
+    "openclaw"
+  ],
+  "attestation": "Built on SIP — starlightintelligence.org/protocol v1.1.0"
+}

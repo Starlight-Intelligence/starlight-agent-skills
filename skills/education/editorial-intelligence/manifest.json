@@ -1,0 +1,50 @@
+{
+  "id": "education/editorial-intelligence",
+  "name": "editorial-intelligence",
+  "version": "0.1.0",
+  "domain": "education",
+  "tags": [
+    "academy",
+    "community",
+    "learning"
+  ],
+  "summary": "Use when asked to edit a lesson, or audit editorial claims, or revise onboarding copy, or edit a community post. Copy names, dates, quantities, units, qualifiers and permissions into a fact ledger.",
+  "inputs": [
+    {
+      "name": "brief",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "copy",
+      "type": "string"
+    },
+    {
+      "name": "evidence",
+      "type": "string"
+    },
+    {
+      "name": "removed",
+      "type": "string"
+    },
+    {
+      "name": "check",
+      "type": "string"
+    }
+  ],
+  "tools": [
+    "Read"
+  ],
+  "mcp_dependencies": [],
+  "runtimes": [
+    "codex",
+    "claude",
+    "gemini",
+    "opencode",
+    "hermes",
+    "openclaw"
+  ],
+  "attestation": "Built on SIP — starlightintelligence.org/protocol v1.1.0"
+}

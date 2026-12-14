@@ -1,0 +1,54 @@
+{
+  "id": "education/academy-builder",
+  "name": "academy-builder",
+  "version": "0.1.0",
+  "domain": "education",
+  "tags": [
+    "academy",
+    "community",
+    "learning"
+  ],
+  "summary": "Use when asked to build an academy, or design a technical lesson, or plan a transfer task. Describe what a learner will produce unaided and who can inspect it.",
+  "inputs": [
+    {
+      "name": "brief",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "baseline",
+      "type": "string"
+    },
+    {
+      "name": "demonstration",
+      "type": "string"
+    },
+    {
+      "name": "transfer",
+      "type": "string"
+    },
+    {
+      "name": "reviewer_key",
+      "type": "string"
+    },
+    {
+      "name": "recovery",
+      "type": "string"
+    }
+  ],
+  "tools": [
+    "Read"
+  ],
+  "mcp_dependencies": [],
+  "runtimes": [
+    "codex",
+    "claude",
+    "gemini",
+    "opencode",
+    "hermes",
+    "openclaw"
+  ],
+  "attestation": "Built on SIP — starlightintelligence.org/protocol v1.1.0"
+}

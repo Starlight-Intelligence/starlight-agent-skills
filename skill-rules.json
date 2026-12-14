@@ -1106,6 +1106,82 @@
         ]
       },
       "priority": "high"
+    },
+    {
+      "skill": "academy-builder",
+      "triggers": {
+        "keywords": [
+          "build an academy",
+          "design a technical lesson",
+          "plan a transfer task"
+        ],
+        "file_patterns": [],
+        "commands": [
+          "/academy-builder"
+        ]
+      },
+      "priority": "high"
+    },
+    {
+      "skill": "editorial-intelligence",
+      "triggers": {
+        "keywords": [
+          "edit a lesson",
+          "audit editorial claims",
+          "revise onboarding copy",
+          "edit a community post"
+        ],
+        "file_patterns": [],
+        "commands": [
+          "/editorial-intelligence"
+        ]
+      },
+      "priority": "high"
+    },
+    {
+      "skill": "community-builder",
+      "triggers": {
+        "keywords": [
+          "design community onboarding",
+          "build a community ritual",
+          "write a weekly check-in"
+        ],
+        "file_patterns": [],
+        "commands": [
+          "/community-builder"
+        ]
+      },
+      "priority": "high"
+    },
+    {
+      "skill": "learning-creative-director",
+      "triggers": {
+        "keywords": [
+          "storyboard a lesson",
+          "design a worked example",
+          "create a learning storyboard"
+        ],
+        "file_patterns": [],
+        "commands": [
+          "/learning-creative-director"
+        ]
+      },
+      "priority": "high"
+    },
+    {
+      "skill": "academy-platform-operations",
+      "triggers": {
+        "keywords": [
+          "audit circle access",
+          "check academy delivery",
+          "review course visibility"
+        ],
+        "file_patterns": [],
+        "commands": [
+          "/academy-platform-operations"
+        ]
+      },
+      "priority": "high"
     }
   ]
 }
