@@ -2311,7 +2311,6 @@ tbody tr.is-this .tag {
     background: #fbf7ee;
   }
 }
-
 /* ==========================================================================
    Responsive
    ========================================================================== */
@@ -2338,7 +2337,6 @@ tbody tr.is-this .tag {
     border-bottom: 1px solid var(--line);
   }
 }
-
 @media (max-width: 920px) {
   .nav,
   .header__end .btn {
@@ -2673,5 +2671,3 @@ tbody tr.is-this .tag {
     transition-duration: 0.01ms !important;
   }
 }
-
-

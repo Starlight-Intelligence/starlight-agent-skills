@@ -65,7 +65,10 @@
     setText('count-achievements',state.achievements.length);
   }
   document.querySelectorAll('[data-view]').forEach(btn => btn.addEventListener('click',() => {
-    if (mode !== btn.dataset.view) setMode(btn.dataset.view);
+    if (mode === btn.dataset.view) return;
+    if (activeRoute === 'starlight' || activeRoute === 'arcanea') {
+      navigate(btn.dataset.view, btn);
+    } else setMode(btn.dataset.view);
   }));
   function showPanel(button, panel, visible) {
     panel.hidden = !visible;
@@ -260,6 +263,7 @@
   }
   const destinations = Object.freeze({
     discover: ['discover','discovery-title'], passport: ['passport','profile-name'],
+    starlight: ['passport','profile-name'], arcanea: ['passport','profile-name'],
     inventory: ['passport','inventory-title'], crew: ['passport','crew-title'], mastery: ['passport','mastery-title'],
     expedition: ['expedition','expedition-title'], play: ['expedition','expedition-title']
   });
@@ -286,6 +290,7 @@
     activeRoute = name;
     for (const id of ['discover','passport','expedition']) $(id).hidden = id !== screen;
     document.documentElement.dataset.screen = screen;
+    if ((name === 'starlight' || name === 'arcanea') && name !== mode) setMode(name);
     document.querySelector('meta[name=theme-color]').content = screen === 'passport' && mode === 'starlight' ? '#f4f3ec' : '#0c1919';
     document.title = ({discover:'Bellwater Sluice',passport:'Identity passport',expedition:'Play Bellwater Sluice'})[screen] + ' · Nexus Field Journal';
     document.querySelectorAll('[data-nav]').forEach(link => {

@@ -12,6 +12,12 @@ node --test plugins/starlight-skill-passport/nexus/tests/*.test.*
 BASE_URL=http://127.0.0.1:8388/nexus/ python3 plugins/starlight-skill-passport/nexus/tests/browser_nexus.py
 ```
 
+## Sounding Room preview
+
+The field passport opens at `/nexus/reforged/` and the expedition at `/nexus/reforged/expedition/`. Both share the existing device-scoped passport origin. An isolated preview starts with its own browser storage. The original passport still supports imports, exports and institutional receipt verification.
+
+See the [reference and runtime review](review/reference-research.md) for the design contracts and alternatives.
+
 ## Ownership and progression
 
 An actor, a representation and a provider account have separate identifiers. A personal inventory references the provider’s original artifact. It can hold an entry with unspecified rights. The source’s access controls still apply when the holder opens it. Public references support discovery. Distribution and commercial use require their own grant. The [hosting note](hosting.md) covers the cost and deployment decision. The [provider guide](providers.md) defines input, redaction and replay handling.
