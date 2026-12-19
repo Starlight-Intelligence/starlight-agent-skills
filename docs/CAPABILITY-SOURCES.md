@@ -33,6 +33,30 @@ Discovered → normalized → provenance resolved → rights reviewed → sandbo
 3. `python3 scripts/capability_registry.py mcp-candidates.json --output capabilities.json`
 4. Inspect the output. Every record remains unverified; do not publish as a trusted catalog.
 
+## Import saved skills.sh listings
+
+Use [official v1 leaderboard exports](https://skills.sh/docs/api) from a single
+observation date. Keep the original pages, query, view and pagination separately.
+Each page is partial until the collector follows `pagination.hasMore` to the end.
+The importer handles GitHub-backed entries only and stops on inconsistent IDs,
+URLs or unsupported sources. It never follows links or invokes installers.
+
+A curated snapshot can also be supplied as a JSON list of rows like
+`{"id":"example/toolbox/draft","url":"https://skills.sh/example/toolbox/draft","boards":["all-time","hot"]}`.
+Valid boards are `all-time`, `trending` and `hot`.
+
+```sh
+python3 scripts/import_skills_sh_registry.py page-*.json --observed-on 2026-01-02 --output candidates.json
+python3 scripts/capability_registry.py candidates.json --output capabilities.json
+python3 -m unittest discover -s tests -p 'test_*registry.py' -v
+```
+
+Replace the example date with the day observed. Each source records a SHA-256
+digest of its input bytes. The registry combines duplicate listings and retains
+distinct source receipts. A listing date identifies a snapshot only. Track
+snapshots separately and resolve publisher, source commit, path and rights
+before testing. All imported capabilities remain unverified.
+
 ## Next source-adapter contract
 A live fetcher must provide rate-limit handling, cursor checkpoints, retries with jitter, source observation timestamps, raw-response digest, immutable source ref, incremental reconciliation, and explicit quarantine for schema drift. Do not use arbitrary source URLs for fetch without host allowlisting and SSRF controls.
 
