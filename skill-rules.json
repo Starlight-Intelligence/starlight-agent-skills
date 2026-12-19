@@ -1106,6 +1106,45 @@
         ]
       },
       "priority": "high"
+    },
+    {
+      "skill": "mcp-app-run-intake",
+      "triggers": {
+        "keywords": [
+          "mcp-app run link",
+          "connector run findings",
+          "download the run output",
+          "how do we use these findings",
+          "run export to scratch"
+        ],
+        "file_patterns": [
+          "wfr_*.json",
+          "findings-*.txt"
+        ],
+        "commands": [
+          "/mcp-app-run-intake"
+        ]
+      },
+      "priority": "high"
+    },
+    {
+      "skill": "review-findings-resolution",
+      "triggers": {
+        "keywords": [
+          "which findings should we fix",
+          "what superseded what",
+          "resolve the review findings",
+          "overnight review batch",
+          "triage several reviews"
+        ],
+        "file_patterns": [
+          "findings-*.txt"
+        ],
+        "commands": [
+          "/review-findings-resolution"
+        ]
+      },
+      "priority": "high"
     }
   ]
 }

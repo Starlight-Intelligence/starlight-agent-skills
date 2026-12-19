@@ -43,6 +43,46 @@
 
 ---
 
+## Install
+
+```bash
+npx skills add Starlight-Intelligence/starlight-agent-skills
+```
+
+Or clone and copy one skill:
+
+```bash
+git clone https://github.com/Starlight-Intelligence/starlight-agent-skills.git
+cp -r starlight-agent-skills/skills/<skill-name> ~/.claude/skills/
+```
+
+Works with Claude Code, Codex, Cursor, Gemini CLI, OpenCode and any runtime that loads `SKILL.md`.
+
+## Fleet pack
+
+These 13 skills are the operating contract we run our own agent fleet on. They are published from
+the [catalog](https://github.com/frankxai/claude-skills-library) so there is one authored copy, and
+listed here because this is where the audience for them is.
+
+| Skill | What it makes an agent do |
+|---|---|
+| [`agent-hygiene`](https://github.com/frankxai/claude-skills-library/tree/main/free-skills/agent-hygiene) | Check its own work against a short, fixed ruleset before saying done. |
+| [`verification-loop`](https://github.com/frankxai/claude-skills-library/tree/main/absorbed/harness/verification-loop) | Run the gate that matters, not the whole suite, and report the command and exit code. |
+| [`systematic-root-cause-debugging`](https://github.com/frankxai/claude-skills-library/tree/main/absorbed/harness/systematic-root-cause-debugging) | Build a failing loop before proposing a fix, and stop after two failed attempts. |
+| [`technical-review-reception`](https://github.com/frankxai/claude-skills-library/tree/main/absorbed/harness/technical-review-reception) | Answer a review with a fix or a file-and-line refutation, never with agreement. |
+| [`branch-landing-protocol`](https://github.com/frankxai/claude-skills-library/tree/main/absorbed/harness/branch-landing-protocol) | Land a branch without leaving a stale PR or a shared tree. |
+| [`proportional-verification`](https://github.com/frankxai/claude-skills-library/tree/main/absorbed/harness/proportional-verification) | Match check depth to blast radius instead of defaulting to everything or nothing. |
+| [`meta-harness-policy`](https://github.com/frankxai/claude-skills-library/tree/main/absorbed/harness/meta-harness-policy) | Keep harness rules portable across runtimes instead of encoding one vendor. |
+| [`fleet-worktree-supervision`](https://github.com/frankxai/claude-skills-library/tree/main/absorbed/harness/fleet-worktree-supervision) | One writer per worktree, with a lane board that shows who owns what. |
+| [`context-budget`](https://github.com/frankxai/claude-skills-library/tree/main/absorbed/harness/context-budget) | Spend the context window deliberately, with a stated cap per turn. |
+| [`strategic-compact`](https://github.com/frankxai/claude-skills-library/tree/main/absorbed/harness/strategic-compact) | Compact or hand off at a boundary instead of degrading silently. |
+| [`search-first`](https://github.com/frankxai/claude-skills-library/tree/main/absorbed/harness/search-first) | Look in the repo before writing code, and cite what it found. |
+| [`cost-aware-llm-pipeline`](https://github.com/frankxai/claude-skills-library/tree/main/absorbed/harness/cost-aware-llm-pipeline) | Route by task class and cap loops instead of sending everything to the biggest model. |
+| [`santa-method`](https://github.com/frankxai/claude-skills-library/tree/main/absorbed/harness/santa-method) | Get two independent reviewers, cap the rounds, and never sign off your own work. |
+
+Every skill above is marked **Adapted** in the catalog's `ABSORBED.md` with its upstream source,
+commit and license. The rest of this repository is **Original**.
+
 ## Start with a working example
 
 Use the [developer showcase](docs/developer-showcase.md) to run a local support
