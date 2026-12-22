@@ -1,0 +1,24 @@
+{
+  "id": "media/editorial-foundry",
+  "name": "editorial-foundry",
+  "version": "0.1.0",
+  "domain": "media",
+  "summary": "Compile one source spec into a cited, editable brief, report or deck in PDF, PPTX, DOCX and HTML.",
+  "inputs": [
+    { "name": "brief", "type": "object", "required": true, "description": "Audience, purpose, decision, decision owner, next step." },
+    { "name": "system", "type": "string", "required": true, "description": "One of the six publication systems." },
+    { "name": "sources", "type": "array", "required": true, "description": "Sources the agent has read." },
+    { "name": "assets", "type": "array", "required": false, "description": "Registry-approved imagery." }
+  ],
+  "outputs": [
+    { "name": "outputs", "type": "array" },
+    { "name": "receipt", "type": "object" },
+    { "name": "pages_inspected", "type": "number" },
+    { "name": "gaps", "type": "array" }
+  ],
+  "tools": ["Read", "Write", "Bash"],
+  "mcp_dependencies": ["google-drive", "firecrawl", "notion", "github"],
+  "runtimes": ["claude", "codex", "cursor", "gemini", "opencode", "sis"],
+  "tags": ["publishing", "report", "deck", "brief", "pdf", "pptx", "docx", "citations"],
+  "attestation": "Built on SIP — starlightintelligence.org/protocol v1.1.0"
+}

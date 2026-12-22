@@ -58,7 +58,7 @@ Play the [Practice Arena](https://starlight-skill-passport.vercel.app/arena/) as
 
 ## What's inside
 
-**52 skills across 8 domains**, each a self-contained, rich-portable package.
+**53 skills across 8 domains**, each a self-contained, rich-portable package.
 Browse the full [**Catalog**](docs/CATALOG.md).
 
 | Domain | Skills | Examples |
@@ -67,7 +67,7 @@ Browse the full [**Catalog**](docs/CATALOG.md).
 | 🧩 **substrate** | 10 | `capability-foundry`, `agentic-income`, `affiliate-audit`, `payments-mandate`, `swarm-queen-coordination`, `notion-operating-system` |
 | 🌌 **cosmos** (flagship) | 7 | `apod-to-short`, `nasa-image-to-atlas-page`, `rights-check-nasa-esa` |
 | 🔬 research | 3 | `arxiv-paper-to-brief`, `mission-page-to-summary`, `claim-verification` |
-| 🎬 media | 5 | `social-repurposer`, `thumbnail-concept`, `caption-and-hashtag` |
+| 🎬 media | 6 | `social-repurposer`, `thumbnail-concept`, `caption-and-hashtag`, `editorial-foundry` |
 | 🎓 education | 6 | `explain-like-cosmic-professor`, `simulation-lab-builder` |
 | 💻 coding | 13 | `cosmic-code-lab`, `starlight-spec`, `starlight-autoplan`, `top-tier-engineering-methods` |
 | ✨ brand | 3 | `starlight-voice`, `arcanea-mythic-overlay`, `frankx-authority-post` |
