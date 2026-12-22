@@ -38,6 +38,9 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (url.origin !== scope.origin || url.search || event.request.headers.has('Range')) return;
   if (url.href === new URL('index.html', scope).href) url.href = scope.href;
+  if (!allowed.has(url.href) && url.pathname.endsWith('/')) {
+    url.pathname += 'index.html';
+  }
   if (!allowed.has(url.href)) return;
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);

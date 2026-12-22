@@ -84,15 +84,19 @@ if len(source["localNonReleaseTags"]) != 4:
     fail("exactly four local-only recovery/archive tags are expected")
 actual_tags = set(git("tag", "--list").splitlines())
 # The August ledger describes that audit date. The migrated repository also
-# carries a reviewed, non-release idea bookmark. Check its object exactly.
-idea_tag = "idea/pr-39"
-idea_sha = "441b05ce0990b7c381789bafe10fb6e5a643aecf"
-if ledger.get("observedNonReleaseRefs") != {idea_tag: idea_sha}:
+# carries reviewed, non-release idea bookmarks. Check each object exactly.
+idea_refs = {
+    "idea/pr-31": "a83d56c9b2c308f930165053de7302d883b256df",
+    "idea/pr-39": "441b05ce0990b7c381789bafe10fb6e5a643aecf",
+    "idea/pr-66": "58e4e4211295efcb260d3a8b9f355fdbd8f671c7",
+}
+if ledger.get("observedNonReleaseRefs") != idea_refs:
     fail("non-release bookmarks must match the inspected migration receipt")
-if idea_tag in actual_tags:
-    if git("rev-parse", f"refs/tags/{idea_tag}") != idea_sha:
-        fail("idea/pr-39 differs from the inspected migration bookmark")
-    actual_tags.remove(idea_tag)
+for idea_tag, idea_sha in idea_refs.items():
+    if idea_tag in actual_tags:
+        if git("rev-parse", f"refs/tags/{idea_tag}") != idea_sha:
+            fail(f"{idea_tag} differs from the inspected bookmark")
+        actual_tags.remove(idea_tag)
 local_receipts = set(source["localNonReleaseTags"])
 if actual_tags not in (set(), local_receipts):
     fail("unexpected checkout tags outside the audited recovery and migration receipts")
