@@ -20,7 +20,9 @@
     "tagBoundaryPolicy": "The four recovery/archive tags exist only in the audited local checkout. The canonical GitHub remote has zero tags."
   },
   "observedNonReleaseRefs": {
-    "idea/pr-39": "441b05ce0990b7c381789bafe10fb6e5a643aecf"
+    "idea/pr-31": "a83d56c9b2c308f930165053de7302d883b256df",
+    "idea/pr-39": "441b05ce0990b7c381789bafe10fb6e5a643aecf",
+    "idea/pr-66": "58e4e4211295efcb260d3a8b9f355fdbd8f671c7"
   },
   "release": {
     "version": "0.1.0",
